@@ -1,0 +1,24 @@
+setup-1  | product is answering (/api/SC/scdata/v1/backend-version -> 200), waiting for the web application
+setup-1  | OK    product and web application are answering  /rush/api/meta -> 200
+setup-1  | OK    organiser dataset present and verified (pinned commit)  /data/raw
+setup-1  |   load Location: ok, inserted 17
+setup-1  |   load Supplier: ok, inserted 6
+setup-1  |   load Customer: ok, inserted 10
+setup-1  |   load Carrier: ok, inserted 3
+setup-1  |   load Product: ok, inserted 24
+setup-1  |   load BOM: ok, inserted 39
+setup-1  |   load InventoryThreshold: ok, inserted 24
+setup-1  |   load PurchaseOrder: ok, inserted 1510
+setup-1  |   load PurchaseOrderLine: ok, inserted 2974
+setup-1  |   load SupplyShipment: ok, inserted 1667
+setup-1  |   load SupplyShipmentLine: ok, inserted 2602
+setup-1  |   load SalesOrder: ok, inserted 3620
+setup-1  |   load SalesOrderLine: ok, inserted 7161
+setup-1  |   load SalesShipment: ok, inserted 3934
+setup-1  |   load SalesShipmentLine: ok, inserted 6156
+setup-1  |   load DemandPlan: ok, inserted 38
+setup-1  |   load ProductInventory: ok, inserted 120
+setup-1  |   load own: ok, inserted 12
+setup-1  |   load history: FAILED, inserted 0, Field 'Rush.Reading.TempC' (value '32@%SYS.Python') failed validation
+setup-1  | FAIL  load dataset into the product  inserted 29917 rows, skipped 0 already there, rejected 1033, failures 2 (report: /data/load-report.json); history: Field 'Rush.Reading.TempC' (value '32@%SYS.Python') failed validation
+setup-1  | SETUP INCOMPLETE. The data did not load. Read the FAIL lines above and FIRST-RUN-UNKNOWNS.md.
