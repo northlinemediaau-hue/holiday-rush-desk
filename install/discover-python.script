@@ -1,9 +1,10 @@
 // Run by scripts/ci/collect_discovery.sh:  iris session IRIS -U SC < install/discover-python.script
 // The Python that runs inside IRIS: its version, its search path, and our two entry points (FIRST-RUN-UNKNOWNS.md U11, U12).
 set sys = ##class(%SYS.Python).Import("sys")
+set bi = ##class(%SYS.Python).Import("builtins")
 write "python ",sys.version,!
-write "path ",sys.path.__str__(),!
-try { set zi = ##class(%SYS.Python).Import("zoneinfo") write "zoneinfo available: ",zi.ZoneInfo("America/New_York").__str__(),! } catch ex { write "zoneinfo NOT available: ",ex.DisplayString(),! }
+write "path ",bi.str(sys.path),!
+try { set zi = ##class(%SYS.Python).Import("zoneinfo") write "zoneinfo available: ",bi.str(zi.ZoneInfo("America/New_York")),! } catch ex { write "zoneinfo NOT available: ",ex.DisplayString(),! }
 set mod = ##class(%SYS.Python).Import("bridge.entry")
 write mod.handle("GET","/api/meta","{}"),!
 write mod.handle("GET","/api/lots/next","{""item"":""PART004"",""asOf"":""2026-12-11""}"),!

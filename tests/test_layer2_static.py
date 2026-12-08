@@ -105,6 +105,47 @@ class ProductFiles(unittest.TestCase):
                 self.assertTrue(os.path.exists(os.path.join(ROOT, m)), m)
 
 
+class KpiDebugStep(unittest.TestCase):
+    """Round 4: one run must say why the product KPI value failed (FIRST-RUN-UNKNOWNS.md U8)."""
+
+    def test_both_workflows_write_kpi_debug_into_the_folder_that_is_pushed(self):
+        ci, disc = read(".github/workflows/ci.yml"), read(".github/workflows/discover.yml")
+        self.assertIn("scripts/ci/kpi_debug.py logs", ci)
+        self.assertIn("push_logs.sh logs stack", ci)
+        self.assertIn("scripts/ci/kpi_debug.py discovery", disc)
+        self.assertIn("push_logs.sh discovery discover", disc)
+        for text in (ci, disc):
+            self.assertIn("|| true", text.split("kpi_debug.py", 1)[1].split("\n", 1)[0])
+        # runs even when the self check failed
+        self.assertIn("if: always()", ci.split("KPI debug", 1)[1].split("Push logs", 1)[0])
+
+    def test_variants_are_new_names_and_the_real_two_are_never_posted_again(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("kpi_debug", os.path.join(ROOT, "scripts", "ci", "kpi_debug.py"))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        names = [n for n, _note, _body in mod.variants()]
+        self.assertEqual(names, ["RushDbgA", "RushDbgB", "RushDbgC", "RushDbgD"])
+        for _n, _note, body in mod.variants():
+            self.assertNotIn(body["name"], mod.REAL)
+            self.assertEqual(body["deepseeKpiSpec"]["cube"], "RushSupplierDelivery")
+
+    def test_debug_script_and_class_exist_and_the_iris_script_loads_the_class(self):
+        script = read("install/kpi-debug.script")
+        self.assertIn("install/KpiDump.cls", script)
+        cls = read("install/KpiDump.cls")
+        self.assertIn("Class Rush.Debug.KpiDump", cls)
+        for word in ("%DeepSee.ResultSet", "RushSupplierDelivery.Fact", "[Measures].Members"):
+            self.assertIn(word, cls)
+        self.assertIn("kpi-debug.txt", read("scripts/ci/kpi_debug.py"))
+
+    def test_cube_names_its_count_measure_like_the_products_own_cubes(self):
+        self.assertIn('countMeasureName="%COUNT"', read("src/Rush/Cube/SupplierDelivery.cls"))
+
+    def test_python_probe_script_has_no_dunder_calls(self):
+        self.assertNotIn("__str__", read("install/discover-python.script"))
+
+
 if __name__ == "__main__":
     unittest.main()
 

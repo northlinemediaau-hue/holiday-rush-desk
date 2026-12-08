@@ -52,6 +52,11 @@ jobs:
       - name: Self check
         shell: bash
         run: python3 scripts/selfcheck.py 2>&1 | tee logs/selfcheck.txt
+      - name: KPI debug (writes logs/kpi-debug.txt, never fails)
+        if: always()
+        shell: bash
+        run: python3 scripts/ci/kpi_debug.py logs || true
+        continue-on-error: true
       - name: Push logs
         if: always()
         env:

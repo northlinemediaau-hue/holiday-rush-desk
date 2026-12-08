@@ -58,3 +58,5 @@ Round 2 (review of the product layer, `LAYER2-REVIEW.md`, nothing run): the rese
 - IPM package, online demo, BI tool report: not attempted.
 
 Round 3: the top five shows at most two actions of a kind and the open humidity spell (stock exposed) is in it; contract 2.2 adds `top` and `more`; module.xml (IPM) added, unrun (U18); the New York offset uses zoneinfo when present.
+
+Round 4 (9 Dec 2026): cube count measure renamed to %COUNT after the KPI value answered HTTP 500; new debug step writes kpi-debug.txt in the stack and discover jobs; selfcheck FAIL lines show up to 600 characters; the Python probe no longer calls __str__ (syntax error in the session).

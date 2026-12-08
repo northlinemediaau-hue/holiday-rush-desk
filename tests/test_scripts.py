@@ -97,6 +97,19 @@ class SelfCheck(unittest.TestCase):
         self.assertTrue(rep.lines[0].startswith("FAIL"))
         self.assertIn("expected 1", rep.lines[0])
 
+    def test_fail_line_shows_up_to_600_characters_of_the_actual_text(self):
+        sys.path.insert(0, ROOT)
+        from scripts import selfcheck
+        rep = selfcheck.Report()
+        long_text = "x" * 590
+        rep.check("t", "long", "short", long_text)
+        self.assertIn(long_text, rep.lines[0])
+        rep.check("t", "longer", "short", "y" * 900)
+        self.assertLessEqual(rep.lines[1].split("actual ", 1)[1].count("y"), 600)
+        self.assertTrue(rep.lines[1].endswith("..."))
+        rep.check("t", "pass", "z" * 300, "z" * 300)     # a PASS line stays short
+        self.assertLess(len(rep.lines[2]), 400)
+
 
 if __name__ == "__main__":
     unittest.main()

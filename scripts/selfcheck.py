@@ -74,15 +74,16 @@ class Report:
     def check(self, task, name, expected, actual, ok=None):
         ok = (expected == actual) if ok is None else ok
         self.fail += 0 if ok else 1
-        self.lines.append("%s  %s | %s | expected %s | actual %s" % ("PASS" if ok else "FAIL", task, name, _s(expected), _s(actual)))
+        self.lines.append("%s  %s | %s | expected %s | actual %s" % (
+            "PASS" if ok else "FAIL", task, name, _s(expected), _s(actual, 160 if ok else 600)))   # a FAIL line shows up to 600 characters
 
     def skip(self, task, name, why):
         self.lines.append("SKIP  %s | %s | %s" % (task, name, why))
 
 
-def _s(v):
+def _s(v, limit=160):
     t = json.dumps(v, default=str) if not isinstance(v, str) else v
-    return t if len(t) < 160 else t[:157] + "..."
+    return t if len(t) <= limit else t[:limit - 3] + "..."
 
 
 def run(api, http, rep: Report):
@@ -113,7 +114,7 @@ def run(api, http, rep: Report):
             except ValueError:
                 pass
         want = round(100.0 * sum(w["on_time"] for w in EXPECTED["supplier_on_time"].values()) / sum(w["delivered"] for w in EXPECTED["supplier_on_time"].values()), 1)
-        shown = val if val is not None else "no number; HTTP %s %s" % (kst, " ".join(str(text).split())[:400])   # show the raw answer when it has no number
+        shown = val if val is not None else "no number; HTTP %s %s" % (kst, " ".join(str(text).split())[:560])   # show the raw answer when it has no number
         rep.check(t, "product KPI value (percent, +-0.1)", want, shown, ok=(val is not None and abs(val - want) <= 0.1))
 
     # ---- Task 2: the lot that expires next

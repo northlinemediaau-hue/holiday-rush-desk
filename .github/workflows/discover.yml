@@ -29,6 +29,9 @@ jobs:
       - name: Collect answers
         run: sh scripts/ci/collect_discovery.sh discovery
         continue-on-error: true
+      - name: KPI debug (writes discovery/kpi-debug.txt, never fails)
+        run: python3 scripts/ci/kpi_debug.py discovery || true
+        continue-on-error: true
       - name: Push logs to branch ci-logs
         if: always()
         env:
