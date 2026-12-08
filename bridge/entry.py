@@ -1,5 +1,5 @@
 """LAYER 2 entry points, called from ObjectScript (Rush.API, Rush.Task.IngestHumidity) and from scripts.
-Builds one Service per process. NOT RUN YET (see FIRST-RUN-UNKNOWNS.md U11, U12)."""
+Builds one Service per process. Has run on a GitHub runner (see FIRST-RUN-UNKNOWNS.md U11, U12)."""
 from __future__ import annotations
 
 import json
@@ -33,6 +33,8 @@ def get_service():
             svc = Service(IrisBackend(cfg), settings, warehouse_uid=cfg["weather"]["warehouse_location_uid"])
             svc.hooks = {"ingest": lambda q: ingest(svc, q), "load": lambda q: load(svc, q),
                          "discover": lambda q: discover(svc, q), "cube": lambda q: build_cube()}
+            from . import sco_http
+            svc.kpi_source = lambda basis: sco_http.product_kpi(basis, cfg)
             _service = svc
         return _service
 

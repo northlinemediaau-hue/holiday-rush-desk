@@ -1,5 +1,9 @@
 <!-- MIT License. Copyright (c) 2026 mruniverse -->
-# API contract (version 2.2)
+# API contract (version 2.3)
+
+## What changed in 2.3
+
+Additive. `/api/suppliers/on-time` has a new field `product_kpi`: the product's own KPI for the chosen basis, read live from the product's KPI API, or `null` when the product does not answer. The page then shows no proof line. Shape: `{name, value, raw, base, by_supplier:[{name, value, raw, base}]}`. `value` is a whole number: the product rounds up (67.03 becomes 68). `raw` is the on-time count and `base` the delivered count (all time, not the period). In mock mode the field holds a fixed sample.
 
 ## What changed in 2.2
 
@@ -56,7 +60,7 @@ Page settings, the item list for the search box, and where each number comes fro
 | Field | Type | Meaning |
 |---|---|---|
 | `app` | string | Name of the service. |
-| `contract_version` | string | This document's version. Now `"2.2"`. |
+| `contract_version` | string | This document's version. Now `"2.3"`. |
 | `as_of` | date | Today, by the back end. |
 | `generated_at` | datetime | When the back end made this answer. |
 | `mode` | string | `mock` or `live`. |
@@ -76,7 +80,7 @@ Page settings, the item list for the search box, and where each number comes fro
 
 ```json
 {
-  "app": "crunchco-warehouse", "contract_version": "2.2", "as_of": "2026-12-09",
+  "app": "crunchco-warehouse", "contract_version": "2.3", "as_of": "2026-12-09",
   "generated_at": "2026-12-09 06:15:00", "mode": "live",
   "warehouse": "LOC-WARE-001, Harrisburg PA",
   "rules": { "shelf_cutoff_days": 21, "humidity_threshold_pct": 70, "on_time_target_pct": 90,
@@ -139,6 +143,7 @@ How the back end counts:
 | `min_deliveries` | int | Under this many deliveries the page shows the count, not a percentage. |
 | `target_pct` | number | Target for the bar tick and the status words. |
 | `has_earlier_period` | bool | `false` when the data holds nothing before the current period. The page then prints "no earlier period to compare". |
+| `product_kpi` | object or null | New in 2.3. The product's own KPI (see above). `null` when the product does not answer. |
 | `suppliers` | list | One entry per supplier. |
 | `id` | string | Supplier id, for example `SUP-0001`. |
 | `name` | string | Supplier name. |

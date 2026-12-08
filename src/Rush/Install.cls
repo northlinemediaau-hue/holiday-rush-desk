@@ -1,4 +1,4 @@
-/// LAYER 2, NOT COMPILED YET. Everything done once at image build (and again, harmlessly, by Setup()).
+/// LAYER 2, compiled and run on a GitHub runner. Everything done once at image build (and again, harmlessly, by Setup()).
 /// Every property name below that is not obviously ours is a guess about Security.Applications (FIRST-RUN-UNKNOWNS.md U6, U7).
 /// The values come from config/product_assumptions.json, read by Python, so changing a guess is a one-line edit there.
 Class Rush.Install

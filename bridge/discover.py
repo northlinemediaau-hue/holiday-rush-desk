@@ -1,6 +1,6 @@
 """LAYER 2. The first-run discovery: asks the running product the questions our guesses rest on and writes the
 answers as plain text (workflow discover.yml and `docker compose run --rm setup discover` print it).
-Each section header names the FIRST-RUN-UNKNOWNS item it answers. NOT RUN YET."""
+Each section header names the FIRST-RUN-UNKNOWNS item it answers. Has run on a GitHub runner."""
 from __future__ import annotations
 
 import json

@@ -27,6 +27,7 @@ from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 
 from .dates import parse_naive
+from .fmt import pct_of
 
 BASES = ("committed", "requested")
 
@@ -124,7 +125,7 @@ def verdict(s: Shipment, as_of: date, basis: str, grace_days: int = 0):
 
 
 def _pct(a, b):
-    return None if b == 0 else round(a * 100.0 / b, 1)
+    return pct_of(a, b)
 
 
 def _tally(shipments, as_of, basis, grace, lo=None, hi=None):

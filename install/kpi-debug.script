@@ -1,5 +1,0 @@
-// Run by scripts/ci/kpi_debug.py:  iris session IRIS -U SC < install/kpi-debug.script
-// Loads the debug class (not part of the product install) and runs it.
-write "load: ",$system.OBJ.Load("/home/irisowner/app/install/KpiDump.cls","ck"),!
-do ##class(Rush.Debug.KpiDump).Run()
-halt

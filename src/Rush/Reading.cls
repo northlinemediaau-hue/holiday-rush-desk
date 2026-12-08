@@ -1,4 +1,4 @@
-/// LAYER 2, NOT COMPILED YET. One row per hour of humidity (UTC). Key: HourUtc as (HOUR is an SQL reserved word, so the property is not called Hour) "YYYY-MM-DD HH:MM:SS".
+/// LAYER 2, compiled and run on a GitHub runner. One row per hour of humidity (UTC). Key: HourUtc as (HOUR is an SQL reserved word, so the property is not called Hour) "YYYY-MM-DD HH:MM:SS".
 Class Rush.Reading Extends %Persistent
 {
 

@@ -2,7 +2,7 @@
 # Based on the organiser's sco-community-setup-example compose file (MIT, Copyright (c) 2026 InterSystems
 # Developer Community): same image, same web gateway, same ports. Differences: our image is built on top of the
 # organiser's, no durable ./external folder (every start is clean), and a one-shot "setup" service.
-# LAYER 2, NOT RUN YET.
+# LAYER 2, compiled and run on a GitHub runner.
 services:
   sco:
     build: .

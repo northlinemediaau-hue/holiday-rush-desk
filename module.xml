@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- LAYER 2, NOT YET RUN (FIRST-RUN-UNKNOWNS.md U18). Shaped after the organiser's REST template module.xml. -->
+<!-- LAYER 2, NOT EXERCISED: the image has no IPM (FIRST-RUN-UNKNOWNS.md U18). Shaped after the organiser's REST template module.xml. -->
 <Export generator="Cache" version="25">
   <Document name="holiday-rush-desk.ZPM">
     <Module>

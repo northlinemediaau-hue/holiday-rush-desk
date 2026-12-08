@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The setup sidecar: runs once after `docker compose up -d`, then exits. Standard library only.
-LAYER 2, NOT RUN YET (FIRST-RUN-UNKNOWNS.md U5 to U10).
+LAYER 2, compiled and run on a GitHub runner (FIRST-RUN-UNKNOWNS.md U5 to U10).
 
 Steps, each printed with its result; a failed step is printed and the rest still run where they can:
   1. wait until the product answers on its web address AND our web application /rush answers

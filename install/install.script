@@ -1,5 +1,5 @@
 // Run once at image build, in namespace SC:  iris session IRIS -U SC < install/install.script
-// LAYER 2, NOT RUN YET (FIRST-RUN-UNKNOWNS.md U6, U7, U11).
+// LAYER 2, compiled and run on a GitHub runner (FIRST-RUN-UNKNOWNS.md U6, U7, U11).
 set sc = $system.OBJ.LoadDir("/home/irisowner/app/src","ck",.errs,1)
 if $system.Status.IsError(sc) { do $system.Status.DisplayError(sc) }
 set sc = ##class(Rush.Install).Setup()

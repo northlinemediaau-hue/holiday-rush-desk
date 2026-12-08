@@ -1,4 +1,4 @@
-/// LAYER 2, NOT COMPILED YET (FIRST-RUN-UNKNOWNS.md U8). A business intelligence cube over supply shipments with
+/// LAYER 2, compiled and run on a GitHub runner (FIRST-RUN-UNKNOWNS.md U8). A business intelligence cube over supply shipments with
 /// two on-time levels: against the committed date and against the requested date. The KPIs in product/kpi/*.json read it.
 /// The count measure is named %COUNT, as in the product's own cubes (a KPI with kpiMeasure %COUNT fails otherwise). Level member keys are OnTime and Late. Shipments that have not arrived have no member there (null key).
 Class Rush.Cube.SupplierDelivery Extends %DeepSee.CubeDefinition

@@ -1,4 +1,4 @@
-/// LAYER 2, NOT COMPILED YET. Written without InterSystems software to hand (see FIRST-RUN-UNKNOWNS.md U6, U7, U11).
+/// LAYER 2, compiled and run on a GitHub runner (see FIRST-RUN-UNKNOWNS.md U6, U7, U11).
 /// The REST dispatch class of Holiday Rush Desk. It holds no logic: every /api/ path goes to the Python
 /// service (bridge/service.py), and every other path serves the dashboard page from /home/irisowner/app/ui.
 Class Rush.API Extends %CSP.REST

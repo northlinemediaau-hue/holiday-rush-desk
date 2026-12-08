@@ -166,10 +166,15 @@ def make_suppliers(ships, basis):
             "late_so_far": late_so_far(ships, sid, basis),
             "prev_deliveries": pot + plt, "prev_on_time_pct": pct(pot, pot + plt),
         })
+    import math
+    raw, base = sum(r["on_time"] for r in rows), sum(r["deliveries"] for r in rows)
+    kpi = {"name": "RushSupplierOnTime" + basis.capitalize(), "value": math.ceil(raw * 100.0 / base), "raw": raw, "base": base,
+           "by_supplier": [{"name": r["name"], "value": math.ceil(r["on_time"] * 100.0 / r["deliveries"]), "raw": r["on_time"], "base": r["deliveries"]}
+                           for r in rows if r["deliveries"]]}      # a fixed sample: the product rounds up to a whole number
     return {
         "as_of": iso(BASE), "basis": basis, "basis_label": BASIS_LABEL[basis],
         "period_days": RULES["period_days"], "min_deliveries": RULES["min_deliveries"],
-        "target_pct": RULES["on_time_target_pct"], "has_earlier_period": True, "suppliers": rows,
+        "target_pct": RULES["on_time_target_pct"], "has_earlier_period": True, "suppliers": rows, "product_kpi": kpi,
     }
 
 
@@ -525,7 +530,7 @@ def main():
     issues = make_issues(runs, worst["name"])
     actions = make_actions(sup["committed"], lots, hum, runs, issues, ships)
     meta = {
-        "app": "crunchco-warehouse", "contract_version": "2.2", "as_of": iso(BASE),
+        "app": "crunchco-warehouse", "contract_version": "2.3", "as_of": iso(BASE),
         "generated_at": ts(BASE, 6, 15), "mode": "mock",
         "warehouse": WAREHOUSE,
         "rules": RULES,

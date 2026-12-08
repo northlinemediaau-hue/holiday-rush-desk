@@ -66,7 +66,37 @@ def post_issue(payload: dict, cfg=None, opener=None) -> dict:
     return {"status": status, "body": body}
 
 
-def get_json(path: str, cfg=None, opener=None):
+def get_json(path: str, cfg=None, opener=None, timeout=30):
     cfg = cfg or assumptions.load()
-    status, text = _request("GET", cfg["web_base_url"].rstrip("/") + path, None, cfg, opener)
+    status, text = _request("GET", cfg["web_base_url"].rstrip("/") + path, None, cfg, opener, timeout)
     return status, text
+
+
+def _entry(e):
+    d = (e or {}).get("details") or {}
+    return {"value": e.get("value"), "raw": d.get("rawValue"), "base": d.get("baseValue")}
+
+
+def product_kpi(basis: str, cfg=None, opener=None):
+    """The product's own on-time KPI for one basis, read live: {name, value, raw, base, by_supplier:[{name, value, raw, base}]}.
+    Returns None when the product does not answer in time or the answer has another shape. Never raises.
+    The product rounds the value up to a whole number (seen on the product, FIRST-RUN-UNKNOWNS.md U8)."""
+    cfg = cfg or assumptions.load()
+    kpi = cfg["kpi"]
+    name = kpi["names"].get(basis)
+    if not name:
+        return None
+    path = kpi["values_path"].replace("{name}", name)
+    t = kpi.get("read_timeout_seconds", 3)
+    try:
+        st, text = get_json(path, cfg, opener, t)
+        st2, text2 = get_json(path + "?expandDimension=supplier", cfg, opener, t)
+        if st != 200 or st2 != 200:
+            return None
+        one = json.loads(text)["values"][0]
+        rows = [dict(_entry(e), name=str(e["label"])) for e in json.loads(text2)["values"]]
+        top = _entry(one)
+        return {"name": name, "value": top["value"], "raw": top["raw"], "base": top["base"],
+                "by_supplier": [{"name": r["name"], "value": r["value"], "raw": r["raw"], "base": r["base"]} for r in rows]}
+    except Exception:  # noqa: BLE001 - a missing proof line must never break the supplier panel
+        return None

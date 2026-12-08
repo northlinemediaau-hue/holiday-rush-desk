@@ -1,4 +1,4 @@
-/// LAYER 2, NOT COMPILED YET. The scheduled task: read the weather, store it, raise one issue per spell of high humidity.
+/// LAYER 2, compiled and run on a GitHub runner. The scheduled task: read the weather, store it, raise one issue per spell of high humidity.
 /// All the logic is Python (bridge/humidity_job.py). Registered by Rush.Install, hourly.
 Class Rush.Task.IngestHumidity Extends %SYS.Task.Definition
 {

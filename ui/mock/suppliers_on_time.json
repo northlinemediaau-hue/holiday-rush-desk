@@ -80,7 +80,51 @@
     "prev_deliveries": 4,
     "prev_on_time_pct": 75.0
    }
-  ]
+  ],
+  "product_kpi": {
+   "name": "RushSupplierOnTimeCommitted",
+   "value": 59,
+   "raw": 67,
+   "base": 115,
+   "by_supplier": [
+    {
+     "name": "Maple Lane Candy Co.",
+     "value": 43,
+     "raw": 11,
+     "base": 26
+    },
+    {
+     "name": "Brightwater Bakery Supply",
+     "value": 64,
+     "raw": 14,
+     "base": 22
+    },
+    {
+     "name": "Stonebridge Cocoa Works",
+     "value": 73,
+     "raw": 16,
+     "base": 22
+    },
+    {
+     "name": "Hillcrest Nut Growers",
+     "value": 65,
+     "raw": 13,
+     "base": 20
+    },
+    {
+     "name": "Fieldstone Snack Foods",
+     "value": 50,
+     "raw": 11,
+     "base": 22
+    },
+    {
+     "name": "Harborline Packaging",
+     "value": 67,
+     "raw": 2,
+     "base": 3
+    }
+   ]
+  }
  },
  "requested": {
   "as_of": "2026-12-09",
@@ -163,6 +207,50 @@
     "prev_deliveries": 3,
     "prev_on_time_pct": 66.7
    }
-  ]
+  ],
+  "product_kpi": {
+   "name": "RushSupplierOnTimeRequested",
+   "value": 76,
+   "raw": 91,
+   "base": 120,
+   "by_supplier": [
+    {
+     "name": "Maple Lane Candy Co.",
+     "value": 71,
+     "raw": 19,
+     "base": 27
+    },
+    {
+     "name": "Brightwater Bakery Supply",
+     "value": 74,
+     "raw": 17,
+     "base": 23
+    },
+    {
+     "name": "Stonebridge Cocoa Works",
+     "value": 87,
+     "raw": 20,
+     "base": 23
+    },
+    {
+     "name": "Hillcrest Nut Growers",
+     "value": 91,
+     "raw": 19,
+     "base": 21
+    },
+    {
+     "name": "Fieldstone Snack Foods",
+     "value": 55,
+     "raw": 12,
+     "base": 22
+    },
+    {
+     "name": "Harborline Packaging",
+     "value": 100,
+     "raw": 4,
+     "base": 4
+    }
+   ]
+  }
  }
 }

@@ -1,4 +1,4 @@
-/// LAYER 2, NOT COMPILED YET. Helpers used by the cube and the setup.
+/// LAYER 2, compiled and run on a GitHub runner. Helpers used by the cube and the setup.
 Class Rush.Util
 {
 

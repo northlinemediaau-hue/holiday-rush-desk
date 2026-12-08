@@ -1,4 +1,4 @@
-"""LAYER 2. The backend that reads the product with SQL. NOT RUN YET: no InterSystems software on the build machine.
+"""LAYER 2. The backend that reads the product with SQL. Has run on a GitHub runner.
 
 Everything here that is a guess is a guess about (a) how Embedded Python returns SQL rows, (b) SQL column names
 (core/mapping.py and config/product_assumptions.json hold those), (c) the global used for "last fetched".

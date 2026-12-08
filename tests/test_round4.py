@@ -1,0 +1,245 @@
+"""Round 4 slips seen on the real page: one rounding rule, one decimal, issue age, the 30 day note, the favicon."""
+import json
+import os
+import shutil
+import subprocess
+import sys
+import unittest
+from datetime import date, datetime, timezone
+
+from bridge.backend import MemoryBackend
+from bridge.service import Service
+from core.fmt import half_up, pct_of, pct_text
+from core.ranking import _supplier_actions
+from core.settings import Settings
+from tests import datadir
+
+ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+sys.path.insert(0, ROOT)
+
+
+def read(rel):
+    with open(os.path.join(ROOT, rel), encoding="utf-8") as f:
+        return f.read()
+
+
+class OneRoundingRule(unittest.TestCase):
+    def test_halves_go_up_and_one_decimal(self):
+        self.assertEqual(pct_of(165, 292), 56.5)
+        self.assertEqual(pct_of(1, 8), 12.5)
+        self.assertEqual(pct_of(1, 0), None)
+        self.assertEqual(pct_text(67), "67.0")
+        self.assertEqual(pct_text(56.5), "56.5")
+        self.assertEqual(half_up(94.5), 95)
+        self.assertEqual(half_up(0.5), 1)
+
+    def test_server_text_has_the_same_figure_as_the_number(self):
+        ans = {"period_days": 30, "target_pct": 90.0, "basis": "committed",
+               "suppliers": [{"id": "S1", "name": "Golden Oven Bakery", "on_time_pct": 56.5, "enough_data": True, "late": 127, "orders": 292,
+                              "prev_on_time_pct": 67.0, "next_due_days": 1, "not_yet_arrived": 0, "units_on_road": 0}]}
+        out = _supplier_actions(None, ans)[0]
+        self.assertIn("(56.5% on time by", out["reason"])
+        self.assertIn(", was 67.0%", out["reason"])
+        self.assertEqual(out["number"], 56.5)
+
+    @unittest.skipUnless(shutil.which("node"), "node not installed")
+    def test_page_shows_the_same_figure_and_one_decimal(self):
+        code = ("const a=require('./ui/app.js');"
+                "console.log(JSON.stringify([a.fmtNumber(56.5,'%','supplier'),a.fmtNumber(67,'%','supplier'),a.fmtPct1(67),a.fmtPct1(56.5),a.fmtNumber(94,'%','humidity')]))")
+        r = subprocess.run(["node", "-e", code], capture_output=True, text=True, cwd=ROOT)
+        self.assertEqual(json.loads(r.stdout), ["56.5%", "67.0%", "67.0%", "56.5%", "94%"])
+
+    def test_page_uses_the_one_decimal_formatter_for_the_table_and_tile(self):
+        js = read("ui/app.js")
+        self.assertIn("fmtPct1(r.on_time_pct)", js)
+        self.assertIn("fmtPct1(sum.pct)", js)
+        self.assertIn("fmtNumber(a.number, a.unit, a.kind)", js)
+
+
+# The real answers of the product, run 48189859785 (committed basis).
+REAL_ALL = '{"kpiName":"RushSupplierOnTimeCommitted","values":[{"label":"kpi","value":60,"details":{"rawValue":994,"baseValue":1667}}]}'
+REAL_BY = ('{"kpiName":"RushSupplierOnTimeCommitted","expandDimension":"supplier","values":['
+           '{"label":"Cocoa Ridge Chocolatiers","value":68,"details":{"rawValue":185,"baseValue":276}},'
+           '{"label":"Golden Oven Bakery","value":57,"details":{"rawValue":165,"baseValue":292}},'
+           '{"label":"Harvest Hollow Nut Co.","value":62,"details":{"rawValue":160,"baseValue":259}},'
+           '{"label":"North Pole Confections","value":56,"details":{"rawValue":169,"baseValue":304}},'
+           '{"label":"Prairie Crunch Snacks","value":58,"details":{"rawValue":153,"baseValue":267}},'
+           '{"label":"Ribbon & Box Packaging","value":61,"details":{"rawValue":162,"baseValue":269}}]}')
+WANT = {"Cocoa Ridge Chocolatiers": (185, 276), "Golden Oven Bakery": (165, 292), "Harvest Hollow Nut Co.": (160, 259),
+        "North Pole Confections": (169, 304), "Prairie Crunch Snacks": (153, 267), "Ribbon & Box Packaging": (162, 269)}
+
+
+class SelfCheckProductKpi(unittest.TestCase):
+    def run_check(self, all_text, by_text, want=None, kst=200, est=200):
+        from scripts import selfcheck
+        rep = selfcheck.Report()
+        by_name = {n: {"on_time": a, "delivered": b} for n, (a, b) in (want or WANT).items()}
+        selfcheck.check_product_kpi(rep, "t", kst, all_text, est, by_text, by_name)
+        return rep
+
+    def test_the_real_answers_pass(self):
+        rep = self.run_check(REAL_ALL, REAL_BY)
+        self.assertEqual(rep.fail, 0, rep.lines)
+        self.assertEqual(len(rep.lines), 2 + 6)
+
+    def test_a_wrong_count_fails(self):
+        want = dict(WANT, **{"Golden Oven Bakery": (166, 292)})
+        self.assertGreaterEqual(self.run_check(REAL_ALL, REAL_BY, want).fail, 1)
+
+    def test_a_value_two_points_off_fails(self):
+        self.assertEqual(self.run_check(REAL_ALL.replace('"value":60', '"value":62'), REAL_BY).fail, 1)
+
+    def test_an_error_answer_fails_and_shows_it(self):
+        rep = self.run_check('{"errors":[{"code":5002}]}', "{}", kst=500, est=500)
+        self.assertEqual(rep.fail, 2)
+        self.assertIn("5002", rep.lines[0])
+
+
+class _Resp:
+    def __init__(self, text, status=200):
+        self.text, self.status = text, status
+
+    def read(self):
+        return self.text.encode()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+
+class ProductKpiProof(unittest.TestCase):
+    def opener(self, calls=None, fail=False):
+        def f(req, timeout=None):
+            if fail:
+                raise OSError("down")
+            if calls is not None:
+                calls.append((req.full_url, timeout))
+            return _Resp(REAL_BY if "expandDimension" in req.full_url else REAL_ALL)
+        return f
+
+    def test_reads_the_two_answers_with_a_short_timeout(self):
+        from bridge import sco_http
+        calls = []
+        k = sco_http.product_kpi("committed", opener=self.opener(calls))
+        self.assertEqual((k["name"], k["value"], k["raw"], k["base"]), ("RushSupplierOnTimeCommitted", 60, 994, 1667))
+        self.assertEqual(len(k["by_supplier"]), 6)
+        self.assertEqual(k["by_supplier"][1], {"name": "Golden Oven Bakery", "value": 57, "raw": 165, "base": 292})
+        self.assertTrue(all(t <= 5 for _u, t in calls))
+
+    def test_requested_basis_uses_the_other_kpi_name(self):
+        from bridge import sco_http
+        calls = []
+        sco_http.product_kpi("requested", opener=self.opener(calls))
+        self.assertTrue(all("RushSupplierOnTimeRequested" in u for u, _t in calls))
+
+    def test_none_when_the_product_does_not_answer(self):
+        from bridge import sco_http
+        self.assertIsNone(sco_http.product_kpi("committed", opener=self.opener(fail=True)))
+
+    @unittest.skipUnless(datadir.data_dir(), "real dataset not found")
+    def test_service_answer_carries_product_kpi_or_null_and_version_2_3(self):
+        be = MemoryBackend.from_csv_dir(datadir.data_dir(), os.path.join(ROOT, "data", "own"),
+                                        os.path.join(ROOT, "data", "recorded", "open-meteo-harrisburg.json"))
+        svc = Service(be, Settings(as_of=date(2026, 12, 11)).validate(), clock=lambda: datetime(2026, 12, 11, 8, 0, tzinfo=timezone.utc))
+        self.assertIsNone(svc.suppliers_on_time({"asOf": "2026-12-11"})["product_kpi"])
+        seen = []
+        svc.kpi_source = lambda basis: seen.append(basis) or {"name": "N", "value": 1, "raw": 1, "base": 1, "by_supplier": []}
+        self.assertEqual(svc.suppliers_on_time({"asOf": "2026-12-11", "basis": "requested"})["product_kpi"]["name"], "N")
+        self.assertEqual(seen, ["requested"])
+        svc.kpi_source = lambda basis: 1 / 0
+        self.assertIsNone(svc.suppliers_on_time({"asOf": "2026-12-11"})["product_kpi"])
+        self.assertEqual(svc.dispatch("GET", "/api/meta", {})[1]["contract_version"], "2.3")
+
+    def test_page_has_the_proof_line_with_an_id_and_hides_it_without_data(self):
+        js = read("ui/app.js")
+        self.assertIn('id: "product-kpi-line"', js)
+        self.assertIn("The product rounds up to a whole number; this page shows one decimal.", js)
+        self.assertIn("if (!k || ", js)
+        self.assertIn("productKpiLine(d.product_kpi)", js)
+        self.assertIn("product_kpi", read("ui/API-CONTRACT.md"))
+        self.assertEqual(read("ui/API-CONTRACT.md"), read("docs/API-CONTRACT.md"))
+
+
+class IssueAge(unittest.TestCase):
+    def test_humidity_issue_is_aged_from_the_spell_not_from_the_wall_clock(self):
+        be = MemoryBackend({}, [])
+        be.issue_rows = lambda: [
+            {"uid": "rush-hum-20261124T060000Z", "description": "High humidity", "triggerObjectId": "RushHumidity",
+             "status": "open", "recordCreatedTime": "2026-12-08T23:43:27.329Z"},
+            {"uid": "other-1", "description": "Broken pallet", "triggerObjectId": "x", "status": "open",
+             "recordCreatedTime": "2026-12-08T23:43:27.329Z"}]
+        svc = Service(be, Settings(as_of=date(2026, 12, 11)).validate(), clock=lambda: datetime(2026, 12, 11, 8, 0, tzinfo=timezone.utc))
+        issues = {i["id"]: i for i in svc.issues({})["issues"]}
+        self.assertEqual(issues["rush-hum-20261124T060000Z"]["opened_at"], "2026-11-24 06:00:00")
+        self.assertEqual(issues["other-1"]["opened_at"], "2026-12-08 23:43:27")
+
+
+@unittest.skipUnless(datadir.data_dir(), "real dataset not found")
+class RealData(unittest.TestCase):
+    def test_every_delivery_is_inside_the_30_days_so_the_page_says_so(self):
+        be = MemoryBackend.from_csv_dir(datadir.data_dir(), os.path.join(ROOT, "data", "own"),
+                                        os.path.join(ROOT, "data", "recorded", "open-meteo-harrisburg.json"))
+        svc = Service(be, Settings(as_of=date(2026, 12, 11)).validate(), clock=lambda: datetime(2026, 12, 11, 8, 0, tzinfo=timezone.utc))
+        a = svc.suppliers_on_time({"asOf": "2026-12-11"})
+        self.assertIs(a["has_earlier_period"], False)
+        rows = svc.suppliers_on_time({"asOf": "2026-12-11", "detail": "1"})["detail"]["suppliers"]
+        self.assertEqual(sum(r["all_delivered"] for r in rows), sum(r["orders"] for r in rows))
+        self.assertIn("so this is all of it", read("ui/app.js"))
+
+
+class Favicon(unittest.TestCase):
+    def test_page_declares_an_icon_so_the_browser_does_not_ask_for_favicon_ico(self):
+        self.assertIn('<link rel="icon"', read("ui/index.html"))
+
+
+class ReadmeMatchesTheEvidence(unittest.TestCase):
+    def test_readme_has_no_stale_claims_or_placeholders(self):
+        readme = read("README.md")
+        for bad in ("never run", "NOT RUN YET", "Not yet run", "not yet run", "Screenshot placeholder", "OWNER", "TODO", "not yet seen from the running container"):
+            self.assertNotIn(bad, readme, bad)
+        import re
+        self.assertIsNone(re.search(r"\d{3} (Python )?unit tests", readme), "a fixed test count")
+
+    def test_readme_shows_the_six_screenshots_that_exist(self):
+        readme = read("README.md")
+        for name in ("dashboard-top", "actions", "suppliers", "next-lot", "humidity", "product-issues"):
+            rel = "docs/img/%s.png" % name
+            self.assertIn("](%s)" % rel, readme)
+            with open(os.path.join(ROOT, rel), "rb") as f:
+                self.assertEqual(f.read(4)[1:], b'PNG', rel)
+
+    def test_readme_keeps_the_honest_limits_and_the_kpi_paragraph(self):
+        readme = read("README.md")
+        for word in ("IPM was not exercised", "not on other machines", "forecast", "994 of 1,667", "1,381 of 1,667", "rounds up"):
+            self.assertIn(word, readme, word)
+
+    def test_source_headers_no_longer_say_not_run(self):
+        import glob
+        for path in glob.glob(os.path.join(ROOT, "**", "*"), recursive=True) + glob.glob(os.path.join(ROOT, ".github", "workflows", "*.yml")):
+            rel = os.path.relpath(path, ROOT).replace(os.sep, "/")
+            if not os.path.isfile(path) or rel.startswith(("tests/", "data/", "docs/img")) or rel.endswith((".png", ".md", ".pyc", ".json", ".csv")):
+                continue
+            if rel in ("module.xml", ".github/workflows/shots.yml"):
+                continue
+            with open(path, encoding="utf-8", errors="replace") as f:
+                text = f.read()
+            for bad in ("NOT RUN YET", "NOT COMPILED YET", "NOT YET RUN"):
+                self.assertNotIn(bad, text, "%s in %s" % (bad, rel))
+        self.assertIn("NOT EXERCISED", read("module.xml"))
+
+
+class Licence(unittest.TestCase):
+    def test_mit_licence_names_mruniverse_and_the_organisers_notice_stays_with_the_data(self):
+        lic = read("LICENSE")
+        self.assertTrue(lic.startswith("MIT License"))
+        self.assertIn("Copyright (c) 2026 mruniverse", lic)
+        self.assertIn("Permission is hereby granted, free of charge", lic)
+        notice = read("data/organiser/NOTICE.txt")
+        self.assertIn("InterSystems", notice)
+        self.assertTrue(os.path.isdir(os.path.join(ROOT, "licenses")))
+
+
+if __name__ == "__main__":
+    unittest.main()

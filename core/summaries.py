@@ -12,11 +12,12 @@ import math
 from datetime import date
 
 from .dates import parse_date, parse_naive
+from .fmt import pct_of
 from .lots import classify, REASON_EXPIRED, REASON_TOO_SOON
 
 
 def _pct(a, b):
-    return None if not b else round(a * 100.0 / b, 1)
+    return pct_of(a, b)
 
 
 def _f(x, bad: list | None = None) -> float:

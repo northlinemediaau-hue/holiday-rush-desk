@@ -106,16 +106,11 @@ def run(api, http, rep: Report):
     if http is None:
         rep.skip(t, "KPI RushSupplierOnTimeCommitted in the product", "needs the running product")
     else:
+        names = {r["id"]: r["name"] for r in ans["suppliers"]} if st == 200 else {}
+        by_name = {names.get(sid, sid): w for sid, w in EXPECTED["supplier_on_time"].items()}
         kst, text = http.get("/api/SC/scbi/v1/kpi/values/RushSupplierOnTimeCommitted", raw=True)
-        val = None
-        if kst == 200:
-            try:
-                val = _first_number(json.loads(text))
-            except ValueError:
-                pass
-        want = round(100.0 * sum(w["on_time"] for w in EXPECTED["supplier_on_time"].values()) / sum(w["delivered"] for w in EXPECTED["supplier_on_time"].values()), 1)
-        shown = val if val is not None else "no number; HTTP %s %s" % (kst, " ".join(str(text).split())[:560])   # show the raw answer when it has no number
-        rep.check(t, "product KPI value (percent, +-0.1)", want, shown, ok=(val is not None and abs(val - want) <= 0.1))
+        est, etext = http.get("/api/SC/scbi/v1/kpi/values/RushSupplierOnTimeCommitted?expandDimension=supplier", raw=True)
+        check_product_kpi(rep, t, kst, text, est, etext, by_name)
 
     # ---- Task 2: the lot that expires next
     t = "2 next lot"
@@ -162,6 +157,52 @@ def run(api, http, rep: Report):
     else:
         pst, text = http.get(http.prefix + "/", raw=True)
         rep.check(t, "page is served at %s/" % http.prefix, True, pst == 200 and "<html" in str(text).lower())
+
+
+def _json(text):
+    try:
+        return json.loads(text)
+    except (ValueError, TypeError):
+        return None
+
+
+def _value_ok(value, raw, base):
+    """The product answers a whole number and rounds up (67.03 gives 68). Accept the ceiling or the usual rounding of our percentage."""
+    import math
+    if not isinstance(value, (int, float)) or not base:
+        return False
+    p = raw * 100.0 / base
+    return value in (math.ceil(p), math.floor(p + 0.5)) and abs(value - p) <= 1.0
+
+
+def _entry(e):
+    d = (e or {}).get("details") or {}
+    return (e or {}).get("value"), d.get("rawValue"), d.get("baseValue")
+
+
+def check_product_kpi(rep, t, kst, text, est, etext, by_name):
+    """Compares the product's KPI answer with our own counts. by_name: {supplier name: {delivered, on_time, ...}}.
+    Counts must match exactly. The value must be our percentage rounded up or normally rounded (one point at most)."""
+    want_raw = sum(w["on_time"] for w in by_name.values())
+    want_base = sum(w["delivered"] for w in by_name.values())
+    body = _json(text) if kst == 200 else None
+    vals = (body or {}).get("values") or []
+    if not vals:
+        rep.check(t, "product KPI answers", "a value", "no value; HTTP %s %s" % (kst, " ".join(str(text).split())[:560]))
+    else:
+        value, raw, base = _entry(vals[0])
+        rep.check(t, "product KPI counts (on time, delivered)", [want_raw, want_base], [raw, base])
+        rep.check(t, "product KPI value (whole number, rounded up or normally)", "%s or %s" % (-(-want_raw * 100 // want_base), int(want_raw * 100.0 / want_base + 0.5)),
+                  value, ok=_value_ok(value, want_raw, want_base))
+    ebody = _json(etext) if est == 200 else None
+    got = {e.get("label"): _entry(e) for e in (ebody or {}).get("values") or []}
+    if not got:
+        rep.check(t, "product KPI by supplier", "six suppliers", "no values; HTTP %s %s" % (est, " ".join(str(etext).split())[:560]))
+    for name, w in sorted(by_name.items()):
+        if got:
+            value, raw, base = got.get(name, (None, None, None))
+            rep.check(t, "product KPI %s (on time, delivered)" % name, [w["on_time"], w["delivered"]], [raw, base],
+                      ok=([raw, base] == [w["on_time"], w["delivered"]] and _value_ok(value, w["on_time"], w["delivered"])))
 
 
 def _first_number(obj):

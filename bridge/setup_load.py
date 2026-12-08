@@ -1,5 +1,5 @@
 """LAYER 2. Loads the organiser's CSV files (already fetched and checked by setup/run_setup.py into /data/raw)
-and our own dataset into the product's tables with SQL INSERT. NOT RUN YET (FIRST-RUN-UNKNOWNS.md U1 to U4, U14).
+and our own dataset into the product's tables with SQL INSERT. Has run on a GitHub runner (FIRST-RUN-UNKNOWNS.md U1 to U4, U14).
 
 Rules (the same as the Workbench loader's, per TECH-NOTES 2.4): rows are only added; a row whose uid exists is
 skipped; files load in foreign-key order; a bad row is reported and skipped, never fatal; a table that fails

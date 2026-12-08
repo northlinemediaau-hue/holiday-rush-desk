@@ -1,4 +1,4 @@
-# NOT YET RUN. Starts the real stack on a GitHub runner and writes the answers to our first-run questions
+# Has run on GitHub. Starts the real stack on a GitHub runner and writes the answers to our first-run questions
 # (FIRST-RUN-UNKNOWNS.md) as plain text to the branch ci-logs. Start it by hand: Actions, discover, Run workflow.
 name: discover
 on:

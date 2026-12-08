@@ -1,4 +1,4 @@
-/// LAYER 2, NOT COMPILED YET. One row per spell of high humidity that already has an issue.
+/// LAYER 2, compiled and run on a GitHub runner. One row per spell of high humidity that already has an issue.
 Class Rush.Window Extends %Persistent
 {
 

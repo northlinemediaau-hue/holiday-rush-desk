@@ -7,6 +7,7 @@ the page ignores fields it does not know. Divergences from the contract are list
 from __future__ import annotations
 
 import json
+import re
 from datetime import datetime, timedelta, timezone
 
 from core import humidity as hum
@@ -14,11 +15,12 @@ from core import lots as L
 from core import ontime as O
 from core import ranking, summaries
 from core.dates import UTC, parse_date, ts_text
+from core.fmt import pct_of
 from core.geo import parse_coordinates
 from core.settings import Settings, now_instant
 
 APP_NAME = "holiday-rush-desk"
-CONTRACT_VERSION = "2.2"
+CONTRACT_VERSION = "2.3"
 SOURCE_NAMES = {"live": "Open-Meteo", "recorded": "Open-Meteo (recorded copy)", "generated": "generated history (our own data)"}
 
 
@@ -150,7 +152,7 @@ class Service:
             kind = "humidity" if str(r.get("triggerObjectId") or "") == "RushHumidity" else "other"
             desc = str(r.get("description") or r.get("uid"))
             out.append({"id": str(r["uid"]), "kind": kind, "title": desc.split(". ")[0][:140],
-                        "opened_at": _naive_text(r.get("recordCreatedTime")) or ((as_of or self.settings.as_of).isoformat() + " 00:00:00"),
+                        "opened_at": _spell_opened(r) or _naive_text(r.get("recordCreatedTime")) or ((as_of or self.settings.as_of).isoformat() + " 00:00:00"),
                         "target": "#humidity" if kind == "humidity" else "#issues"})
         return sorted(out, key=lambda i: (i["opened_at"], i["id"]))
 
@@ -212,7 +214,7 @@ class Service:
         for x in r["suppliers"]:
             n = x["orders"]
             rows.append({"id": x["id"], "name": x["name"], "deliveries": n, "on_time": x["on_time"], "late": x["late"],
-                         "on_time_pct": None if n == 0 else round(x["on_time"] * 100.0 / n, 1),
+                         "on_time_pct": pct_of(x["on_time"], n),
                          "late_days": int(x["late_days"]), "late_so_far": x["late_so_far"],
                          "prev_deliveries": x["prev_orders"],
                          "prev_on_time_pct": None})
@@ -222,8 +224,19 @@ class Service:
             row["prev_on_time_pct"] = prev.get(row["id"]) if row["prev_deliveries"] else None
         body = {"as_of": r["as_of"], "basis": r["basis"], "basis_label": _basis_label(r["basis"]),
                 "period_days": r["period_days"], "min_deliveries": r["min_orders"], "target_pct": r["target_pct"],
-                "has_earlier_period": r["has_earlier_period"], "suppliers": rows}
+                "has_earlier_period": r["has_earlier_period"], "suppliers": rows,
+                "product_kpi": self._product_kpi(r["basis"])}
         return self._out(q, body, r)
+
+    def _product_kpi(self, basis):
+        """The product's own KPI for this basis (contract 2.3), or None. kpi_source is set only when the product runs."""
+        src = getattr(self, "kpi_source", None)
+        if src is None:
+            return None
+        try:
+            return src(basis)
+        except Exception:  # noqa: BLE001
+            return None
 
     def _supplier_prev_pct(self, s, basis, unit):
         from dataclasses import replace
@@ -336,6 +349,19 @@ def _naive(dt) -> str:
     if dt.tzinfo is not None:
         dt = dt.astimezone(UTC)
     return dt.strftime(NAIVE)
+
+
+_SPELL_UID = re.compile(r"hum-(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$")
+
+
+def _spell_opened(row):
+    """When a humidity spell opened, read from the issue id (rush-hum-<start time>, the key of our Rush.Window record).
+    The product's recordCreatedTime is the wall clock of the run that wrote the issue. It must never be compared
+    with the pinned as-of date, so a humidity issue is aged from the spell's own opening time."""
+    if str(row.get("triggerObjectId") or "") != "RushHumidity":
+        return None
+    m = _SPELL_UID.search(str(row.get("uid") or ""))
+    return None if not m else "%s-%s-%s %s:%s:%s" % m.groups()
 
 
 def _naive_text(v):

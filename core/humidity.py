@@ -14,6 +14,7 @@ import math
 from datetime import date, datetime, timedelta
 
 from .dates import UTC, parse_ts, ts_text
+from .fmt import half_up
 
 # Higher number wins when two sources give the same hour.
 SOURCE_PRIORITY = {"live": 3, "recorded": 2, "generated": 1}
@@ -207,7 +208,7 @@ def describe_window(w: Window, location_id: str, open_pct: float) -> str:
     when = ts_text(w.start, "%d %b around %H UTC")
     kind = "Forecast high humidity" if w.forecast else "High humidity"
     text = "%s at warehouse %s. Peak %d percent (alert level %d), opened %s." % (
-        kind, location_id.replace("-", " "), round(w.peak_pct), round(open_pct), when)
+        kind, location_id.replace("-", " "), half_up(w.peak_pct), half_up(open_pct), when)
     return text[:ISSUE_DESCRIPTION_MAX]
 
 

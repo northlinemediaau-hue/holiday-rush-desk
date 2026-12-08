@@ -202,6 +202,14 @@ function nextAnswer(item, lots, today, cutoff) {
 /* ---- suppliers ---- */
 function pct(part, whole) { return whole > 0 ? Math.round(part / whole * 1000) / 10 : null; }
 function isSmall(deliveries, min) { return !(deliveries >= (isNum(min) ? min : DEFAULTS.min_deliveries)); }
+/* One decimal, always, for on-time percentages: 56.5%, 67.0%. Same rule as core/fmt.py (halves go up). */
+function fmtPct1(p) { return p == null ? "none" : (Math.round(p * 10) / 10).toFixed(1) + "%"; }
+function fmtNumber(n, unit, kind) {
+  if (!isNum(n)) return "";
+  if (unit === "%") return (kind === "supplier" ? fmtPct1(n) : (Number.isInteger(n) ? String(n) : (Math.round(n * 10) / 10).toFixed(1)) + "%");
+  const t = unit === "%" ? String(Math.round(n)) : (Math.round(n) === n ? fmtInt(n) : String(n));
+  return unit === "%" ? t + "%" : t + (unit ? " " + unit : "");
+}
 function fmtPct(p) { return p == null ? "none" : (Math.round(p) === p ? String(p) : p.toFixed(1)) + "%"; }
 
 /* 'ok' at or above target, 'watch' within 15 points below it, otherwise 'bad'. */
@@ -278,7 +286,7 @@ if (typeof module !== "undefined" && module.exports) {
   module.exports = {
     CONFIG, DEFAULTS, RANK_RULE, compareActions, rankActions, topActions,
     fmtInt, plural, shortId, fmtMoney, expiryShares, parseTs, nextLotOtherReading, dayNum, dayStr, daysBetween, fmtDate, fmtDateTime, classifyLot, compareLots, fefoSort, nextLot, nextAnswer,
-    pct, isSmall, fmtPct, rateBand, trendOf, summarizeSuppliers, sortSuppliers, shiftDates, parseStockTarget, ApiError,
+    pct, isSmall, fmtPct, fmtPct1, fmtNumber, rateBand, trendOf, summarizeSuppliers, sortSuppliers, shiftDates, parseStockTarget, ApiError,
   };
 }
 
@@ -536,7 +544,7 @@ function renderTiles() {
     const sum = summarizeSuppliers(sp.value.suppliers);
     const target = isNum(sp.value.target_pct) ? sp.value.target_pct : R.on_time_target_pct;
     const band = rateBand(sum.pct, target);
-    setTile("tile-ontime", sum.pct == null ? "No deliveries" : fmtPct(sum.pct),
+    setTile("tile-ontime", sum.pct == null ? "No deliveries" : fmtPct1(sum.pct),
       h("span", null, h("span", { class: "band band-" + band }, badgeWord(band)), " target " + target + "%, " + plural(sum.deliveries, "delivery", "deliveries")));
   } else {
     head.textContent = "On-time deliveries";
@@ -640,11 +648,6 @@ function urgencyChip(d) {
   if (d <= 0) return h("span", { class: "chip chip-now" }, icon("warn"), "Act now");
   return h("span", { class: "chip chip-soon" }, icon("clock"), "Within " + plural(d, "day"));
 }
-function fmtNumber(n, unit) {
-  if (!isNum(n)) return "";
-  const t = unit === "%" ? String(Math.round(n)) : (Math.round(n) === n ? fmtInt(n) : String(n));
-  return unit === "%" ? t + "%" : t + (unit ? " " + unit : "");
-}
 function renderActions() {
   const p = panel("actions-body");
   const st = state.actions;
@@ -688,7 +691,7 @@ function renderActions() {
         h("p", { class: "reason" }, a.reason),
         a.target ? h("a", { class: "act-link", href: safeHref(a.target) }, "Show details", h("span", { class: "sr-only" }, " for " + a.title), icon("arrow")) : null),
       h("p", { class: "act-num" },
-        h("strong", null, fmtNumber(a.number, a.unit)), h("span", null, a.number_label || "")));
+        h("strong", null, fmtNumber(a.number, a.unit, a.kind)), h("span", null, a.number_label || "")));
   }));
   const kinds = Object.keys(moreByKind);
   const more = ranked.length - shown.length;
@@ -768,7 +771,7 @@ function renderSuppliers() {
     } else {
       onTime = h("div", { class: "ontime" },
         h("div", { class: "ontime-top" },
-          h("strong", null, fmtPct(r.on_time_pct)),
+          h("strong", null, fmtPct1(r.on_time_pct)),
           h("span", { class: "band band-" + band }, badgeWord(band)),
           h("span", { class: "basis-tag" }, "by " + bs)),
         bar(r.on_time_pct, target, false));
@@ -785,7 +788,9 @@ function renderSuppliers() {
       h("td", { "data-label": "Trend" }, trendCell(t, d.has_earlier_period === false)));
   });
   p.ready(
-    h("p", { class: "basis-line" }, h("strong", null, "Basis: "), "promised date is " + label + ". A delivery is on time if it arrived on or before that date. Last " + days + " days."),
+    h("p", { class: "basis-line" }, h("strong", null, "Basis: "), "promised date is " + label + ". A delivery is on time if it arrived on or before that date. Last " + days + " days." +
+      (d.has_earlier_period === false ? " Every delivery in the data falls in these " + days + " days, so this is all of it." : "")),
+    productKpiLine(d.product_kpi),
     h("div", { class: "table-wrap", role: "region", "aria-label": "Supplier on-time table", tabindex: "0" },
       h("table", { class: "tbl suppliers" },
         h("caption", { class: "sr-only" }, "On-time delivery by supplier against " + label + ", last " + days + " days, with trend against the " + days + " days before"),
@@ -795,6 +800,13 @@ function renderSuppliers() {
       "With fewer than " + min + " deliveries we show the count, not a percentage. A trend needs " + min + " or more in both periods. " +
       "Late so far counts shipments still on the road that are already past the date. They are not in the percentage."));
   syncSortSelect();
+}
+
+/* One quiet line of proof: what the product's own KPI reports. Not shown when the product did not answer (product_kpi is null). */
+function productKpiLine(k) {
+  if (!k || !isNum(k.value) || !isNum(k.raw) || !isNum(k.base)) return null;
+  return h("p", { id: "product-kpi-line", class: "legend muted" },
+    "The product's own KPI " + k.name + " reports " + k.value + " (" + fmtInt(k.raw) + " of " + fmtInt(k.base) + "). The product rounds up to a whole number; this page shows one decimal.");
 }
 
 /* ---------- stock by expiry ---------- */

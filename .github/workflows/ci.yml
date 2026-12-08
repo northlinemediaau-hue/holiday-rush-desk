@@ -1,4 +1,4 @@
-# NOT YET RUN. Unit tests (need the dataset, fetched at the pinned commit), then the real stack and the self check.
+# Has run on GitHub. Unit tests (need the dataset, fetched at the pinned commit), then the real stack and the self check.
 # Logs go to the branch ci-logs.
 name: ci
 on:
@@ -52,11 +52,6 @@ jobs:
       - name: Self check
         shell: bash
         run: python3 scripts/selfcheck.py 2>&1 | tee logs/selfcheck.txt
-      - name: KPI debug (writes logs/kpi-debug.txt, never fails)
-        if: always()
-        shell: bash
-        run: python3 scripts/ci/kpi_debug.py logs || true
-        continue-on-error: true
       - name: Push logs
         if: always()
         env:

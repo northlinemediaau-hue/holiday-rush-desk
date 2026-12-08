@@ -45,6 +45,8 @@
   "kpi": {
     "definitions_path": "/api/SC/scbi/v1/kpi/definitions",
     "values_path": "/api/SC/scbi/v1/kpi/values/{name}",
+    "names": {"committed": "RushSupplierOnTimeCommitted", "requested": "RushSupplierOnTimeRequested"},
+    "read_timeout_seconds": 3,
     "files": ["product/kpi/RushSupplierOnTimeCommitted.json", "product/kpi/RushSupplierOnTimeRequested.json"],
     "cube_name": "RushSupplierDelivery",
     "late_hours_helper": "##class(SC.Core.Util.CubeUtil).getHoursLate"

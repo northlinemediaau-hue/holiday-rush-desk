@@ -18,6 +18,7 @@ from __future__ import annotations
 
 from datetime import date
 
+from .fmt import pct_text
 from .lots import classify, select_next_lot
 from . import humidity as hum
 
@@ -200,7 +201,7 @@ def _supplier_actions(s, supplier_answer: dict) -> list:
     for sup in rows:
         pct = sup["on_time_pct"]
         prev = sup.get("prev_on_time_pct")
-        prev_txt = "" if prev is None else ", was %d%%" % round(prev)
+        prev_txt = "" if prev is None else ", was %s%%" % pct_text(prev)
         n_open = sup.get("not_yet_arrived", 0)
         road = sup.get("units_on_road")
         if n_open:
@@ -210,8 +211,8 @@ def _supplier_actions(s, supplier_answer: dict) -> list:
         out.append({
             "id": "A-supplier-" + sup["id"], "kind": "supplier",
             "title": "Call %s about late deliveries" % sup["name"],
-            "reason": "%d of %d deliveries were late in the last %d days (%d%% on time by %s%s).%s"
-                      % (sup["late"], sup["orders"], supplier_answer["period_days"], round(pct),
+            "reason": "%d of %d deliveries were late in the last %d days (%s%% on time by %s%s).%s"
+                      % (sup["late"], sup["orders"], supplier_answer["period_days"], pct_text(pct),
                          "the supplier's committed date" if supplier_answer.get("basis", "committed") == "committed"
                          else "the date Sam requested", prev_txt, tail),
             "number": pct, "unit": "%", "number_label": "on time, last %d days" % supplier_answer["period_days"],

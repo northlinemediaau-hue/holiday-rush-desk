@@ -2,7 +2,7 @@
 
 **TL;DR.** Sam runs the CrunchCo warehouse. On Monday morning this app tells Sam which suppliers are late, which lot to ship next, whether the air is too damp for the cookies, and what to do first. It runs inside the InterSystems Supply Chain Orchestrator Community container, from the organiser's own data.
 
-> **Status, plainly.** The decision logic (Python, 303 unit tests) is tested here against the organiser's real files. The parts that need the InterSystems container (classes, SQL on the product's tables, the web application, the KPI, the scheduled task, Docker Compose) were written without any InterSystems software to hand and have **never been run**. They are marked "not yet run" everywhere. The first real run is expected to need small fixes, and every guess is listed with its one-line fix in [FIRST-RUN-UNKNOWNS.md](FIRST-RUN-UNKNOWNS.md). See [What is and is not verified](#what-is-and-is-not-verified).
+> **Status, plainly.** This has run on a GitHub-hosted runner (ubuntu-latest) with the organiser's image 2026.1: the stack came up healthy, the 17 organiser tables loaded (30,950 rows, none refused), the page is served at `/rush/`, the cube built, both KPIs answer inside the product (994 of 1,667 on the committed basis; 1,381 of 1,667 on the requested basis), six humidity issues were created through the product's issue API and a second run created none. The self check result of each run is in the Actions tab. Honest limits: it has only run on that runner, not on other machines; IPM was not exercised (the image has no IPM); humidity is a live Open-Meteo call, and before 11 Dec 2026 the last hours up to the pinned date are forecast. See [What is and is not verified](#what-is-and-is-not-verified).
 
 ## The four tasks
 
@@ -13,7 +13,7 @@
 | 3 | Humidity from Open-Meteo (a recorded file when offline). One issue per continuous high-humidity spell, through the SCO issue API. Runs hourly, or on demand. | `sh scripts/ingest-humidity` | `source: live` (or `recorded`), the number of readings added, spells found, issues created. A second run creates none. Windows are listed by `curl "http://localhost:52773/rush/api/humidity?detail=1"`. | [core/humidity.py](core/humidity.py), [bridge/humidity_job.py](bridge/humidity_job.py), [src/Rush/Task](src/Rush/Task/IngestHumidity.cls) |
 | 4 | Dashboard: a page served by the same container, and the KPI inside the product. | Open `http://localhost:52773/rush/` | Four headline numbers, the "do first today" list, suppliers, stock by expiry, humidity, open issues, late sales orders, revenue by product. | [ui/](ui), [bridge/service.py](bridge/service.py) |
 
-"Expected output" above comes from the unit tests (same code, same data, as of 11 Dec 2026). It is **expected after the first real run**, not yet seen from the running container.
+"Expected output" above comes from the unit tests (same code, same data, as of 11 Dec 2026). The running product gave the same counts for the KPI (994 of 1,667).
 
 Check all four at once: `python scripts/selfcheck.py` prints PASS or FAIL for each check with the expected and actual values. (`--local <csv folder>` runs it in process, without the container; that is what the tests do.)
 
@@ -29,13 +29,29 @@ open http://localhost:52773/rush/
 
 The `chmod` line lets the gateway container write its own folder. `open` is for macOS; on other systems open the address in a browser.
 
-The first start loads about 4.6 MB of data and builds the cube. The 17 data files are in the repository ([data/organiser](data/organiser)), so start-up does not fetch them from GitHub. Watch it with `docker compose logs -f setup`. It ends with one of three lines. `SETUP COMPLETE`: every step passed. `SETUP COMPLETE WITH FAILURES: ...`: the data loaded, but a later step (cube, KPI, humidity, self check) failed; the container then exits with code 1, and `docker compose ps -a` shows it. `SETUP INCOMPLETE ...`: the product did not answer or the data did not load. Start-up time has not been measured yet. The page works before that line only partly: the numbers appear once the data is loaded.
+The first start loads about 4.6 MB of data and builds the cube. The 17 data files are in the repository ([data/organiser](data/organiser)), so start-up does not fetch them from GitHub. Watch it with `docker compose logs -f setup`. It ends with one of three lines. `SETUP COMPLETE`: every step passed. `SETUP COMPLETE WITH FAILURES: ...`: the data loaded, but a later step (cube, KPI, humidity, self check) failed; the container then exits with code 1, and `docker compose ps -a` shows it. `SETUP INCOMPLETE ...`: the product did not answer or the data did not load. The page works before that line only partly: the numbers appear once the data is loaded.
 
 If your computer has more than 20 CPU cores, the Community image refuses to start. Use `docker compose -f docker-compose.yml -f docker-compose.cores.yml up -d`.
 
 "Today" is a setting. It is 11 Dec 2026 by default, the day the organiser said may be treated as today. Change it in `.env` (copy `.env.example`), or per request with `?asOf=2026-12-20`.
 
-*(Screenshot placeholder. None has been taken: the page has not been seen running on the product yet.)*
+![The top of the dashboard on the running product](docs/img/dashboard-top.png)
+*The top of the dashboard: four headline numbers.*
+
+![The do-first-today list](docs/img/actions.png)
+*The "do first today" list, ranked.*
+
+![Supplier on-time delivery](docs/img/suppliers.png)
+*Supplier on-time delivery by supplier, with the product's own KPI line.*
+
+![The lot that expires next](docs/img/next-lot.png)
+*The in-stock lot that expires next, for one item.*
+
+![Humidity](docs/img/humidity.png)
+*Humidity readings and the high spells.*
+
+![Issues created in the product](docs/img/product-issues.png)
+*The humidity issues as the product's own issue API lists them.*
 
 ## Bonus table
 
@@ -43,9 +59,9 @@ Only bonuses that the code in this repository meets are listed. Nothing here dep
 
 | Bonus | Proof | Added |
 |---|---|---|
-| Docker Container Usage (2) | [Dockerfile](Dockerfile), [docker-compose.yml](docker-compose.yml), the three commands above. Not yet run. | + |
-| Embedded Python (3) | The service, the humidity job and the data loader are Python that runs inside IRIS: [bridge/entry.py](bridge/entry.py) is imported by [Rush.API](src/Rush/API.cls) and [Rush.Task.IngestHumidity](src/Rush/Task/IngestHumidity.cls) with `##class(%SYS.Python).Import`. Not yet run. | + |
-| Build Your Own Dataset (3) | [data/own](data/own): two demo items and ten inventory lots with chosen expiry dates around the 21-day line, and 15 days of generated hourly humidity that holds two known high-humidity spells. Generated by [tools/make_own_dataset.py](tools/make_own_dataset.py) with a fixed seed. It is labelled as generated, loaded with the organiser's data, and used by the lot API and the humidity job. Not yet run in the container. | + |
+| Docker Container Usage (2) | [Dockerfile](Dockerfile), [docker-compose.yml](docker-compose.yml), the three commands above. Run on a GitHub-hosted runner. | + |
+| Embedded Python (3) | The service, the humidity job and the data loader are Python that runs inside IRIS: [bridge/entry.py](bridge/entry.py) is imported by [Rush.API](src/Rush/API.cls) and [Rush.Task.IngestHumidity](src/Rush/Task/IngestHumidity.cls) with `##class(%SYS.Python).Import`. Run on a GitHub-hosted runner. | + |
+| Build Your Own Dataset (3) | [data/own](data/own): two demo items and ten inventory lots with chosen expiry dates around the 21-day line, and 15 days of generated hourly humidity that holds two known high-humidity spells. Generated by [tools/make_own_dataset.py](tools/make_own_dataset.py) with a fixed seed. It is labelled as generated, loaded with the organiser's data, and used by the lot API and the humidity job. Run on a GitHub-hosted runner. | + |
 
 Not claimed: BI visualization, IPM, online demo, Community idea, bug, survey, articles, video.
 
@@ -53,15 +69,19 @@ Not claimed: BI visualization, IPM, online demo, Community idea, bug, survey, ar
 
 | Part | State | Basis |
 |---|---|---|
-| Lot rule, on-time rule, humidity windows, ranking, settings, column mapping | **Tested** | 303 Python unit tests. The organiser's 17 files are bundled in [data/organiser](data/organiser) (pinned commit, SHA-256 checked), so none is skipped on a clean clone; if the files are removed, 45 real-data tests skip and the run ends with a loud line saying so. Every supplier and every item equals an independent answer ([tests/fixtures/expected.json](tests/fixtures/expected.json), made by a separate script) and a second oracle ([tools/oracle.py](tools/oracle.py)). |
-| REST answers (field names, types) | **Tested** | Every endpoint answer for all 26 items (16 parts, 8 baskets, 2 demo items), both on-time bases and the error cases is checked with the UI's own `ui/tests/contract-spec.js` (64 answers, all pass). |
+| Lot rule, on-time rule, humidity windows, ranking, settings, column mapping | **Tested** | The Python unit tests (the count is in the Actions tab). The organiser's 17 files are bundled in [data/organiser](data/organiser) (pinned commit, SHA-256 checked), so none is skipped on a clean clone; if the files are removed, the real-data tests skip and the run ends with a loud line saying so. Every supplier and every item equals an independent answer ([tests/fixtures/expected.json](tests/fixtures/expected.json), made by a separate script) and a second oracle ([tools/oracle.py](tools/oracle.py)). |
+| REST answers (field names, types) | **Tested** | Every endpoint answer for all 26 items (16 parts, 8 baskets, 2 demo items), both on-time bases and the error cases is checked with the UI's own `ui/tests/contract-spec.js` (all pass). |
 | SQL and loading logic | **Tested on sqlite** | [tests/test_iris_layer_on_sqlite.py](tests/test_iris_layer_on_sqlite.py) runs the loader, the backend and the humidity job against sqlite behind a fake `iris` module. This proves the statements and row handling, **not** IRIS SQL. |
-| ObjectScript classes, web application, cube, KPI registration, scheduled task | **Not run** | No InterSystems software on the build machine. |
-| Docker image, Compose, setup container | **Not run** | No Docker on the build machine. |
-| Workflows [discover.yml](.github/workflows/discover.yml), [ci.yml](.github/workflows/ci.yml) | **Not yet run** | They exist to answer the open questions on a real runner and write plain-text logs to the branch `ci-logs`. |
-| Open-Meteo live call | Seen once from the build machine | The recorded file in [data/recorded](data/recorded) is a real answer from that call. |
+| ObjectScript classes, web application, cube, KPI registration | **Run on a runner** | Compiled and used on a GitHub-hosted runner with the organiser's image: the web application answers, the cube builds, both KPIs answer, issues are created. Not run on other machines. |
+| Hourly scheduled task | **Created, firing not seen** | The task is registered at install. A run on its own schedule has not been watched; the ingest was started by the setup container. |
+| Docker image, Compose, setup container | **Run on a runner** | The stack starts, the setup container loads 30,950 rows (none refused) and exits. |
+| IPM package ([module.xml](module.xml)) | **Not exercised** | The organiser's image has no IPM, so the module was never loaded. |
+| Workflows [ci.yml](.github/workflows/ci.yml), [discover.yml](.github/workflows/discover.yml) | **Run** | They start the stack on a runner, run the self check and write plain-text logs to the branch `ci-logs`. |
+| Open-Meteo live call | Seen from the build machine and from the runner | The recorded file in [data/recorded](data/recorded) is a real answer from that call. |
 
-Evidence level of the product facts used (image name, ports 52773 and 1972, namespace `SC`, tables `SC_Data.*`, REST paths) comes from the organiser's repositories and documentation. Column names and the issue fields are best guesses, kept in one place each: [core/mapping.py](core/mapping.py) and [config/product_assumptions.json](config/product_assumptions.json).
+Evidence level of the product facts used (image name, ports 52773 and 1972, namespace `SC`, tables `SC_Data.*`, REST paths) comes from the organiser's repositories and documentation. Column names and the issue fields were guesses first and have been seen working on the product. They stay in one place each: [core/mapping.py](core/mapping.py) and [config/product_assumptions.json](config/product_assumptions.json).
+
+**The KPI lives in the product.** The two definitions are the JSON files in [product/kpi](product/kpi) (`RushSupplierOnTimeCommitted` and `RushSupplierOnTimeRequested`). They read the cube `RushSupplierDelivery` ([src/Rush/Cube](src/Rush/Cube/SupplierDelivery.cls)) and the setup container registers them with `POST /api/SC/scbi/v1/kpi/definitions`. Call one with `curl -u SuperUser:SYS http://localhost:52773/api/SC/scbi/v1/kpi/values/RushSupplierOnTimeCommitted`, and add `?expandDimension=supplier` for one entry per supplier. The product answers a whole number and rounds up, so it reports 60 where this page shows 59.6: it is the same result, 994 of 1,667, and the answer carries both counts. The supplier panel prints the product's own figure next to ours.
 
 ## Rules and the reasons for them
 
@@ -217,7 +237,7 @@ Example answer, `GET /rush/api/lots/next?item=PART004`:
 
 **Two layers.** The decisions live in `core/` (standard library Python, no product needed). The glue to the product lives in `bridge/` and `src/Rush/`. Every guess about the product is isolated: columns in `core/mapping.py`, everything else in `config/product_assumptions.json`.
 
-**Also served.** Add `?detail=1` to any endpoint to see the richer numbers behind it (flags, both readings of the edge, humidity windows, settings). The default answers have exactly the fields of the dashboard's contract ([docs/API-CONTRACT.md](docs/API-CONTRACT.md), version 2.2; the page's own copy is [ui/API-CONTRACT.md](ui/API-CONTRACT.md)). The actions answer lists every candidate; the page shows the first five.
+**Also served.** Add `?detail=1` to any endpoint to see the richer numbers behind it (flags, both readings of the edge, humidity windows, settings). The default answers have exactly the fields of the dashboard's contract ([docs/API-CONTRACT.md](docs/API-CONTRACT.md), version 2.3; the page's own copy is [ui/API-CONTRACT.md](ui/API-CONTRACT.md)). The actions answer lists every candidate; the page shows the first five.
 
 ## Limits
 

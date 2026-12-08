@@ -11,3 +11,5 @@ Files: `01-dashboard-full.png`, `02-action-list.png`, `03-why-this-order.png`, `
 
 Not shot: an as-of date control. The page has none; the date comes from the server (`RUSH_AS_OF`).
 Credentials for the product's own issue API: env `SCO_USER` / `SCO_PASSWORD`, default `SuperUser` / `SYS` (as in `scripts/selfcheck.py`).
+
+Re-run on 9 Dec 2026 after the display fixes (one rounding rule, product KPI line).
