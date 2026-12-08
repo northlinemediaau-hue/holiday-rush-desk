@@ -133,6 +133,19 @@ class SetOwner(unittest.TestCase):
 
 
 class IpmModule(unittest.TestCase):
+    def test_every_xdata_block_is_well_formed_xml(self):
+        """First run: a bare "" inside an attribute of the cube definition stopped the class compiling."""
+        import glob, re
+        import xml.etree.ElementTree as ET
+        seen = 0
+        for path in glob.glob(os.path.join(ROOT, "src", "**", "*.cls"), recursive=True):
+            with open(path, encoding="utf-8") as f:
+                text = f.read()
+            for block in re.findall(r"XData [^\n]*XMLNamespace[^\n]*\r?\n\{\r?\n(.*?)\r?\n\}", text, flags=re.S):
+                ET.fromstring(block)
+                seen += 1
+        self.assertGreaterEqual(seen, 1)
+
     def test_module_xml_is_well_formed_and_named(self):
         import xml.etree.ElementTree as ET
         m = ET.parse(os.path.join(ROOT, "module.xml")).getroot().find("./Document/Module")

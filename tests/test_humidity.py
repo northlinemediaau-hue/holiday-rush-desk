@@ -221,6 +221,13 @@ class Texts(unittest.TestCase):
             self.assertNotIn(ch, text)
         self.assertIn("92 percent", text)
 
+    def test_description_fits_the_products_128_character_field(self):
+        w = find_windows(series([50, 100, 60]), 80, 70, as_of=date(2026, 12, 1))[0]     # forecast: the longest wording
+        text = hum.describe_window(w, "LOC-WARE-001", 80)
+        self.assertLessEqual(len(text), 128)
+        self.assertTrue(text.endswith("UTC."), text)                                    # not cut short
+        self.assertLessEqual(len(hum.describe_window(w, "LOC-" + "X" * 200, 80)), 128)  # the guard
+
     def test_forecast_wording(self):
         w = find_windows(series([50, 90, 60]), 80, 70, as_of=date(2026, 12, 1))[0]
         self.assertTrue(hum.describe_window(w, "LOC-WARE-001", 80).startswith("Forecast"))

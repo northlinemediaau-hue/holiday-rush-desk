@@ -14,7 +14,7 @@ XData Cube [ XMLNamespace = "http://www.intersystems.com/deepsee" ]
   </dimension>
   <dimension name="delivery" displayName="Delivery" hasAll="false">
     <hierarchy name="H1">
-      <level name="status" displayName="Status" sourceExpression="$SELECT(%source.actualTimeOfArrival="":&quot;InTransit&quot;,1:&quot;Delivered&quot;)" />
+      <level name="status" displayName="Status" sourceExpression="$SELECT(%source.actualTimeOfArrival=&quot;&quot;:&quot;InTransit&quot;,1:&quot;Delivered&quot;)" />
     </hierarchy>
   </dimension>
   <dimension name="committedOnTime" displayName="On time, committed date" hasAll="false">

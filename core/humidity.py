@@ -201,11 +201,17 @@ def severity_for(peak_pct: float, open_pct: float) -> int:
 
 
 def describe_window(w: Window, location_id: str, open_pct: float) -> str:
-    """Issue text. Plain words; no percent sign, colon or hyphen (the product rejects some characters elsewhere)."""
+    """Issue text. Plain words; no percent sign, colon or hyphen (the product rejects some characters elsewhere).
+    The product's Issue.description holds at most 128 characters (first run: a 130 character text was refused
+    with error 9406), so the text is short and is cut at ISSUE_DESCRIPTION_MAX as a last guard."""
     when = ts_text(w.start, "%d %b around %H UTC")
     kind = "Forecast high humidity" if w.forecast else "High humidity"
-    return "%s at warehouse %s. Humidity reached %d percent (alert level %d percent), window opened %s." % (
+    text = "%s at warehouse %s. Peak %d percent (alert level %d), opened %s." % (
         kind, location_id.replace("-", " "), round(w.peak_pct), round(open_pct), when)
+    return text[:ISSUE_DESCRIPTION_MAX]
+
+
+ISSUE_DESCRIPTION_MAX = 128
 
 
 STALE_HOURS = 3.0
