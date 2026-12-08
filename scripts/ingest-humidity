@@ -1,0 +1,4 @@
+#!/bin/sh
+# One command: read the weather now, store it, raise issues for new spells of high humidity. Safe to repeat.
+curl -s -X POST "${RUSH_URL:-http://localhost:52773}/rush/api/admin/ingest" -u SuperUser:SYS
+echo

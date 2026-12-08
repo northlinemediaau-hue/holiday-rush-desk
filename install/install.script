@@ -1,0 +1,15 @@
+// Run once at image build, in namespace SC:  iris session IRIS -U SC < install/install.script
+// LAYER 2, NOT RUN YET (FIRST-RUN-UNKNOWNS.md U6, U7, U11).
+set sc = $system.OBJ.LoadDir("/home/irisowner/app/src","ck",.errs,1)
+if $system.Status.IsError(sc) { do $system.Status.DisplayError(sc) }
+set sc = ##class(Rush.Install).Setup()
+if $system.Status.IsError(sc) { do $system.Status.DisplayError(sc) }
+// What the web application really has (FIRST-RUN-UNKNOWNS.md U6) and when the task runs next (U17).
+zn "%SYS"
+set st = ##class(Security.Applications).Get("/rush",.p)
+write "WEBAPP /rush status ",st,!
+zwrite p
+zn "SC"
+do ##class(Rush.Install).ShowTask()
+write "RUSH INSTALL DONE",!
+halt

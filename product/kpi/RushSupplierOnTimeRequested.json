@@ -1,0 +1,22 @@
+{
+  "name": "RushSupplierOnTimeRequested",
+  "label": "Supplier on-time delivery (requested date)",
+  "description": "Share of delivered supply shipments that arrived on or before the requested delivery day",
+  "type": "DeepSee",
+  "baseObject": "SupplyShipment",
+  "status": "Active",
+  "watchingThreshold": 90,
+  "warningThreshold": 75,
+  "issueKpi": false,
+  "deepseeKpiSpec": {
+    "namespace": "SC",
+    "cube": "RushSupplierDelivery",
+    "kpiMeasure": "%COUNT",
+    "valueType": "percentage",
+    "kpiConditions": ["[requestedOnTime].[H1].[status].&[OnTime]"],
+    "baseConditions": ["[delivery].[H1].[status].&[Delivered]"],
+    "kpiDimensions": [
+      { "name": "supplier", "label": "Supplier", "cubeDimension": "[supplier].[H1].[name]" }
+    ]
+  }
+}

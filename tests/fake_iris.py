@@ -1,0 +1,42 @@
+"""A stand-in for the `iris` module, built on sqlite, so the SQL our Layer 2 Python sends can be exercised on a
+laptop. It proves our statements are well formed and our row handling is right. It does NOT prove anything about
+InterSystems IRIS SQL (dialect, privileges, column names). See FIRST-RUN-UNKNOWNS.md."""
+import sqlite3
+import sys
+import types
+
+from core import mapping
+
+
+class _Gref(dict):
+    def __getitem__(self, k):
+        return self.get(k)
+
+
+def install():
+    con = sqlite3.connect(":memory:", check_same_thread=False)
+    con.execute("ATTACH ':memory:' AS SC_Data")
+    con.execute("ATTACH ':memory:' AS Rush")
+    for t in mapping.TABLES:
+        con.execute("CREATE TABLE SC_Data.%s (%s)" % (t.sco_table, ", ".join(t.sco_columns())))
+    con.execute("CREATE TABLE SC_Data.Issue (uid, description, severity, status, triggerType, triggerObjectId, "
+                "impactedObjectType, impactedObjectId, recordCreatedTime)")
+    con.execute("CREATE TABLE Rush.Reading (HourUtc PRIMARY KEY, Pct, TempC, Source)")
+    con.execute("CREATE TABLE Rush.Window (WKey PRIMARY KEY, StartUtc, EndUtc, PeakPct, IssueUid)")
+    store = {}
+
+    class SQL:
+        @staticmethod
+        def exec(statement, *args):
+            cur = con.execute(statement, args)
+            return cur.fetchall()
+
+    mod = types.ModuleType("iris")
+    mod.sql = SQL()
+    mod.gref = lambda name: store.setdefault(name, _Gref())
+    sys.modules["iris"] = mod
+    return con
+
+
+def uninstall():
+    sys.modules.pop("iris", None)

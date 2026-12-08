@@ -1,0 +1,4 @@
+ID,Name,Type,Status,Street,City,State,Country,Zip,Coordinates
+LOC-WARE-001,CrunchCo Distribution Center,Warehouse,Active,1500 Sweetwater Rd,Harrisburg,PA,USA,17111,"40.264070, -76.795410"
+LOC-CUST-1,LOC-CUST-1,Customer,Active,120 Main St,Lancaster,PA,USA,17603,"40.037876, -76.305514"
+LOC-CUST-2,LOC-CUST-2,Customer,Active,45 Pine Ave,Harrisburg,PA,USA,17101,"40.273191, -76.886701"

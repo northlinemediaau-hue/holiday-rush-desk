@@ -1,0 +1,9 @@
+// Run by scripts/ci/collect_discovery.sh:  iris session IRIS -U SC < install/discover-python.script
+// The Python that runs inside IRIS: its version, its search path, and our two entry points (FIRST-RUN-UNKNOWNS.md U11, U12).
+set sys = ##class(%SYS.Python).Import("sys")
+write "python ",sys.version,!
+write "path ",sys.path.__str__(),!
+set mod = ##class(%SYS.Python).Import("bridge.entry")
+write mod.handle("GET","/api/meta","{}"),!
+write mod.handle("GET","/api/lots/next","{""item"":""PART004"",""asOf"":""2026-12-11""}"),!
+halt

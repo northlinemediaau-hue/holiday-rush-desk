@@ -1,0 +1,89 @@
+{
+ "as_of": "2026-12-09",
+ "actions": [
+  {
+   "id": "A-expired",
+   "kind": "lot",
+   "title": "Pull 9 expired lots (15,270 units) off the racks",
+   "reason": "Expired lots still count as stock. Biggest: Sea salt flakes, 5,410 units. They must not ship.",
+   "number": 15270,
+   "unit": "units",
+   "number_label": "expired and still in stock",
+   "days_until_hurt": 0,
+   "units_affected": 15270,
+   "target": "#stock?item=PART009"
+  },
+  {
+   "id": "A-lot-PART006",
+   "kind": "lot",
+   "title": "Ship the next lot of Caramel bits first (f5ddcf32)",
+   "reason": "It is the next safe lot, with 33 days left. In 12 days it is too close to expiry to ship.",
+   "number": 33,
+   "unit": "days",
+   "number_label": "left on the lot",
+   "days_until_hurt": 12,
+   "units_affected": 1500,
+   "target": "#stock?item=PART006"
+  },
+  {
+   "id": "A-issue-ISS-22",
+   "kind": "issue",
+   "title": "Get this fixed: Dock door 3 scanner keeps going offline",
+   "reason": "Open for 9 days with no change. It slows receiving on busy days.",
+   "number": 9,
+   "unit": "days",
+   "number_label": "open",
+   "days_until_hurt": null,
+   "units_affected": 0,
+   "target": "#issues"
+  },
+  {
+   "id": "A-supplier-SUP-0001",
+   "kind": "supplier",
+   "title": "Call Maple Lane Candy Co. about late deliveries",
+   "reason": "15 of 26 deliveries were late in the last 30 days (42% on time by the supplier's committed date, was 71%). 3 shipments still on the road (4,750 units).",
+   "number": 42.3,
+   "unit": "%",
+   "number_label": "on time by committed date, last 30 days",
+   "days_until_hurt": 1,
+   "units_affected": 4750,
+   "target": "#suppliers"
+  },
+  {
+   "id": "A-supplier-SUP-0005",
+   "kind": "supplier",
+   "title": "Call Fieldstone Snack Foods about late deliveries",
+   "reason": "11 of 22 deliveries were late in the last 30 days (50% on time by the supplier's committed date, was 52%). 4 shipments still on the road (8,000 units); 1 already late.",
+   "number": 50.0,
+   "unit": "%",
+   "number_label": "on time by committed date, last 30 days",
+   "days_until_hurt": 0,
+   "units_affected": 8000,
+   "target": "#suppliers"
+  },
+  {
+   "id": "A-lot-PART009",
+   "kind": "lot",
+   "title": "Ship the next lot of Sea salt flakes first (8cefe350)",
+   "reason": "It is the next safe lot, with 35 days left. In 14 days it is too close to expiry to ship.",
+   "number": 35,
+   "unit": "days",
+   "number_label": "left on the lot",
+   "days_until_hurt": 14,
+   "units_affected": 3020,
+   "target": "#stock?item=PART009"
+  },
+  {
+   "id": "A-humidity",
+   "kind": "humidity",
+   "title": "Check the dry-goods aisles: humidity is 76%",
+   "reason": "It has been above the 70% limit since 8 Dec 06:00 (5 readings in a row). Crackers and chips can go soft. Open issue ISS-31.",
+   "number": 76.5,
+   "unit": "%",
+   "number_label": "humidity now, limit 70%",
+   "days_until_hurt": 0,
+   "units_affected": 100880,
+   "target": "#humidity"
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+# Only for hosts with more than 20 CPU cores: the Community image refuses to start on more.
+# docker compose -f docker-compose.yml -f docker-compose.cores.yml up -d
+services:
+  sco:
+    cpuset: "0-19"
+    cpus: 20

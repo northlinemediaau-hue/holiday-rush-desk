@@ -1,0 +1,168 @@
+{
+ "committed": {
+  "as_of": "2026-12-09",
+  "basis": "committed",
+  "basis_label": "the supplier's committed date",
+  "period_days": 30,
+  "min_deliveries": 5,
+  "target_pct": 90,
+  "has_earlier_period": true,
+  "suppliers": [
+   {
+    "id": "SUP-0001",
+    "name": "Maple Lane Candy Co.",
+    "deliveries": 26,
+    "on_time": 11,
+    "late": 15,
+    "on_time_pct": 42.3,
+    "late_days": 67,
+    "late_so_far": 0,
+    "prev_deliveries": 24,
+    "prev_on_time_pct": 70.8
+   },
+   {
+    "id": "SUP-0002",
+    "name": "Brightwater Bakery Supply",
+    "deliveries": 22,
+    "on_time": 14,
+    "late": 8,
+    "on_time_pct": 63.6,
+    "late_days": 29,
+    "late_so_far": 2,
+    "prev_deliveries": 22,
+    "prev_on_time_pct": 50.0
+   },
+   {
+    "id": "SUP-0003",
+    "name": "Stonebridge Cocoa Works",
+    "deliveries": 22,
+    "on_time": 16,
+    "late": 6,
+    "on_time_pct": 72.7,
+    "late_days": 28,
+    "late_so_far": 0,
+    "prev_deliveries": 20,
+    "prev_on_time_pct": 70.0
+   },
+   {
+    "id": "SUP-0004",
+    "name": "Hillcrest Nut Growers",
+    "deliveries": 20,
+    "on_time": 13,
+    "late": 7,
+    "on_time_pct": 65.0,
+    "late_days": 23,
+    "late_so_far": 1,
+    "prev_deliveries": 19,
+    "prev_on_time_pct": 63.2
+   },
+   {
+    "id": "SUP-0005",
+    "name": "Fieldstone Snack Foods",
+    "deliveries": 22,
+    "on_time": 11,
+    "late": 11,
+    "on_time_pct": 50.0,
+    "late_days": 46,
+    "late_so_far": 1,
+    "prev_deliveries": 21,
+    "prev_on_time_pct": 52.4
+   },
+   {
+    "id": "SUP-0006",
+    "name": "Harborline Packaging",
+    "deliveries": 3,
+    "on_time": 2,
+    "late": 1,
+    "on_time_pct": 66.7,
+    "late_days": 1,
+    "late_so_far": 0,
+    "prev_deliveries": 4,
+    "prev_on_time_pct": 75.0
+   }
+  ]
+ },
+ "requested": {
+  "as_of": "2026-12-09",
+  "basis": "requested",
+  "basis_label": "the date Sam requested",
+  "period_days": 30,
+  "min_deliveries": 5,
+  "target_pct": 90,
+  "has_earlier_period": true,
+  "suppliers": [
+   {
+    "id": "SUP-0001",
+    "name": "Maple Lane Candy Co.",
+    "deliveries": 27,
+    "on_time": 19,
+    "late": 8,
+    "on_time_pct": 70.4,
+    "late_days": 19,
+    "late_so_far": 0,
+    "prev_deliveries": 21,
+    "prev_on_time_pct": 90.5
+   },
+   {
+    "id": "SUP-0002",
+    "name": "Brightwater Bakery Supply",
+    "deliveries": 23,
+    "on_time": 17,
+    "late": 6,
+    "on_time_pct": 73.9,
+    "late_days": 22,
+    "late_so_far": 2,
+    "prev_deliveries": 21,
+    "prev_on_time_pct": 52.4
+   },
+   {
+    "id": "SUP-0003",
+    "name": "Stonebridge Cocoa Works",
+    "deliveries": 23,
+    "on_time": 20,
+    "late": 3,
+    "on_time_pct": 87.0,
+    "late_days": 10,
+    "late_so_far": 0,
+    "prev_deliveries": 17,
+    "prev_on_time_pct": 82.4
+   },
+   {
+    "id": "SUP-0004",
+    "name": "Hillcrest Nut Growers",
+    "deliveries": 21,
+    "on_time": 19,
+    "late": 2,
+    "on_time_pct": 90.5,
+    "late_days": 4,
+    "late_so_far": 0,
+    "prev_deliveries": 17,
+    "prev_on_time_pct": 94.1
+   },
+   {
+    "id": "SUP-0005",
+    "name": "Fieldstone Snack Foods",
+    "deliveries": 22,
+    "on_time": 12,
+    "late": 10,
+    "on_time_pct": 54.5,
+    "late_days": 41,
+    "late_so_far": 1,
+    "prev_deliveries": 21,
+    "prev_on_time_pct": 57.1
+   },
+   {
+    "id": "SUP-0006",
+    "name": "Harborline Packaging",
+    "deliveries": 4,
+    "on_time": 4,
+    "late": 0,
+    "on_time_pct": 100.0,
+    "late_days": 0,
+    "late_so_far": 0,
+    "prev_deliveries": 3,
+    "prev_on_time_pct": 66.7
+   }
+  ]
+ }
+}

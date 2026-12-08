@@ -1,0 +1,4 @@
+bomid,ProductId,ItemId,Parent Item Id,Quantity,Unit of Measure,Is Alternate,SubstituteFor
+BOM-0000,PROD001,PART003,,2,EACH,NO,
+BOM-0001,PROD001,PART004,,1,EACH,NO,
+BOM-0002,PROD001,PART006,,1,EACH,NO,

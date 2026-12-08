@@ -1,0 +1,33 @@
+{
+ "as_of": "2026-12-09",
+ "issues": [
+  {
+   "id": "ISS-31",
+   "kind": "humidity",
+   "title": "Humidity above the 70% limit at the warehouse",
+   "opened_at": "2026-12-08 06:00:00",
+   "target": "#humidity"
+  },
+  {
+   "id": "ISS-29",
+   "kind": "supplier",
+   "title": "Maple Lane Candy Co.: on-time rate fell below 50%",
+   "opened_at": "2026-12-06 09:30:00",
+   "target": "#suppliers"
+  },
+  {
+   "id": "ISS-27",
+   "kind": "stock",
+   "title": "Expired lots still shown as in stock",
+   "opened_at": "2026-12-04 14:05:00",
+   "target": "#stock?item=PART001"
+  },
+  {
+   "id": "ISS-22",
+   "kind": "other",
+   "title": "Dock door 3 scanner keeps going offline",
+   "opened_at": "2026-11-30 07:45:00",
+   "target": "#issues"
+  }
+ ]
+}

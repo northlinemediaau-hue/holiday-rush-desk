@@ -1,0 +1,63 @@
+{
+  "_about": "Layer 2 guess file. Every guess about the SCO product that is not in the column mapping (core/mapping.py) lives here and nowhere else. Read by bridge/assumptions.py, install/, setup/ and the workflows. See FIRST-RUN-UNKNOWNS.md (U5 to U16) for what each one assumes and the one-line fix.",
+
+  "namespace": "SC",
+  "sql_schema": "SC_Data",
+  "web_base_url": "http://webgateway:80",
+  "credentials": {"user": "SuperUser", "password": "SYS"},
+
+  "readiness": {
+    "paths": ["/api/SC/scdata/v1/backend-version", "/api/SC/scdata/v1/issues?pageSize=1"],
+    "app_paths": ["/rush/api/meta"],
+    "timeout_seconds": 1500,
+    "poll_seconds": 10
+  },
+
+  "webapp": {
+    "path": "/rush",
+    "dispatch_class": "Rush.API",
+    "authe_enabled": 64,
+    "match_roles": ":%All",
+    "enabled": 1,
+    "cookie_path": "/rush/",
+    "use_cookies": 2,
+    "recurse": 1
+  },
+  "analytics_app": {"path": "/csp/sc", "deepsee_enabled": 1},
+
+  "paths": {"app_dir": "/home/irisowner/app", "data_dir": "/data", "settings_file": "/data/settings.json"},
+
+  "issue": {
+    "post_path": "/api/SC/scdata/v1/issues",
+    "send_accept_header": false,
+    "fields": {"uid": "uid", "description": "description", "severity": "severity", "status": "status",
+               "trigger_type": "triggerType", "trigger_object_id": "triggerObjectId",
+               "impacted_object_type": "impactedObjectType", "impacted_object_id": "impactedObjectId"},
+    "constants": {"status": "open", "trigger_type": "externalEvent", "trigger_object_id": "RushHumidity",
+                  "impacted_object_type": "Location"},
+    "uid_prefix": "rush-",
+    "sql_table": "Issue",
+    "sql_columns": {"uid": "uid", "description": "description", "status": "status",
+                    "trigger_object_id": "triggerObjectId", "created": "recordCreatedTime"},
+    "closed_status_words": ["closed"]
+  },
+
+  "kpi": {
+    "definitions_path": "/api/SC/scbi/v1/kpi/definitions",
+    "values_path": "/api/SC/scbi/v1/kpi/values/{name}",
+    "files": ["product/kpi/RushSupplierOnTimeCommitted.json", "product/kpi/RushSupplierOnTimeRequested.json"],
+    "cube_name": "RushSupplierDelivery",
+    "late_hours_helper": "##class(SC.Core.Util.CubeUtil).getHoursLate"
+  },
+
+  "task": {"name": "Rush humidity ingest", "class": "Rush.Task.IngestHumidity", "every_minutes": 60},
+
+  "weather": {
+    "url": "https://api.open-meteo.com/v1/forecast",
+    "params": {"hourly": "relative_humidity_2m,temperature_2m,dew_point_2m", "timezone": "GMT", "past_days": 3, "forecast_days": 5},
+    "timeout_seconds": 6,
+    "recorded_file": "data/recorded/open-meteo-harrisburg.json",
+    "warehouse_location_uid": "LOC-WARE-001",
+    "attribution": "Weather data by Open-Meteo.com (CC BY 4.0), https://open-meteo.com/"
+  }
+}

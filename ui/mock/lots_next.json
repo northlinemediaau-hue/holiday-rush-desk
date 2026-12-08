@@ -1,0 +1,308 @@
+{
+ "PART001": {
+  "item": "PART001",
+  "as_of": "2026-12-09",
+  "found": true,
+  "reason": null,
+  "cutoff_edge": false,
+  "other_reading_lot": null,
+  "lot": {
+   "lot_id": "5fa97ecc-517a-4fce-ad68-cc6670b40aec",
+   "qty": 2200,
+   "expires": "2027-01-16",
+   "days_to_expiry": 38
+  }
+ },
+ "PART002": {
+  "item": "PART002",
+  "as_of": "2026-12-09",
+  "found": true,
+  "reason": null,
+  "cutoff_edge": false,
+  "other_reading_lot": null,
+  "lot": {
+   "lot_id": "d81521a7-a756-4ee0-985d-20aa644a8fdb",
+   "qty": 3290,
+   "expires": "2027-02-01",
+   "days_to_expiry": 54
+  }
+ },
+ "PART003": {
+  "item": "PART003",
+  "as_of": "2026-12-09",
+  "found": true,
+  "reason": null,
+  "cutoff_edge": false,
+  "other_reading_lot": null,
+  "lot": {
+   "lot_id": "4b9812fc-b419-4707-b77a-d67268981d69",
+   "qty": 1220,
+   "expires": "2027-02-13",
+   "days_to_expiry": 66
+  }
+ },
+ "PART004": {
+  "item": "PART004",
+  "as_of": "2026-12-09",
+  "found": true,
+  "reason": null,
+  "cutoff_edge": true,
+  "other_reading_lot": {
+   "lot_id": "d3832680-c3f8-42dd-8f5c-58c4add95bac",
+   "qty": 630,
+   "expires": "2026-12-30",
+   "days_to_expiry": 21
+  },
+  "lot": {
+   "lot_id": "a0f3d666-24fe-4db2-9a80-fc48c04eaae8",
+   "qty": 3330,
+   "expires": "2027-02-06",
+   "days_to_expiry": 59
+  }
+ },
+ "PART005": {
+  "item": "PART005",
+  "as_of": "2026-12-09",
+  "found": true,
+  "reason": null,
+  "cutoff_edge": false,
+  "other_reading_lot": null,
+  "lot": {
+   "lot_id": "7d224010-2a04-4a31-a782-c26f66064f4e",
+   "qty": 210,
+   "expires": "2027-04-10",
+   "days_to_expiry": 122
+  }
+ },
+ "PART006": {
+  "item": "PART006",
+  "as_of": "2026-12-09",
+  "found": true,
+  "reason": null,
+  "cutoff_edge": false,
+  "other_reading_lot": null,
+  "lot": {
+   "lot_id": "f5ddcf32-e7c3-4ccd-8b41-4f5c09d7cbb9",
+   "qty": 1500,
+   "expires": "2027-01-11",
+   "days_to_expiry": 33
+  }
+ },
+ "PART007": {
+  "item": "PART007",
+  "as_of": "2026-12-09",
+  "found": true,
+  "reason": null,
+  "cutoff_edge": true,
+  "other_reading_lot": {
+   "lot_id": "8b8882a2-f4ba-453b-84ef-fe88d27819f1",
+   "qty": 690,
+   "expires": "2026-12-30",
+   "days_to_expiry": 21
+  },
+  "lot": {
+   "lot_id": "3692b36e-3992-41d8-b31c-cfc272b046cd",
+   "qty": 570,
+   "expires": "2027-05-24",
+   "days_to_expiry": 166
+  }
+ },
+ "PART008": {
+  "item": "PART008",
+  "as_of": "2026-12-09",
+  "found": true,
+  "reason": null,
+  "cutoff_edge": false,
+  "other_reading_lot": null,
+  "lot": {
+   "lot_id": "aa6693f3-43bc-450c-8dbf-1e3f50174676",
+   "qty": 530,
+   "expires": "2027-03-29",
+   "days_to_expiry": 110
+  }
+ },
+ "PART009": {
+  "item": "PART009",
+  "as_of": "2026-12-09",
+  "found": true,
+  "reason": null,
+  "cutoff_edge": false,
+  "other_reading_lot": null,
+  "lot": {
+   "lot_id": "8cefe350-8c37-48df-8ece-4c800270eee5",
+   "qty": 3020,
+   "expires": "2027-01-13",
+   "days_to_expiry": 35
+  }
+ },
+ "PART010": {
+  "item": "PART010",
+  "as_of": "2026-12-09",
+  "found": true,
+  "reason": null,
+  "cutoff_edge": false,
+  "other_reading_lot": null,
+  "lot": {
+   "lot_id": "8ad31a15-9546-4c63-938f-3e7681ef86f5",
+   "qty": 2760,
+   "expires": "2027-01-17",
+   "days_to_expiry": 39
+  }
+ },
+ "PART011": {
+  "item": "PART011",
+  "as_of": "2026-12-09",
+  "found": true,
+  "reason": null,
+  "cutoff_edge": true,
+  "other_reading_lot": {
+   "lot_id": "6cfab130-fb43-49f2-82ca-e88b041b91e3",
+   "qty": 1200,
+   "expires": "2026-12-30",
+   "days_to_expiry": 21
+  },
+  "lot": {
+   "lot_id": "1bf2e97e-b7f9-4732-99ae-5b3736e8b024",
+   "qty": 3750,
+   "expires": "2027-03-12",
+   "days_to_expiry": 93
+  }
+ },
+ "PART012": {
+  "item": "PART012",
+  "as_of": "2026-12-09",
+  "found": true,
+  "reason": null,
+  "cutoff_edge": false,
+  "other_reading_lot": null,
+  "lot": {
+   "lot_id": "35525081-3102-4769-bf13-ad2220aae190",
+   "qty": 3440,
+   "expires": "2027-02-23",
+   "days_to_expiry": 76
+  }
+ },
+ "PART013": {
+  "item": "PART013",
+  "as_of": "2026-12-09",
+  "found": true,
+  "reason": null,
+  "cutoff_edge": false,
+  "other_reading_lot": null,
+  "lot": {
+   "lot_id": "47d4b616-eccc-4475-aae0-5fce763b0deb",
+   "qty": 2690,
+   "expires": "2027-04-14",
+   "days_to_expiry": 126
+  }
+ },
+ "PART014": {
+  "item": "PART014",
+  "as_of": "2026-12-09",
+  "found": true,
+  "reason": null,
+  "cutoff_edge": false,
+  "other_reading_lot": null,
+  "lot": {
+   "lot_id": "6e8a509e-dba1-40e1-a419-490f6bc4fd02",
+   "qty": 1720,
+   "expires": "2027-03-29",
+   "days_to_expiry": 110
+  }
+ },
+ "PART015": {
+  "item": "PART015",
+  "as_of": "2026-12-09",
+  "found": true,
+  "reason": null,
+  "cutoff_edge": false,
+  "other_reading_lot": null,
+  "lot": {
+   "lot_id": "8d56fd9f-7ad2-43c8-80ea-afa2fdbda2ab",
+   "qty": 3950,
+   "expires": "2027-01-13",
+   "days_to_expiry": 35
+  }
+ },
+ "PART016": {
+  "item": "PART016",
+  "as_of": "2026-12-09",
+  "found": false,
+  "reason": "no_eligible_lot",
+  "cutoff_edge": false,
+  "other_reading_lot": null,
+  "lot": null
+ },
+ "PROD001": {
+  "item": "PROD001",
+  "as_of": "2026-12-09",
+  "found": false,
+  "reason": "no_lot_rows",
+  "cutoff_edge": false,
+  "other_reading_lot": null,
+  "lot": null
+ },
+ "PROD002": {
+  "item": "PROD002",
+  "as_of": "2026-12-09",
+  "found": false,
+  "reason": "no_lot_rows",
+  "cutoff_edge": false,
+  "other_reading_lot": null,
+  "lot": null
+ },
+ "PROD003": {
+  "item": "PROD003",
+  "as_of": "2026-12-09",
+  "found": false,
+  "reason": "no_lot_rows",
+  "cutoff_edge": false,
+  "other_reading_lot": null,
+  "lot": null
+ },
+ "PROD004": {
+  "item": "PROD004",
+  "as_of": "2026-12-09",
+  "found": false,
+  "reason": "no_lot_rows",
+  "cutoff_edge": false,
+  "other_reading_lot": null,
+  "lot": null
+ },
+ "PROD005": {
+  "item": "PROD005",
+  "as_of": "2026-12-09",
+  "found": false,
+  "reason": "no_lot_rows",
+  "cutoff_edge": false,
+  "other_reading_lot": null,
+  "lot": null
+ },
+ "PROD006": {
+  "item": "PROD006",
+  "as_of": "2026-12-09",
+  "found": false,
+  "reason": "no_lot_rows",
+  "cutoff_edge": false,
+  "other_reading_lot": null,
+  "lot": null
+ },
+ "PROD007": {
+  "item": "PROD007",
+  "as_of": "2026-12-09",
+  "found": false,
+  "reason": "no_lot_rows",
+  "cutoff_edge": false,
+  "other_reading_lot": null,
+  "lot": null
+ },
+ "PROD008": {
+  "item": "PROD008",
+  "as_of": "2026-12-09",
+  "found": false,
+  "reason": "no_lot_rows",
+  "cutoff_edge": false,
+  "other_reading_lot": null,
+  "lot": null
+ }
+}

@@ -1,0 +1,60 @@
+# Holiday Rush Desk. Start with:  docker compose up -d
+# Based on the organiser's sco-community-setup-example compose file (MIT, Copyright (c) 2026 InterSystems
+# Developer Community): same image, same web gateway, same ports. Differences: our image is built on top of the
+# organiser's, no durable ./external folder (every start is clean), and a one-shot "setup" service.
+# LAYER 2, NOT RUN YET.
+services:
+  sco:
+    build: .
+    image: holiday-rush-desk:local
+    hostname: sco
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - 1972:1972
+    environment:
+      - RUSH_AS_OF=${RUSH_AS_OF:-2026-12-11}
+      - RUSH_AS_OF_TIME=${RUSH_AS_OF_TIME:-08:00}
+      - RUSH_HUMIDITY_OPEN_PCT=${RUSH_HUMIDITY_OPEN_PCT:-80}
+      - RUSH_HUMIDITY_CLEAR_PCT=${RUSH_HUMIDITY_CLEAR_PCT:-70}
+      - RUSH_CUTOFF_DAY_SHIPS=${RUSH_CUTOFF_DAY_SHIPS:-false}
+      - RUSH_ON_TIME_BASIS=${RUSH_ON_TIME_BASIS:-committed}
+    volumes:
+      - rushdata:/data
+    command: ["--after", "/home/irisowner/app/install/after-start.sh"]
+
+  webgateway:
+    image: containers.intersystems.com/intersystems/webgateway:2026.1
+    init: true
+    container_name: webgateway
+    hostname: webgateway
+    ports:
+      - 52773:80
+    environment:
+      - ISC_DATA_DIRECTORY=/webgateway-shared/durable
+      - ISC_CSP_CONF_FILE=/webgateway-shared/CSP.conf
+      - ISC_CSP_INI_FILE=/webgateway-shared/CSP.ini
+    volumes:
+      - type: bind
+        source: ./webgateway
+        target: /webgateway-shared
+
+  # Runs once: waits for the product, fetches and checks the organiser's CSV files, loads them,
+  # builds the cube, registers the KPIs, reads the weather, runs the self check, prints SETUP COMPLETE, exits.
+  setup:
+    image: python:3.12-slim
+    depends_on:
+      - sco
+      - webgateway
+    working_dir: /app
+    volumes:
+      - .:/app:ro
+      - rushdata:/data
+    environment:
+      - PYTHONDONTWRITEBYTECODE=1
+      - RUSH_AS_OF=${RUSH_AS_OF:-2026-12-11}
+    command: ["python", "/app/setup/run_setup.py"]
+    restart: "no"
+
+volumes:
+  rushdata:

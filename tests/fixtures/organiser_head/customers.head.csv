@@ -1,0 +1,4 @@
+ID,Name,Type,Status,PrimaryLocation
+CUST001,Main Street Market,retailer,Active,LOC-CUST-1
+CUST002,Evergreen Grocers,retailer,Active,LOC-CUST-2
+CUST003,Hearthside Gifts,retailer,Active,LOC-CUST-3

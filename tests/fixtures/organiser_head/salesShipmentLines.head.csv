@@ -1,0 +1,4 @@
+ID,ShipmentId,lineNumber,OrderLineId,OrderId,OrderLineNumber,ProductId,Quantity,UoM
+a3251b8f-b63b-41ac-9076-add8ae6b2b61-10,a3251b8f-b63b-41ac-9076-add8ae6b2b61,10,12879be1-306f-43e7-870c-98942972b42e-10,12879be1-306f-43e7-870c-98942972b42e,10,PROD001,0,Each
+f2594aa9-1bb1-46ed-9e84-df1b0f547482-10,f2594aa9-1bb1-46ed-9e84-df1b0f547482,10,60ac70d4-06ad-4fbb-b718-0bac13b3db72-10,60ac70d4-06ad-4fbb-b718-0bac13b3db72,10,PROD006,1,Each
+f2594aa9-1bb1-46ed-9e84-df1b0f547482-20,f2594aa9-1bb1-46ed-9e84-df1b0f547482,20,60ac70d4-06ad-4fbb-b718-0bac13b3db72-20,60ac70d4-06ad-4fbb-b718-0bac13b3db72,20,PROD002,1,Each

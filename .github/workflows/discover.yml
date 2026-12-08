@@ -1,0 +1,36 @@
+# NOT YET RUN. Starts the real stack on a GitHub runner and writes the answers to our first-run questions
+# (FIRST-RUN-UNKNOWNS.md) as plain text to the branch ci-logs. Start it by hand: Actions, discover, Run workflow.
+name: discover
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pull the organiser image (no login needed, to be confirmed by this run)
+        run: docker pull containers.intersystems.com/intersystems/supplychainorchestrator-community:2026.1-1.7.3
+      - name: Start the stack
+        run: |
+          chmod -R a+rwX webgateway    # the gateway container runs as another user and must write here
+          docker compose up -d --build
+      - name: Wait for the setup container to finish
+        run: |
+          for i in $(seq 1 180); do
+            state=$(docker compose ps -a --format '{{.Service}} {{.State}}' | grep '^setup ' | cut -d' ' -f2)
+            echo "setup: $state"
+            [ "$state" = "exited" ] && break
+            sleep 10
+          done
+        continue-on-error: true
+      - name: Collect answers
+        run: sh scripts/ci/collect_discovery.sh discovery
+        continue-on-error: true
+      - name: Push logs to branch ci-logs
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: sh scripts/ci/push_logs.sh discovery discover

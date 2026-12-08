@@ -1,0 +1,57 @@
+{
+ "as_of": "2026-12-09",
+ "currency": "USD",
+ "period_days": 30,
+ "basis": "Sales order line value (price times units) for orders placed in the last 30 days. Cancelled orders left out.",
+ "total": 510525.0,
+ "products": [
+  {
+   "id": "PROD008",
+   "name": "Office snack crate",
+   "revenue": 197125.0,
+   "units": 4150
+  },
+  {
+   "id": "PROD005",
+   "name": "Sweet and salty duo",
+   "revenue": 70740.0,
+   "units": 3930
+  },
+  {
+   "id": "PROD002",
+   "name": "Holiday snack basket, medium",
+   "revenue": 52725.0,
+   "units": 1110
+  },
+  {
+   "id": "PROD003",
+   "name": "Holiday snack basket, large",
+   "revenue": 49300.0,
+   "units": 3400
+  },
+  {
+   "id": "PROD001",
+   "name": "Holiday snack basket, small",
+   "revenue": 44660.0,
+   "units": 3080
+  },
+  {
+   "id": "PROD006",
+   "name": "Chocolate lovers tin",
+   "revenue": 43355.0,
+   "units": 2990
+  },
+  {
+   "id": "PROD004",
+   "name": "Movie night box",
+   "revenue": 32340.0,
+   "units": 1320
+  },
+  {
+   "id": "PROD007",
+   "name": "Party crunch bucket",
+   "revenue": 20280.0,
+   "units": 520
+  }
+ ]
+}

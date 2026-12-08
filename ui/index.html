@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<!-- MIT License. Copyright (c) 2026 mruniverse -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>CrunchCo warehouse: what to do first</title>
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" charset="utf-8" defer></script>
+</head>
+<body>
+<a class="skip" href="#actions">Skip to the list of actions</a>
+
+<header class="top">
+  <div class="top-title">
+    <h1>CrunchCo warehouse: what to do first</h1>
+    <p class="sub" id="sub">Holiday rush brief for Sam. <span id="asof"></span></p>
+  </div>
+  <div class="top-tools">
+    <span class="badge" id="mode-badge" hidden></span>
+    <button type="button" id="reload" class="btn">
+      <span class="btn-icon" data-icon="refresh"></span>Reload data
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="strip" aria-label="Four numbers at a glance">
+    <div class="tile" id="tile-ontime"><h2 class="tile-h">On-time deliveries</h2><p class="tile-v">Loading</p><p class="tile-n"></p></div>
+    <div class="tile" id="tile-expiry"><h2 class="tile-h">Stock expired or within 21 days</h2><p class="tile-v">Loading</p><p class="tile-n"></p></div>
+    <div class="tile" id="tile-humidity"><h2 class="tile-h">Humidity now</h2><p class="tile-v">Loading</p><p class="tile-n"></p></div>
+    <div class="tile" id="tile-issues"><h2 class="tile-h">Open issues</h2><p class="tile-v">Loading</p><p class="tile-n"></p></div>
+  </section>
+
+  <section id="actions" class="card" aria-labelledby="h-actions">
+    <div class="card-head">
+      <h2 id="h-actions">Do first today</h2>
+      <details class="why" id="why">
+        <summary>Why this order?</summary>
+        <div class="why-body" id="why-body"></div>
+      </details>
+    </div>
+    <div class="panel" id="actions-body" aria-live="polite"></div>
+  </section>
+
+  <section id="suppliers" class="card" aria-labelledby="h-suppliers">
+    <div class="card-head">
+      <h2 id="h-suppliers">Supplier on-time delivery</h2>
+    </div>
+    <div class="tools">
+      <fieldset class="basis" id="basis-pick">
+        <legend>Promised date to measure against</legend>
+        <label><input type="radio" name="basis" value="committed" checked> Supplier's committed date</label>
+        <label><input type="radio" name="basis" value="requested"> Date Sam requested</label>
+      </fieldset>
+      <label class="sortpick" for="sup-sort">Sort by
+        <select id="sup-sort">
+          <option value="pct:asc">On time: lowest first</option>
+          <option value="pct:desc">On time: highest first</option>
+          <option value="name:asc">Supplier name</option>
+          <option value="deliveries:desc">Deliveries: most first</option>
+          <option value="late_days:desc">Late days: most first</option>
+          <option value="late_so_far:desc">Late so far: most first</option>
+          <option value="trend:asc">Trend: worst first</option>
+        </select>
+      </label>
+    </div>
+    <div class="panel" id="suppliers-body" aria-live="polite"></div>
+  </section>
+
+  <section id="stock" class="card" aria-labelledby="h-stock">
+    <div class="card-head">
+      <h2 id="h-stock">Stock by expiry</h2>
+    </div>
+    <form id="item-form" class="item-form" autocomplete="off">
+      <label for="item-input">Item (code or name)</label>
+      <div class="item-row">
+        <input id="item-input" name="item" type="text" list="item-list" spellcheck="false" placeholder="for example SNK-101">
+        <datalist id="item-list"></datalist>
+        <button type="submit" class="btn btn-primary">Show next lot to ship</button>
+      </div>
+    </form>
+    <div class="panel" id="stock-body" aria-live="polite"></div>
+  </section>
+
+  <section id="humidity" class="card" aria-labelledby="h-humidity">
+    <div class="card-head">
+      <h2 id="h-humidity">Warehouse humidity</h2>
+    </div>
+    <div class="panel" id="humidity-body" aria-live="polite"></div>
+  </section>
+
+  <section id="issues" class="card" aria-labelledby="h-issues">
+    <div class="card-head">
+      <h2 id="h-issues">Open issues</h2>
+    </div>
+    <div class="panel" id="issues-body" aria-live="polite"></div>
+  </section>
+
+  <div class="pair">
+    <section id="sales" class="card" aria-labelledby="h-sales">
+      <div class="card-head"><h2 id="h-sales">Late sales orders</h2></div>
+      <div class="panel" id="sales-body" aria-live="polite"></div>
+    </section>
+    <section id="revenue" class="card" aria-labelledby="h-revenue">
+      <div class="card-head"><h2 id="h-revenue">Revenue by product</h2></div>
+      <div class="panel" id="revenue-body" aria-live="polite"></div>
+    </section>
+  </div>
+
+</main>
+
+<footer class="foot" id="foot" aria-labelledby="h-foot">
+  <h2 id="h-foot">Where the numbers come from</h2>
+  <ul id="foot-list"></ul>
+  <p id="foot-loaded" class="muted"></p>
+</footer>
+
+<noscript><p class="noscript">This page needs JavaScript to show the numbers.</p></noscript>
+</body>
+</html>

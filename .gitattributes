@@ -1,0 +1,8 @@
+* text=auto
+*.sh text eol=lf
+*.script text eol=lf
+*.cls text eol=lf
+scripts/selfcheck text eol=lf
+scripts/ingest-humidity text eol=lf
+# The organiser's files are checked by SHA-256. Never change their line endings.
+data/organiser/*.csv -text

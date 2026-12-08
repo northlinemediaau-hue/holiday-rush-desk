@@ -1,0 +1,19 @@
+{
+ "as_of": "2026-12-09",
+ "shelf_cutoff_days": 21,
+ "basis": "Units in stock (lots with quantity above 0). Expired plus expiring within 21 days, as a share of all units.",
+ "total_units": 211360,
+ "expired_units": 15270,
+ "too_soon_units": 79460,
+ "shippable_units": 116630,
+ "no_expiry_units": 0,
+ "at_risk_pct": 44.8,
+ "at_risk_pct_other_reading": 43.6,
+ "lots_total": 111,
+ "lots_expired": 9,
+ "lots_too_soon": 47,
+ "lots_shippable": 55,
+ "lots_no_expiry": 0,
+ "lots_on_cutoff_day": 3,
+ "cutoff_day_units": 2520
+}

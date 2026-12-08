@@ -1,0 +1,125 @@
+{
+ "app": "crunchco-warehouse",
+ "contract_version": "2.1",
+ "as_of": "2026-12-09",
+ "generated_at": "2026-12-09 06:15:00",
+ "mode": "mock",
+ "warehouse": "LOC-WARE-001, Harrisburg PA",
+ "rules": {
+  "shelf_cutoff_days": 21,
+  "humidity_threshold_pct": 70,
+  "on_time_target_pct": 90,
+  "min_deliveries": 5,
+  "period_days": 30,
+  "max_actions": 5,
+  "humidity_clear_pct": 60
+ },
+ "items": [
+  {
+   "id": "PART001",
+   "name": "Salted peanuts, bulk"
+  },
+  {
+   "id": "PART002",
+   "name": "Roasted almonds, bulk"
+  },
+  {
+   "id": "PART003",
+   "name": "Milk chocolate chips"
+  },
+  {
+   "id": "PART004",
+   "name": "Dark chocolate chunks"
+  },
+  {
+   "id": "PART005",
+   "name": "Pretzel sticks"
+  },
+  {
+   "id": "PART006",
+   "name": "Caramel bits"
+  },
+  {
+   "id": "PART007",
+   "name": "Popcorn kernels"
+  },
+  {
+   "id": "PART008",
+   "name": "Cheddar seasoning"
+  },
+  {
+   "id": "PART009",
+   "name": "Sea salt flakes"
+  },
+  {
+   "id": "PART010",
+   "name": "Cinnamon sugar mix"
+  },
+  {
+   "id": "PART011",
+   "name": "Dried cranberries"
+  },
+  {
+   "id": "PART012",
+   "name": "Rice cracker sheets"
+  },
+  {
+   "id": "PART013",
+   "name": "Wheat cracker dough"
+  },
+  {
+   "id": "PART014",
+   "name": "Honey glaze"
+  },
+  {
+   "id": "PART015",
+   "name": "Maple syrup drums"
+  },
+  {
+   "id": "PART016",
+   "name": "Toffee pieces"
+  },
+  {
+   "id": "PROD001",
+   "name": "Holiday snack basket, small"
+  },
+  {
+   "id": "PROD002",
+   "name": "Holiday snack basket, medium"
+  },
+  {
+   "id": "PROD003",
+   "name": "Holiday snack basket, large"
+  },
+  {
+   "id": "PROD004",
+   "name": "Movie night box"
+  },
+  {
+   "id": "PROD005",
+   "name": "Sweet and salty duo"
+  },
+  {
+   "id": "PROD006",
+   "name": "Chocolate lovers tin"
+  },
+  {
+   "id": "PROD007",
+   "name": "Party crunch bucket"
+  },
+  {
+   "id": "PROD008",
+   "name": "Office snack crate"
+  }
+ ],
+ "sources": {
+  "actions": "Built from the other panels, then ranked in the page by the rule shown above.",
+  "suppliers": "Supply shipments. A delivery is on time if it arrived on or before the promised date. You choose which promised date. Last 30 days against the 30 before. Shipments still on the road are counted apart.",
+  "lots": "Lot table. A lot can ship only if it expires more than 21 days from today.",
+  "expiry": "Lot table, all items: units that are expired or expire within 21 days, as a share of units in stock.",
+  "sales": "Sales orders: open orders past their due date.",
+  "revenue": "Price times units on sales order lines, by product.",
+  "humidity": "Weather source for the warehouse location, read by the back end.",
+  "issues": "Open issues kept by the back end. Humidity issues are raised when the reading is above the limit."
+ }
+}

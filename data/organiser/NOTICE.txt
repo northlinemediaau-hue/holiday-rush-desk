@@ -1,0 +1,9 @@
+These 17 CSV files are the organiser's contest dataset, copied unchanged.
+
+Source:   https://github.com/isc-chlangle/sc-developer-contest-setup  (folder dataset/)
+Commit:   90f15b90705043aab2cd79092db925acc3604a62
+Licence:  MIT, "Copyright (c) 2026 InterSystems Corporation". The repository's LICENSE file has no separate
+          terms for the data folder. The licence text is in licenses/INTERSYSTEMS-sc-developer-contest-setup-MIT.txt.
+Check:    config/dataset.json lists the size and SHA-256 of every file. Python tests and setup compare them.
+Refresh:  python scripts/fetch_dataset.py data/organiser   (fetches from the pinned commit again).
+The files must stay byte for byte as they are: .gitattributes marks them as not text, so no line ending is changed.

@@ -1,0 +1,50 @@
+{
+ "as_of": "2026-12-09",
+ "basis": "Sales orders not fully shipped whose due date is before today. Days late are counted to today.",
+ "late_count": 25,
+ "open_count": 46,
+ "delivered_late_count": 12,
+ "late_any_time_count": 37,
+ "orders": [
+  {
+   "order_id": "SO-10475",
+   "customer": "Summit Gift Shops",
+   "due_date": "2026-11-20",
+   "days_late": 19,
+   "status": "open",
+   "units": 670
+  },
+  {
+   "order_id": "SO-10689",
+   "customer": "Pine Street Deli",
+   "due_date": "2026-11-20",
+   "days_late": 19,
+   "status": "open",
+   "units": 580
+  },
+  {
+   "order_id": "SO-10499",
+   "customer": "Summit Gift Shops",
+   "due_date": "2026-11-21",
+   "days_late": 18,
+   "status": "open",
+   "units": 240
+  },
+  {
+   "order_id": "SO-10466",
+   "customer": "Metro Vending Co",
+   "due_date": "2026-11-22",
+   "days_late": 17,
+   "status": "partly shipped",
+   "units": 430
+  },
+  {
+   "order_id": "SO-10625",
+   "customer": "Metro Vending Co",
+   "due_date": "2026-11-23",
+   "days_late": 16,
+   "status": "open",
+   "units": 530
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+# NOT YET RUN. Unit tests (need the dataset, fetched at the pinned commit), then the real stack and the self check.
+# Logs go to the branch ci-logs.
+name: ci
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests
+        shell: bash          # bash with pipefail: a failing test fails the step even through tee
+        run: mkdir -p logs && sh scripts/ci/run_unit_tests.sh 2>&1 | tee logs/unit-tests.txt
+      - name: Contract check with the UI's own spec
+        shell: bash
+        run: |
+          mkdir -p answers
+          python -I tools/dump_answers.py .cache/dataset answers 2>&1 | tee -a logs/unit-tests.txt
+          node tests/contract_runner.js ui/tests/contract-spec.js answers 2>&1 | tee -a logs/unit-tests.txt
+      - name: Push logs
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: sh scripts/ci/push_logs.sh logs unit
+  stack:
+    runs-on: ubuntu-latest
+    needs: unit
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start the stack
+        run: |
+          chmod -R a+rwX webgateway    # the gateway container runs as another user and must write here
+          docker compose up -d --build
+      - name: Wait for setup to finish
+        shell: bash
+        run: |
+          for i in $(seq 1 180); do
+            state=$(docker compose ps -a --format '{{.Service}} {{.State}}' | grep '^setup ' | cut -d' ' -f2)
+            [ "$state" = "exited" ] && break
+            sleep 10
+          done
+          mkdir -p logs
+          docker compose logs setup | tee logs/setup.txt
+      - name: Self check
+        shell: bash
+        run: python3 scripts/selfcheck.py 2>&1 | tee logs/selfcheck.txt
+      - name: Push logs
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: sh scripts/ci/push_logs.sh logs stack

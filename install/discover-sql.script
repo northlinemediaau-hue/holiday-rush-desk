@@ -1,0 +1,7 @@
+// Run by scripts/ci/collect_discovery.sh:  iris session IRIS -U SC < install/discover-sql.script
+// Asks the product itself for the SC_Data columns, with no help from our own web application (FIRST-RUN-UNKNOWNS.md U1, U2, U4).
+set rs = ##class(%SQL.Statement).%ExecDirect(,"SELECT TABLE_NAME, COLUMN_NAME, DATA_TYPE FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA='SC_Data' ORDER BY TABLE_NAME, ORDINAL_POSITION")
+do rs.%Display()
+set rs2 = ##class(%SQL.Statement).%ExecDirect(,"SELECT TOP 3 uid, expirationDate, quantity FROM SC_Data.ProductInventory")
+do rs2.%Display()
+halt
