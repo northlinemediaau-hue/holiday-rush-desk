@@ -72,4 +72,6 @@ docker compose logs webgateway > "$out/18-webgateway-log.txt" 2>&1
 
 note "U13  11b-open-meteo-from-container.txt   does the weather service answer from INSIDE the product container"
 docker compose exec -T sco python3 -c "import urllib.request;print(urllib.request.urlopen('https://api.open-meteo.com/v1/forecast?latitude=40.26&longitude=-76.8&hourly=relative_humidity_2m',timeout=10).status)" > "$out/11b-open-meteo-from-container.txt" 2>&1
+note "U18  19-ipm-load.txt   does the Package Manager load our module.xml (last step, may change the web application; never fails the run)"
+docker compose exec -T sco sh -c 'echo "zpm \"load /home/irisowner/app -v\"" | iris session IRIS -U SC' > "$out/19-ipm-load.txt" 2>&1 || true
 echo done

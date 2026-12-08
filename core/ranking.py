@@ -9,7 +9,10 @@ Rule (the same rule the dashboard page shows under "Why this order?"):
      (0 if one is already overdue). A worse supplier is never less urgent than a better one: its deadline is
      the smallest of its own and the deadlines of every supplier with a higher on-time percentage.
      If two supplier actions still tie on days, the lower on-time percentage goes first.
-build_actions returns every candidate in this order. The page shows the first max_actions.
+  5. The humidity action touches all stock in the building that is not expired ("stock exposed"), so it wins
+     ties on units among the act-now actions.
+build_actions returns every candidate in this order. top_n_diverse picks the ones the page shows: the first
+max_actions, but at most two of the same kind (supplier, lot, humidity, issue). The others stay in the full list.
 """
 from __future__ import annotations
 
@@ -49,6 +52,24 @@ def _pct_key(a):
     return INF if p is None else float(p)
 
 
+def top_n_diverse(ranked, n: int = 5, per_kind: int = 2):
+    """The actions the page shows. Walk the ranked list; take an action unless two of its kind are already in.
+    Returns (top, more): top is a list of actions (at most n, in rank order), more is a list of
+    {"kind", "count"}: how many actions of each kind are not in top (kinds with none are left out)."""
+    top, taken = [], {}
+    for a in ranked:
+        k = a.get("kind")
+        if len(top) < n and taken.get(k, 0) < per_kind:
+            top.append(a)
+            taken[k] = taken.get(k, 0) + 1
+    ids = {id(a) for a in top}
+    more = {}
+    for a in ranked:
+        if id(a) not in ids:
+            more[a.get("kind")] = more.get(a.get("kind"), 0) + 1
+    return top, [{"kind": k, "count": c} for k, c in sorted(more.items())]
+
+
 def _in_days(n) -> str:
     return "In %d day%s" % (n, "" if n == 1 else "s")
 
@@ -82,6 +103,10 @@ def build_actions(settings, supplier_answer: dict, lots, items: dict, readings, 
 
     status = hum.current_status(readings, windows, now if now is not None else s.as_of)
     cur, w = status["current"], status["open_window"]
+    exposed = 0
+    for l in real_lots:
+        if classify(l, s.as_of, s.shelf_cutoff_days, s.cutoff_day_ships)[0] not in ("expired", "qty_missing") and l.qty > 0:
+            exposed += l.qty
     if cur is not None and w is not None:
         age = status["age_hours"]
         if status["stale"]:
@@ -91,11 +116,11 @@ def build_actions(settings, supplier_answer: dict, lots, items: dict, readings, 
         acts.append({
             "id": "A-humidity", "kind": "humidity", "title": title,
             "reason": "It has been at or above %s%% since %s. It clears at %s%% or less. "
-                      "Cookies and crackers can go soft." % (_pct_text(s.humidity_open_pct),
-                                                            w.start.strftime("%d %b %H:%M UTC"),
-                                                            _pct_text(s.humidity_clear_pct)),
+                      "Cookies and crackers can go soft. %s units of stock exposed (everything in the building that has not expired)."
+                      % (_pct_text(s.humidity_open_pct), w.start.strftime("%d %b %H:%M UTC"), _pct_text(s.humidity_clear_pct),
+                         format(int(round(exposed)), ",")),
             "number": cur.pct, "unit": "%", "number_label": "humidity now, alert at %s" % _pct_text(s.humidity_open_pct),
-            "days_until_hurt": 0, "units_affected": 0, "target": "#humidity"})
+            "days_until_hurt": 0, "units_affected": int(round(exposed)), "target": "#humidity"})
 
     exp_units = exp_lots = 0
     per_item = {}

@@ -38,7 +38,8 @@ const RANK_RULE = [
   "Sort by that number, smallest first. Actions with no deadline go last.",
   "If two actions tie, the one that touches more units goes first. If that ties too, the lower id goes first.",
   "For a supplier, the days are until its next shipment on the road is due (0 if one is already overdue). A supplier with a lower on-time percentage is never ranked below a better one: if two supplier actions tie on days, the lower percentage goes first.",
-  "Only the top five are shown. The rest are counted but hidden.",
+  "The page shows the first five, but at most two of the same kind (supplier, stock, humidity). The others stay in this list, with a line saying how many more of that kind there are.",
+  "The humidity action counts all stock in the building that has not expired as units affected (stock exposed), so an open high-humidity spell wins ties on units.",
 ];
 
 function isNum(x) { return typeof x === "number" && isFinite(x); }
@@ -81,7 +82,18 @@ function rankActions(list) {
 
 /* The top N actions. */
 function topActions(list, max) {
-  return rankActions(list).slice(0, max > 0 ? max : DEFAULTS.max_actions);
+  return topDiverse(rankActions(list), max > 0 ? max : DEFAULTS.max_actions).top;
+}
+/* The shown actions: the first n of the ranked list, at most perKind of one kind. Same rule as core/ranking.py top_n_diverse. */
+function topDiverse(ranked, n, perKind) {
+  perKind = perKind || 2;
+  const top = [], taken = {};
+  for (const a of ranked) {
+    if (top.length < n && (taken[a.kind] || 0) < perKind) { top.push(a); taken[a.kind] = (taken[a.kind] || 0) + 1; }
+  }
+  const more = {};
+  for (const a of ranked) if (top.indexOf(a) < 0) more[a.kind] = (more[a.kind] || 0) + 1;
+  return { top: top, more: more };
 }
 
 /* ---- dates. All day maths is done on UTC day numbers, so no time zone or clock change can move a date. ---- */
@@ -642,7 +654,11 @@ function renderActions() {
   if (st.status === "error") return p.error(WHAT.actions, st.error, () => load("actions"));
   const ranked = rankActions(st.value.actions);
   const max = rules().max_actions;
-  const shown = ranked.slice(0, max);
+  const ids = Array.isArray(st.value.top) ? st.value.top : [];
+  const fromApi = ids.map((id) => ranked.find((a) => a.id === id)).filter(Boolean);
+  const shown = fromApi.length ? fromApi : topDiverse(ranked, max).top;
+  const moreByKind = {};
+  ranked.forEach((a) => { if (shown.indexOf(a) < 0) moreByKind[a.kind] = (moreByKind[a.kind] || 0) + 1; });
   // the rule, in words, and the full sorted list
   whyBody.appendChild(h("ol", { class: "rule" }, RANK_RULE.map((t) => h("li", null, t))));
   if (ranked.length) {
@@ -657,7 +673,7 @@ function renderActions() {
           h("td", null, String(i + 1)), h("th", { scope: "row" }, a.title),
           h("td", { class: "num" }, isNum(a.days_until_hurt) ? String(Math.max(0, a.days_until_hurt)) : "none"),
           h("td", { class: "num" }, isNum(a.units_affected) ? fmtInt(a.units_affected) : "0"),
-          h("td", null, i < max ? "Yes" : "No, below the top " + max)))))));
+          h("td", null, shown.indexOf(a) >= 0 ? "Yes" : "No, not in the top " + max + " (at most two of a kind)")))))));
   }
   if (!shown.length) return p.empty("Nothing needs doing first. All clear.");
   const list = h("ol", { class: "actions" }, shown.map((a, i) => {
@@ -674,8 +690,9 @@ function renderActions() {
       h("p", { class: "act-num" },
         h("strong", null, fmtNumber(a.number, a.unit)), h("span", null, a.number_label || "")));
   }));
+  const kinds = Object.keys(moreByKind);
   const more = ranked.length - shown.length;
-  p.ready(list, more > 0 ? h("p", { class: "muted" }, plural(more, "more action") + " lower in the order, not shown. Open \"Why this order?\" to see them.") : null);
+  p.ready(list, more > 0 ? h("p", { class: "muted" }, kinds.map((k) => plural(moreByKind[k], "more " + kindOf(k).label.toLowerCase() + " action")).join(", ") + " not shown. Open \"Why this order?\" to see them.") : null);
 }
 function safeHref(t) {
   const x = String(t);

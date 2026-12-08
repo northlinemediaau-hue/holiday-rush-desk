@@ -3,6 +3,7 @@
 set sys = ##class(%SYS.Python).Import("sys")
 write "python ",sys.version,!
 write "path ",sys.path.__str__(),!
+try { set zi = ##class(%SYS.Python).Import("zoneinfo") write "zoneinfo available: ",zi.ZoneInfo("America/New_York").__str__(),! } catch ex { write "zoneinfo NOT available: ",ex.DisplayString(),! }
 set mod = ##class(%SYS.Python).Import("bridge.entry")
 write mod.handle("GET","/api/meta","{}"),!
 write mod.handle("GET","/api/lots/next","{""item"":""PART004"",""asOf"":""2026-12-11""}"),!

@@ -29,7 +29,9 @@ def _clean(v):
 
 def sql(statement: str, *args):
     import iris                                      # only exists inside IRIS
-    return iris.sql.exec(statement, *args)
+    # First run (ci #2) showed that Python None reaches SQL as an object reference ("32@%SYS.Python"), not as NULL.
+    # An empty string is what SQL reads as NULL here, so None is sent as "".
+    return iris.sql.exec(statement, *["" if a is None else a for a in args])
 
 
 class IrisBackend:
@@ -57,7 +59,7 @@ class IrisBackend:
     # ---- readings (Rush.Reading)
     def readings(self) -> list:
         rs = sql("SELECT HourUtc, Pct, TempC, Source FROM Rush.Reading ORDER BY HourUtc")
-        return [Reading(parse_ts(str(h)), float(p), str(s), None if t is None else float(t)) for h, p, t, s in rs]
+        return [Reading(parse_ts(str(h)), float(p), str(s), None if t in (None, "") else float(t)) for h, p, t, s in rs]
 
     def save_readings(self, readings, fetched_at: datetime | None = None) -> int:
         have = {parse_ts(str(h)): (str(s)) for h, s in sql("SELECT HourUtc, Source FROM Rush.Reading")}

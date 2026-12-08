@@ -4,7 +4,7 @@ window.CRUNCHCO_MOCK = {
  "endpoints": {
   "meta": {
    "app": "crunchco-warehouse",
-   "contract_version": "2.1",
+   "contract_version": "2.2",
    "as_of": "2026-12-09",
    "generated_at": "2026-12-09 06:15:00",
    "mode": "mock",
@@ -214,7 +214,9 @@ window.CRUNCHCO_MOCK = {
      "units_affected": 100880,
      "target": "#humidity"
     }
-   ]
+   ],
+   "top": [],
+   "more": []
   },
   "suppliers_on_time": {
    "committed": {

@@ -15,7 +15,7 @@ Written on 9 Dec 2026. Honest list of what was built, what was tested, what was 
 
 ## Tested (here, with the organiser's real files at the pinned commit)
 
-- 295 Python tests, all pass. The organiser's 17 files are bundled in `data/organiser`, so no test is skipped on a clean clone. With the bundled folder removed and no `RUSH_TEST_DATA`, 45 real-data tests skip and the run ends with the line `45 REAL-DATA CHECKS SKIPPED: run scripts/fetch_dataset (or set RUSH_TEST_DATA)`.
+- 303 Python tests, all pass (1 skips only where the Python has no time zone database). The organiser's 17 files are bundled in `data/organiser`, so no test is skipped on a clean clone. With the bundled folder removed and no `RUSH_TEST_DATA`, 45 real-data tests skip and the run ends with the line `45 REAL-DATA CHECKS SKIPPED: run scripts/fetch_dataset (or set RUSH_TEST_DATA)`.
 - Every supplier and every item equals `tests/fixtures/expected.json` (made by a different script) and the second oracle `tools/oracle.py`.
 - All 64 endpoint answers (26 items, both on-time bases, error cases) pass `ui/tests/contract-spec.js` (version 2.1 of the contract), run through `node tests/contract_runner.js`. Checked on 9 Dec 2026.
 - The loader, backend and humidity job against sqlite behind a fake `iris` module (shape of SQL, not IRIS dialect).
@@ -56,3 +56,5 @@ Round 2 (review of the product layer, `LAYER2-REVIEW.md`, nothing run): the rese
 
 - Whether to also expose a plain SCO model object for humidity readings (so a cube can read them). Not done: readings live in our own table.
 - IPM package, online demo, BI tool report: not attempted.
+
+Round 3: the top five shows at most two actions of a kind and the open humidity spell (stock exposed) is in it; contract 2.2 adds `top` and `more`; module.xml (IPM) added, unrun (U18); the New York offset uses zoneinfo when present.

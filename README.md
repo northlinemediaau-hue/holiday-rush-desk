@@ -2,7 +2,7 @@
 
 **TL;DR.** Sam runs the CrunchCo warehouse. On Monday morning this app tells Sam which suppliers are late, which lot to ship next, whether the air is too damp for the cookies, and what to do first. It runs inside the InterSystems Supply Chain Orchestrator Community container, from the organiser's own data.
 
-> **Status, plainly.** The decision logic (Python, 295 unit tests) is tested here against the organiser's real files. The parts that need the InterSystems container (classes, SQL on the product's tables, the web application, the KPI, the scheduled task, Docker Compose) were written without any InterSystems software to hand and have **never been run**. They are marked "not yet run" everywhere. The first real run is expected to need small fixes, and every guess is listed with its one-line fix in [FIRST-RUN-UNKNOWNS.md](FIRST-RUN-UNKNOWNS.md). See [What is and is not verified](#what-is-and-is-not-verified).
+> **Status, plainly.** The decision logic (Python, 303 unit tests) is tested here against the organiser's real files. The parts that need the InterSystems container (classes, SQL on the product's tables, the web application, the KPI, the scheduled task, Docker Compose) were written without any InterSystems software to hand and have **never been run**. They are marked "not yet run" everywhere. The first real run is expected to need small fixes, and every guess is listed with its one-line fix in [FIRST-RUN-UNKNOWNS.md](FIRST-RUN-UNKNOWNS.md). See [What is and is not verified](#what-is-and-is-not-verified).
 
 ## The four tasks
 
@@ -53,7 +53,7 @@ Not claimed: BI visualization, IPM, online demo, Community idea, bug, survey, ar
 
 | Part | State | Basis |
 |---|---|---|
-| Lot rule, on-time rule, humidity windows, ranking, settings, column mapping | **Tested** | 295 Python unit tests. The organiser's 17 files are bundled in [data/organiser](data/organiser) (pinned commit, SHA-256 checked), so none is skipped on a clean clone; if the files are removed, 45 real-data tests skip and the run ends with a loud line saying so. Every supplier and every item equals an independent answer ([tests/fixtures/expected.json](tests/fixtures/expected.json), made by a separate script) and a second oracle ([tools/oracle.py](tools/oracle.py)). |
+| Lot rule, on-time rule, humidity windows, ranking, settings, column mapping | **Tested** | 303 Python unit tests. The organiser's 17 files are bundled in [data/organiser](data/organiser) (pinned commit, SHA-256 checked), so none is skipped on a clean clone; if the files are removed, 45 real-data tests skip and the run ends with a loud line saying so. Every supplier and every item equals an independent answer ([tests/fixtures/expected.json](tests/fixtures/expected.json), made by a separate script) and a second oracle ([tools/oracle.py](tools/oracle.py)). |
 | REST answers (field names, types) | **Tested** | Every endpoint answer for all 26 items (16 parts, 8 baskets, 2 demo items), both on-time bases and the error cases is checked with the UI's own `ui/tests/contract-spec.js` (64 answers, all pass). |
 | SQL and loading logic | **Tested on sqlite** | [tests/test_iris_layer_on_sqlite.py](tests/test_iris_layer_on_sqlite.py) runs the loader, the backend and the humidity job against sqlite behind a fake `iris` module. This proves the statements and row handling, **not** IRIS SQL. |
 | ObjectScript classes, web application, cube, KPI registration, scheduled task | **Not run** | No InterSystems software on the build machine. |
@@ -217,7 +217,7 @@ Example answer, `GET /rush/api/lots/next?item=PART004`:
 
 **Two layers.** The decisions live in `core/` (standard library Python, no product needed). The glue to the product lives in `bridge/` and `src/Rush/`. Every guess about the product is isolated: columns in `core/mapping.py`, everything else in `config/product_assumptions.json`.
 
-**Also served.** Add `?detail=1` to any endpoint to see the richer numbers behind it (flags, both readings of the edge, humidity windows, settings). The default answers have exactly the fields of the dashboard's contract ([docs/API-CONTRACT.md](docs/API-CONTRACT.md), version 2.1; the page's own copy is [ui/API-CONTRACT.md](ui/API-CONTRACT.md)). The actions answer lists every candidate; the page shows the first five.
+**Also served.** Add `?detail=1` to any endpoint to see the richer numbers behind it (flags, both readings of the edge, humidity windows, settings). The default answers have exactly the fields of the dashboard's contract ([docs/API-CONTRACT.md](docs/API-CONTRACT.md), version 2.2; the page's own copy is [ui/API-CONTRACT.md](ui/API-CONTRACT.md)). The actions answer lists every candidate; the page shows the first five.
 
 ## Limits
 

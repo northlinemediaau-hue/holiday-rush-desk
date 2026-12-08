@@ -18,7 +18,7 @@ from core.geo import parse_coordinates
 from core.settings import Settings, now_instant
 
 APP_NAME = "holiday-rush-desk"
-CONTRACT_VERSION = "2.1"
+CONTRACT_VERSION = "2.2"
 SOURCE_NAMES = {"live": "Open-Meteo", "recorded": "Open-Meteo (recorded copy)", "generated": "generated history (our own data)"}
 
 
@@ -177,7 +177,7 @@ class Service:
                       "humidity_clear_pct": s.humidity_clear_pct},
             "items": [{"id": i, "name": n} for i, n in sorted(self._names("Product").items())],
             "sources": {
-                "actions": "Built from the panels below. Order: days until it hurts, then units touched, then id. The page shows the first %d." % s.max_actions,
+                "actions": "Built from the panels below. Order: days until it hurts, then units touched, then id. The page shows the first %d, at most two of a kind." % s.max_actions,
                 "suppliers": "Purchase orders and supply shipments in the product. One delivery is one supply shipment. Promised date: %s." % _basis_label(s.on_time_basis),
                 "lots": "Product inventory rows in the product. A lot ships only if it expires more than %d days from today." % s.shelf_cutoff_days,
                 "expiry": "Units in product inventory rows, grouped by shelf life against the %d day cut-off." % s.shelf_cutoff_days,
@@ -202,7 +202,8 @@ class Service:
         readings = self._readings(s)
         acts = ranking.build_actions(s, sup, self._lots(), self._names("Product"), readings, self._windows(s, readings),
                                      self._open_issues(s.as_of), now=self._now(s))
-        return {"as_of": s.as_of.isoformat(), "actions": acts}
+        top, more = ranking.top_n_diverse(acts, s.max_actions)
+        return {"as_of": s.as_of.isoformat(), "actions": acts, "top": [a["id"] for a in top], "more": more}
 
     def suppliers_on_time(self, q):
         s = self._s(q)

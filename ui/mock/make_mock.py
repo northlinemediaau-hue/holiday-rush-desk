@@ -501,7 +501,7 @@ def make_actions(sup, lots_by_item, hum, runs, issues, ships):
         })
 
     random.shuffle(acts)  # the page ranks them, so the order here does not matter
-    return {"as_of": iso(BASE), "actions": acts}
+    return {"as_of": iso(BASE), "actions": acts, "top": [], "more": []}   # empty top: the page ranks and cuts by itself
 
 
 # --------------------------------------------------------------------- main
@@ -525,7 +525,7 @@ def main():
     issues = make_issues(runs, worst["name"])
     actions = make_actions(sup["committed"], lots, hum, runs, issues, ships)
     meta = {
-        "app": "crunchco-warehouse", "contract_version": "2.1", "as_of": iso(BASE),
+        "app": "crunchco-warehouse", "contract_version": "2.2", "as_of": iso(BASE),
         "generated_at": ts(BASE, 6, 15), "mode": "mock",
         "warehouse": WAREHOUSE,
         "rules": RULES,

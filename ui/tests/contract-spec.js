@@ -31,6 +31,8 @@ const endpoints = {
   },
   actions: {
     as_of: 'date',
+    top: { array: 'string' },
+    more: { array: { kind: 'string', count: 'int' } },
     actions: {
       array: {
         id: 'string',

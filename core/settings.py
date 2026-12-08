@@ -126,10 +126,20 @@ def _nth_sunday(year, month, n):
     return d + timedelta(weeks=n - 1)
 
 
-def ny_offset_hours(d: date) -> int:
-    """UTC offset of America/New_York on local date d: -4 from the second Sunday of March to the first
-    Sunday of November, else -5. (Changeover hours are not modelled. No time zone database is needed.)"""
+def _fallback_offset(d: date) -> int:
     return -4 if _nth_sunday(d.year, 3, 2) <= d < _nth_sunday(d.year, 11, 1) else -5
+
+
+def ny_offset_hours(d: date) -> int:
+    """UTC offset of America/New_York at noon on local date d. Uses the zoneinfo database when the Python has it
+    (FIRST-RUN-UNKNOWNS.md U11 shows whether the container's Python does). Otherwise: -4 from the second Sunday of
+    March to the first Sunday of November, else -5 (changeover hours are not modelled)."""
+    try:
+        from zoneinfo import ZoneInfo
+        off = datetime(d.year, d.month, d.day, 12, tzinfo=ZoneInfo("America/New_York")).utcoffset()
+        return int(off.total_seconds() // 3600)
+    except Exception:
+        return _fallback_offset(d)
 
 
 def now_instant(settings: "Settings", clock_now: datetime) -> datetime:

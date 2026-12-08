@@ -8,6 +8,7 @@ USER root
 RUN mkdir -p /data /home/irisowner/app && chown -R irisowner:irisowner /data /home/irisowner/app && chmod 777 /data
 USER irisowner
 
+COPY --chown=irisowner:irisowner module.xml /home/irisowner/app/module.xml
 COPY --chown=irisowner:irisowner src /home/irisowner/app/src
 COPY --chown=irisowner:irisowner core /home/irisowner/app/core
 COPY --chown=irisowner:irisowner bridge /home/irisowner/app/bridge

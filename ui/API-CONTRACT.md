@@ -1,5 +1,9 @@
 <!-- MIT License. Copyright (c) 2026 mruniverse -->
-# API contract (version 2.1)
+# API contract (version 2.2)
+
+## What changed in 2.2
+
+Additive. `/api/actions` has two new fields: `top` (the ids of the actions the page shows, in rank order: the first `max_actions`, at most two of the same `kind`) and `more` (a list of `{kind, count}`: how many actions of each kind are not in `top`). The humidity action's `units_affected` is now all stock in the building that has not expired, and its text says "stock exposed". If `top` is empty or missing the page ranks and cuts the list itself with the same rule.
 
 ## What changed in 2.1
 
@@ -52,7 +56,7 @@ Page settings, the item list for the search box, and where each number comes fro
 | Field | Type | Meaning |
 |---|---|---|
 | `app` | string | Name of the service. |
-| `contract_version` | string | This document's version. Now `"2.1"`. |
+| `contract_version` | string | This document's version. Now `"2.2"`. |
 | `as_of` | date | Today, by the back end. |
 | `generated_at` | datetime | When the back end made this answer. |
 | `mode` | string | `mock` or `live`. |
@@ -72,7 +76,7 @@ Page settings, the item list for the search box, and where each number comes fro
 
 ```json
 {
-  "app": "crunchco-warehouse", "contract_version": "2.1", "as_of": "2026-12-09",
+  "app": "crunchco-warehouse", "contract_version": "2.2", "as_of": "2026-12-09",
   "generated_at": "2026-12-09 06:15:00", "mode": "live",
   "warehouse": "LOC-WARE-001, Harrisburg PA",
   "rules": { "shelf_cutoff_days": 21, "humidity_threshold_pct": 70, "on_time_target_pct": 90,
@@ -92,6 +96,8 @@ For a supplier action, `days_until_hurt` is the days until that supplier's next 
 |---|---|---|
 | `as_of` | date | Today. |
 | `actions` | list | The candidates. |
+| `top` | list | Ids of the actions the page shows: the first `max_actions` in rank order, at most two of one `kind`. |
+| `more` | list | One entry per kind with actions not in `top`: `kind` (string) and `count` (int). |
 | `id` | string | Stable id. Used to break ties. |
 | `kind` | string | `supplier`, `lot`, `humidity` or `issue`. Picks the icon. |
 | `title` | string | The thing to do, in plain words. |
@@ -104,7 +110,7 @@ For a supplier action, `days_until_hurt` is the days until that supplier's next 
 | `target` | string | Where to look: `#suppliers`, `#humidity`, `#issues`, `#stock?item=PART001`, or a full link. |
 
 ```json
-{ "as_of": "2026-12-09", "actions": [ {
+{ "as_of": "2026-12-09", "top": ["A-supplier-SUP-0001"], "more": [], "actions": [ {
   "id": "A-supplier-SUP-0001", "kind": "supplier",
   "title": "Call Maple Lane Candy Co. about late deliveries",
   "reason": "15 of 26 deliveries were late in the last 30 days (42% on time by the supplier's committed date, was 71%). 3 shipments still on the road (4,750 units).",
