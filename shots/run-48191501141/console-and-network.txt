@@ -1,0 +1,66 @@
+== 00 page loads and every panel answers
+   (no console errors, no failed requests)
+== 01 whole dashboard, full page
+   (no console errors, no failed requests)
+== 02 top action list
+   (no console errors, no failed requests)
+== 03 Why this order? open
+   (no console errors, no failed requests)
+== 04 supplier on-time table
+   (no console errors, no failed requests)
+== 05 next lot for PART004
+   (no console errors, no failed requests)
+== 06 next lot for DEMO-EDGE
+   (no console errors, no failed requests)
+== 07 humidity section with the open spell
+   (no console errors, no failed requests)
+== 08a expiry summary (the four tiles)
+   (no console errors, no failed requests)
+== 08b late sales and revenue
+   (no console errors, no failed requests)
+== 08c open issues panel of the page
+   (no console errors, no failed requests)
+== 09 phone width 390, full page
+   (no console errors, no failed requests)
+== 10 the product's own issues as JSON and as a table
+   (no console errors, no failed requests)
+== seq page load
+   (no console errors, no failed requests)
+== seq s01-top-of-dashboard.png
+   (no console errors, no failed requests)
+== seq s02-do-first-today.png
+   (no console errors, no failed requests)
+== seq s03-why-this-order-open.png
+   (no console errors, no failed requests)
+== seq s04-why-this-order-closed.png
+   (no console errors, no failed requests)
+== seq s05-suppliers-committed.png
+   (no console errors, no failed requests)
+== seq s06-suppliers-requested.png
+   (no console errors, no failed requests)
+== seq s07-suppliers-most-late-days.png
+   (no console errors, no failed requests)
+== seq s08-suppliers-back-to-committed.png
+   (no console errors, no failed requests)
+== seq s09-stock-PART004.png
+   (no console errors, no failed requests)
+== seq s10-stock-PART004-json.png
+   (no console errors, no failed requests)
+== seq s11-stock-PART001.png
+   (no console errors, no failed requests)
+== seq s12-stock-PROD001.png
+   (no console errors, no failed requests)
+== seq s13-stock-DEMO-EDGE.png
+   (no console errors, no failed requests)
+== seq s14-expiry-tiles.png
+   (no console errors, no failed requests)
+== seq s15-humidity.png
+   (no console errors, no failed requests)
+== seq s16-humidity-readings-table.png
+   (no console errors, no failed requests)
+== seq s17-open-issues.png
+   (no console errors, no failed requests)
+== seq s18-late-sales-and-revenue.png
+   (no console errors, no failed requests)
+== seq s19-back-to-actions.png
+   (no console errors, no failed requests)

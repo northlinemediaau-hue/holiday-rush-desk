@@ -1,0 +1,4 @@
+NAME                        IMAGE                                                        COMMAND                  SERVICE      CREATED              STATUS                        PORTS
+holiday-rush-desk-sco-1     holiday-rush-desk:local                                      "/tini -- /iris-main…"   sco          About a minute ago   Up About a minute (healthy)   2188/tcp, 52773/tcp, 53773/tcp, 0.0.0.0:1972->1972/tcp, [::]:1972->1972/tcp, 54773/tcp
+holiday-rush-desk-setup-1   python:3.12-slim                                             "python /app/setup/r…"   setup        About a minute ago   Exited (0) 35 seconds ago     
+webgateway                  containers.intersystems.com/intersystems/webgateway:2026.1   "/startWebGateway"       webgateway   About a minute ago   Up About a minute (healthy)   0.0.0.0:52773->80/tcp, [::]:52773->80/tcp
