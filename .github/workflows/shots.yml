@@ -1,0 +1,82 @@
+# NOT YET RUN. Real screenshots of the running page, taken on the runner. Results go to the branch ci-logs (folder shots/) and to an artifact.
+name: shots
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/ci/shots/**"
+      - ".github/workflows/shots.yml"
+permissions:
+  contents: write
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      # The next three steps are copied from the "stack" job of ci.yml.
+      - name: Start the stack
+        run: |
+          chmod -R a+rwX webgateway    # the gateway container runs as another user and must write here
+          docker compose up -d --build
+      - name: Wait for setup to finish
+        shell: bash
+        run: |
+          for i in $(seq 1 180); do
+            state=$(docker compose ps -a --format '{{.Service}} {{.State}}' | grep '^setup ' | cut -d' ' -f2)
+            [ "$state" = "exited" ] && break
+            sleep 10
+          done
+          mkdir -p logs
+          docker compose logs setup | tee logs/setup.txt
+      - name: Self check
+        shell: bash
+        continue-on-error: true      # one check fails today (21 of 22 pass); the screenshots must still be taken
+        run: python3 scripts/selfcheck.py 2>&1 | tee logs/selfcheck.txt
+      - name: Install the screenshot driver (pinned, uses the Chrome already on the runner)
+        shell: bash
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+        run: |
+          mkdir -p "$RUNNER_TEMP/pw"
+          cd "$RUNNER_TEMP/pw"
+          npm install --no-save --no-audit --no-fund playwright-core@1.49.1
+          google-chrome --version
+      - name: Take the screenshots
+        shell: bash
+        continue-on-error: true      # a failed shot is printed as a FAILED line; what was captured is still pushed
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+          SCO_USER: SuperUser
+          SCO_PASSWORD: SYS
+        run: |
+          mkdir -p shots-out
+          node scripts/ci/shots/capture.js shots-out 2>&1 | tee shots-out/capture-log.txt
+          grep -E '^(FAILED|SKIPPED)' shots-out/capture-log.txt || echo "no failed and no skipped shots"
+      - name: Size of the result
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p shots-out
+          du -sh shots-out
+          find shots-out -type f | wc -l
+          docker compose ps -a > shots-out/compose-ps.txt 2>&1 || true
+          # the push commit should stay under about 15 MB
+          kb=$(du -sk shots-out | cut -f1)
+          [ "$kb" -gt 15000 ] && echo "WARNING: result is $kb KB, over the 15 MB budget (the artifact still holds everything)" || true
+      - name: Upload the result as an artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shots
+          path: shots-out
+          if-no-files-found: warn
+      - name: Push the result to ci-logs
+        if: always()
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p shots-out
+          sh scripts/ci/push_logs.sh shots-out shots
