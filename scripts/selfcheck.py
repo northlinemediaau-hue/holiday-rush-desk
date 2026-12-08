@@ -113,7 +113,8 @@ def run(api, http, rep: Report):
             except ValueError:
                 pass
         want = round(100.0 * sum(w["on_time"] for w in EXPECTED["supplier_on_time"].values()) / sum(w["delivered"] for w in EXPECTED["supplier_on_time"].values()), 1)
-        rep.check(t, "product KPI value (percent, +-0.1)", want, val, ok=(val is not None and abs(val - want) <= 0.1))
+        shown = val if val is not None else "no number; HTTP %s %s" % (kst, " ".join(str(text).split())[:400])   # show the raw answer when it has no number
+        rep.check(t, "product KPI value (percent, +-0.1)", want, shown, ok=(val is not None and abs(val - want) <= 0.1))
 
     # ---- Task 2: the lot that expires next
     t = "2 next lot"
