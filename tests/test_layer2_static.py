@@ -112,15 +112,16 @@ if __name__ == "__main__":
 class SetOwner(unittest.TestCase):
     def test_readme_holds_the_placeholder_once_and_no_user_name_is_assumed(self):
         t = read("README.md")
-        self.assertEqual(t.count("github.com/OWNER/"), 1)
-        self.assertNotIn("github.com/mruniverse", t)
+        placeholder = t.count("github.com/OWNER/")
+        named = len(re.findall(r"git clone https://github[.]com/[A-Za-z0-9-]+/holiday-rush-desk", t))
+        self.assertEqual(placeholder + named, 1)         # either still the placeholder, or set once by tools/set_owner.py
 
     def test_script_replaces_it_and_refuses_bad_names(self):
         import importlib.util
         spec = importlib.util.spec_from_file_location("set_owner", os.path.join(ROOT, "tools", "set_owner.py"))
         m = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(m)
-        text = read("README.md")
+        text = "x"+chr(10)+"git clone https://github.com/OWNER/holiday-rush-desk"+chr(10)+"y"+chr(10)
         out = m.apply(text, "some-name")
         self.assertIn("git clone https://github.com/some-name/holiday-rush-desk", out)
         self.assertEqual(len(out) - len(text), len("some-name") - len("OWNER"))

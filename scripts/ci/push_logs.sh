@@ -3,6 +3,8 @@
 # usage: push_logs.sh <folder> <label>        needs env GITHUB_TOKEN, GITHUB_REPOSITORY, GITHUB_RUN_ID
 set -e
 src="$1"; label="$2"
+# The folder is given relative to the repository; make it absolute before we change directory below.
+src="$(cd "$src" && pwd)"
 work=$(mktemp -d)
 url="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
 if git clone --quiet --depth 1 --branch ci-logs "$url" "$work" 2>/dev/null; then :; else
