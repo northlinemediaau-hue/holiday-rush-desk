@@ -1,0 +1,23 @@
+PASS  1 on-time KPI | endpoint answers | expected 200 | actual 200
+PASS  1 on-time KPI | SUP-0001 delivered/on_time/late | expected [304, 169, 135] | actual [304, 169, 135]
+PASS  1 on-time KPI | SUP-0002 delivered/on_time/late | expected [292, 165, 127] | actual [292, 165, 127]
+PASS  1 on-time KPI | SUP-0003 delivered/on_time/late | expected [276, 185, 91] | actual [276, 185, 91]
+PASS  1 on-time KPI | SUP-0004 delivered/on_time/late | expected [259, 160, 99] | actual [259, 160, 99]
+PASS  1 on-time KPI | SUP-0005 delivered/on_time/late | expected [267, 153, 114] | actual [267, 153, 114]
+PASS  1 on-time KPI | SUP-0006 delivered/on_time/late | expected [269, 162, 107] | actual [269, 162, 107]
+PASS  1 on-time KPI | all-time on-time % (all suppliers) | expected 59.6 | actual 59.6
+PASS  1 on-time KPI | contract fields on the plain answer | expected true | actual true
+FAIL  1 on-time KPI | product KPI value (percent, +-0.1) | expected 59.6 | actual 60.0
+PASS  2 next lot | 16 items match the independent answer | expected 0 | actual 0
+PASS  2 next lot | demo item around the 21 day line | expected demo-edge-06 | actual demo-edge-06
+PASS  2 next lot | unknown item gives 404 | expected 404 | actual 404
+PASS  3 humidity issues | humidity endpoint answers with readings | expected true | actual true
+PASS  3 humidity issues | one open issue per window | expected 6 | actual 6
+PASS  3 humidity issues | issues visible in the product's own issue API | expected true | actual true
+PASS  4 dashboard | meta endpoint answers | expected 200 | actual 200
+PASS  4 dashboard | /inventory/expiry-summary answers | expected 200 | actual 200
+PASS  4 dashboard | /sales/late answers | expected 200 | actual 200
+PASS  4 dashboard | /revenue/by-product answers | expected 200 | actual 200
+PASS  4 dashboard | /actions answers | expected 200 | actual 200
+PASS  4 dashboard | page is served at /rush/ | expected true | actual true
+RESULT: FAIL (1 failed)

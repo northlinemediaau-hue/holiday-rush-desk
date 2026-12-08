@@ -1,0 +1,103 @@
+
+######################################################################
+# Part 1. The API answers for our two real definitions, in full
+######################################################################
+GET /api/SC/scbi/v1/kpi/definitions -> HTTP 200
+[{"name":"RushSupplierOnTimeCommitted","label":"Supplier on-time delivery (committed date)","description":"Share of delivered supply shipments that arrived on or before the committed delivery day","type":"DeepSee","baseObject":"SupplyShipment","status":"Active","watchingThreshold":90,"warningThreshold":75,"issueKpi":false,"deepseeKpiSpec":{"namespace":"SC","cube":"RushSupplierDelivery","kpiMeasure":"%COUNT","valueType":"percentage","kpiConditions":["[committedOnTime].[H1].[status].&[OnTime]"],"baseConditions":["[delivery].[H1].[status].&[Delivered]"],"kpiDimensions":[{"name":"supplier","label":"Supplier","cubeDimension":"[supplier].[H1].[name]"}]}},{"name":"RushSupplierOnTimeRequested","label":"Supplier on-time delivery (requested date)","description":"Share of delivered supply shipments that arrived on or before the requested delivery day","type":"DeepSee","baseObject":"SupplyShipment","status":"Active","watchingThreshold":90,"warningThreshold":75,"issueKpi":false,"deepseeKpiSpec":{"namespace":"SC","cube":"RushSupplierDelivery","kpiMeasure":"%COUNT","valueType":"percentage","kpiConditions":["[requestedOnTime].[H1].[status].&[OnTime]"],"baseConditions":["[delivery].[H1].[status].&[Delivered]"],"kpiDimensions":[{"name":"supplier","label":"Supplier","cubeDimension":"[supplier].[H1].[name]"}]}}]
+
+GET /api/SC/scbi/v1/kpi/definitions/RushSupplierOnTimeCommitted -> HTTP 200
+{"name":"RushSupplierOnTimeCommitted","label":"Supplier on-time delivery (committed date)","description":"Share of delivered supply shipments that arrived on or before the committed delivery day","type":"DeepSee","baseObject":"SupplyShipment","status":"Active","watchingThreshold":90,"warningThreshold":75,"issueKpi":false,"deepseeKpiSpec":{"namespace":"SC","cube":"RushSupplierDelivery","kpiMeasure":"%COUNT","valueType":"percentage","kpiConditions":["[committedOnTime].[H1].[status].&[OnTime]"],"baseConditions":["[delivery].[H1].[status].&[Delivered]"],"kpiDimensions":[{"name":"supplier","label":"Supplier","cubeDimension":"[supplier].[H1].[name]"}]}}
+
+GET /api/SC/scbi/v1/kpi/definitions/RushSupplierOnTimeRequested -> HTTP 200
+{"name":"RushSupplierOnTimeRequested","label":"Supplier on-time delivery (requested date)","description":"Share of delivered supply shipments that arrived on or before the requested delivery day","type":"DeepSee","baseObject":"SupplyShipment","status":"Active","watchingThreshold":90,"warningThreshold":75,"issueKpi":false,"deepseeKpiSpec":{"namespace":"SC","cube":"RushSupplierDelivery","kpiMeasure":"%COUNT","valueType":"percentage","kpiConditions":["[requestedOnTime].[H1].[status].&[OnTime]"],"baseConditions":["[delivery].[H1].[status].&[Delivered]"],"kpiDimensions":[{"name":"supplier","label":"Supplier","cubeDimension":"[supplier].[H1].[name]"}]}}
+
+GET /api/SC/scbi/v1/kpi/values/RushSupplierOnTimeCommitted -> HTTP 200
+{"kpiName":"RushSupplierOnTimeCommitted","values":[{"label":"kpi","value":60,"details":{"rawValue":994,"baseValue":1667}}]}
+
+GET /api/SC/scbi/v1/kpi/values/RushSupplierOnTimeRequested -> HTTP 200
+{"kpiName":"RushSupplierOnTimeRequested","values":[{"label":"kpi","value":83,"details":{"rawValue":1381,"baseValue":1667}}]}
+
+GET /api/SC/scbi/v1/kpi/values/RushSupplierOnTimeCommitted?expandDimension=supplier -> HTTP 200
+{"kpiName":"RushSupplierOnTimeCommitted","expandDimension":"supplier","values":[{"label":"Cocoa Ridge Chocolatiers","value":68,"details":{"rawValue":185,"baseValue":276}},{"label":"Golden Oven Bakery","value":57,"details":{"rawValue":165,"baseValue":292}},{"label":"Harvest Hollow Nut Co.","value":62,"details":{"rawValue":160,"baseValue":259}},{"label":"North Pole Confections","value":56,"details":{"rawValue":169,"baseValue":304}},{"label":"Prairie Crunch Snacks","value":58,"details":{"rawValue":153,"baseValue":267}},{"label":"Ribbon & Box Packaging","value":61,"details":{"rawValue":162,"baseValue":269}}]}
+
+GET /api/SC/scbi/v1/kpi/values/RushSupplierOnTimeRequested?expandDimension=supplier -> HTTP 200
+{"kpiName":"RushSupplierOnTimeRequested","expandDimension":"supplier","values":[{"label":"Cocoa Ridge Chocolatiers","value":90,"details":{"rawValue":247,"baseValue":276}},{"label":"Golden Oven Bakery","value":64,"details":{"rawValue":186,"baseValue":292}},{"label":"Harvest Hollow Nut Co.","value":93,"details":{"rawValue":240,"baseValue":259}},{"label":"North Pole Confections","value":95,"details":{"rawValue":287,"baseValue":304}},{"label":"Prairie Crunch Snacks","value":60,"details":{"rawValue":159,"baseValue":267}},{"label":"Ribbon & Box Packaging","value":98,"details":{"rawValue":262,"baseValue":269}}]}
+
+
+######################################################################
+# Part 2. Variants RushDbgA..D (the real two are not touched)
+######################################################################
+--- RushDbgA: kpiMeasure is [MEASURES].[%COUNT] (the real file uses %COUNT)
+definition sent: {"baseConditions": ["[delivery].[H1].[status].&[Delivered]"], "cube": "RushSupplierDelivery", "kpiConditions": ["[committedOnTime].[H1].[status].&[OnTime]"], "kpiDimensions": [{"cubeDimension": "[supplier].[H1].[name]", "label": "Supplier", "name": "supplier"}], "kpiMeasure": "[MEASURES].[%COUNT]", "namespace": "SC", "valueType": "percentage"}
+register -> HTTP 200 {"name":"RushDbgA","label":"Debug A","description":"Share of delivered supply shipments that arrived on or before the committed delivery day","type":"DeepSee","baseObject":"SupplyShipment","status":"Active","watchingThreshold":90,"warningThreshold":75,"issueKpi":false,"deepseeKpiSpec":{"namespace":"SC","cube":"RushSupplierDelivery","kpiMeasure":"[MEASURES].[%COUNT]","valueType":"percentage","kpiConditions":["[committedOnTime].[H1].[status].&[OnTime]"],"baseConditions":["[delivery].[H1].[status].&[Delivered]"],"kpiDimensions":[{"name":"supplier","label":"Supplier","cubeDimension":"[supplier].[H1].[name]"}]}}
+GET /api/SC/scbi/v1/kpi/values/RushDbgA -> HTTP 500
+{
+	"errors":[ {
+			"code":5002,
+			"domain":"%ObjectErrors",
+			"error":"ERROR #5002: ObjectScript error: <INVALID OREF>ExtractKpiValueToArray+3^SC.Core.API.KPI.KpiApiImpl.1",
+			"id":"ObjectScriptError",
+			"params":["&lt;INVALID OREF&gt;ExtractKpiValueToArray+3^SC.Core.API.KPI.KpiApiImpl.1"
+			]
+		}
+	],
+	"summary":"ERROR #5002: ObjectScript error: &lt;INVALID OREF&gt;ExtractKpiValueToArray+3^SC.Core.API.KPI.KpiApiImpl.1"
+}
+
+--- RushDbgB: raw count of delivered shipments; no range level, no base condition, no dimensions
+definition sent: {"cube": "RushSupplierDelivery", "kpiConditions": ["[delivery].[H1].[status].&[Delivered]"], "kpiMeasure": "%COUNT", "namespace": "SC", "valueType": "raw"}
+register -> HTTP 200 {"name":"RushDbgB","label":"Debug B","description":"Share of delivered supply shipments that arrived on or before the committed delivery day","type":"DeepSee","baseObject":"SupplyShipment","status":"Active","watchingThreshold":90,"warningThreshold":75,"issueKpi":false,"deepseeKpiSpec":{"namespace":"SC","cube":"RushSupplierDelivery","kpiMeasure":"%COUNT","valueType":"raw","kpiConditions":["[delivery].[H1].[status].&[Delivered]"]}}
+GET /api/SC/scbi/v1/kpi/values/RushDbgB -> HTTP 200
+{"kpiName":"RushDbgB","values":[{"label":"kpi","value":1667}]}
+
+--- RushDbgC: raw count of the range-level member OnTime; no base condition, no dimensions
+definition sent: {"cube": "RushSupplierDelivery", "kpiConditions": ["[committedOnTime].[H1].[status].&[OnTime]"], "kpiMeasure": "%COUNT", "namespace": "SC", "valueType": "raw"}
+register -> HTTP 200 {"name":"RushDbgC","label":"Debug C","description":"Share of delivered supply shipments that arrived on or before the committed delivery day","type":"DeepSee","baseObject":"SupplyShipment","status":"Active","watchingThreshold":90,"warningThreshold":75,"issueKpi":false,"deepseeKpiSpec":{"namespace":"SC","cube":"RushSupplierDelivery","kpiMeasure":"%COUNT","valueType":"raw","kpiConditions":["[committedOnTime].[H1].[status].&[OnTime]"]}}
+GET /api/SC/scbi/v1/kpi/values/RushDbgC -> HTTP 200
+{"kpiName":"RushDbgC","values":[{"label":"kpi","value":994}]}
+
+--- RushDbgD: the real percentage definition without kpiDimensions
+definition sent: {"baseConditions": ["[delivery].[H1].[status].&[Delivered]"], "cube": "RushSupplierDelivery", "kpiConditions": ["[committedOnTime].[H1].[status].&[OnTime]"], "kpiMeasure": "%COUNT", "namespace": "SC", "valueType": "percentage"}
+register -> HTTP 200 {"name":"RushDbgD","label":"Debug D","description":"Share of delivered supply shipments that arrived on or before the committed delivery day","type":"DeepSee","baseObject":"SupplyShipment","status":"Active","watchingThreshold":90,"warningThreshold":75,"issueKpi":false,"deepseeKpiSpec":{"namespace":"SC","cube":"RushSupplierDelivery","kpiMeasure":"%COUNT","valueType":"percentage","kpiConditions":["[committedOnTime].[H1].[status].&[OnTime]"],"baseConditions":["[delivery].[H1].[status].&[Delivered]"]}}
+GET /api/SC/scbi/v1/kpi/values/RushDbgD -> HTTP 200
+{"kpiName":"RushDbgD","values":[{"label":"kpi","value":60,"details":{"rawValue":994,"baseValue":1667}}]}
+
+
+######################################################################
+# Part 3. The cube as the product sees it (iris session, namespace SC)
+######################################################################
+
+Node: sco, Instance: IRIS
+
+SC>
+
+SC>
+
+SC>
+load: 
+Load started on 12/08/2026 23:48:51
+Loading file /home/irisowner/app/install/KpiDump.cls as udl
+Compiling class Rush.Debug.KpiDump
+Compiling routine Rush.Debug.KpiDump.1
+ERROR: Rush.Debug.KpiDump.cls(Measures+6) #1054: Invalid expression : '=' : Offset:42 [Measures+5^Rush.Debug.KpiDump.1]
+ TEXT:     for { set k = $order(list(k)) quit:k = ""  write "measure ", k, " = ", $get(list(k)), ! }
+ERROR: Rush.Debug.KpiDump.cls(Measures+7) #1026: Invalid command : 'catch' : Offset:9 [Measures+6^Rush.Debug.KpiDump.1]
+ TEXT:   } catch ex { write "GetCubeMeasures failed: ", ex.DisplayString(), ! } }
+ERROR: Rush.Debug.KpiDump.cls(Members) #1026: Invalid command : 'methodimpl {' : Offset:21 [Members^Rush.Debug.KpiDump.1]
+ TEXT: Members() methodimpl {
+ERROR: Rush.Debug.KpiDump.cls(Members+4) #1063: Invalid TRY statement : '}' : Offset:5 [Members+3^Rush.Debug.KpiDump.1]
+ TEXT:   } }
+ERROR: Rush.Debug.KpiDump.cls(ProductCode) #1026: Invalid command : 'methodimpl {' : Offset:25 [ProductCode^Rush.Debug.KpiDump.1]
+ TEXT: ProductCode() methodimpl {
+ERROR #5123: Unable to find entry point for method 'Members' in routine 'Rush.Debug.KpiDump.1'
+Detected 6 errors during load.
+0  �cRush.Debug.KpiDump.1yERROR: Rush.Debug.KpiDump.cls(Measures+6) #1054: Invalid expression : '=' : Offset:42 [Measures+5^Rush.Debug.KpiDump.1]�reportErrors+36^%apiRTNSC�e^ReturnError+2^%occSystem^1!e^CompileList+244^%occCompile^1&e^realCompile+59^%Studio.Project.1^1e^Load+183^%apiOBJ^1e^Load+1^%SYSTEM.OBJ.1^1e^^^0O0 K�Rush.Debug.KpiDump*SC#!e^CompileRtns+295^%occRoutine^4
+
+SC>
+
+DO ##CLASS(Rush.Debug.KpiDump).Run()
+^
+<CLASS DOES NOT EXIST> *Rush.Debug.KpiDump
+SC>
+
+exit code 0
