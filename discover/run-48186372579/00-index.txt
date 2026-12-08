@@ -1,0 +1,19 @@
+U5  01-readiness.txt   how long until the product answered, and what the first answers were
+U5  02-backend-version.txt   does GET /api/SC/scdata/v1/backend-version exist
+U1 U2  03-sql-tables-and-columns.txt   every SC_Data table with its columns, and our mapping checked against them
+U1  04-model-objects.txt   the product's own model view of the objects we use
+U3  05-load-report.txt   what the loader inserted, skipped and rejected
+U9 U10  06-issues.txt   the issues the ingest raised, as the product's own API lists them
+U6 U7  07-webapp.txt   is the web application there, and does the page and an endpoint answer
+U8  08-cube-and-kpi.txt   KPI definitions and values, cube build
+U5 U6 U17  09-install-log.txt   output of the one-time install: compile result, the web application as the product stored it, the task and its next run
+U11  10-environment.txt   product version, the container's own python3, PYTHONPATH, user
+U13  11-open-meteo-from-runner.txt   does the weather service answer from the runner (not the container: see 11b)
+U15 12-resources.txt   memory, disk, image size, cpu
+--   13-ipm.txt   is IPM (zpm) present in the image (not a U item)
+U11 U12  14-embedded-python.txt   the Python inside IRIS (version, sys.path), does it import our package, /api/meta and /api/lots/next through it
+--   15-sco-log.txt   console log of the product container (did --after run, and when)
+U5  16-image-config.txt   the organiser image's Entrypoint, Cmd and Healthcheck (what our command line replaces)
+U1 U2 U4  17-sql-columns-direct.txt   SC_Data columns straight from the product's SQL (works even if our web application is down)
+U4  18-webgateway-log.txt   web gateway container log (needed when port 52773 stays dead)
+U13  11b-open-meteo-from-container.txt   does the weather service answer from INSIDE the product container

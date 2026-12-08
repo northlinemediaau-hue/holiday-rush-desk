@@ -1,0 +1,133 @@
+
+Node: sco, Instance: IRIS
+
+SC>
+
+SC>
+
+SC>
+
+Load of directory started on 12/08/2026 23:25:36
+Loading file /home/irisowner/app/src/Rush/Install.cls as cls
+Imported class: Rush.Install
+Loading file /home/irisowner/app/src/Rush/API.cls as cls
+Imported class: Rush.API
+Loading file /home/irisowner/app/src/Rush/Util.cls as cls
+Imported class: Rush.Util
+Loading file /home/irisowner/app/src/Rush/Reading.cls as cls
+Imported class: Rush.Reading
+Loading file /home/irisowner/app/src/Rush/Window.cls as cls
+Imported class: Rush.Window
+Loading file /home/irisowner/app/src/Rush/Cube/SupplierDelivery.cls as cls
+Imported class: Rush.Cube.SupplierDelivery
+Loading file /home/irisowner/app/src/Rush/Task/IngestHumidity.cls as cls
+Imported class: Rush.Task.IngestHumidity
+Compiling 7 classes
+Compiling class Rush.API
+Compiling class Rush.Install
+Compiling class Rush.Cube.SupplierDelivery
+ERROR #6301: SAX XML Parser Error: whitespace expected while processing Anonymous Stream at line 9 offset 104
+  > ERROR #5490: Error running generator for method '%GetModel:Rush.Cube.SupplierDelivery' 
+ERROR: %DeepSee.CubeDefinition.cls(%GetModel) of generated code compiling subclass 'Rush.Cube.SupplierDelivery'
+    > ERROR #5030: An error occurred while compiling class 'Rush.Cube.SupplierDelivery'
+ERROR #5002: ObjectScript error: <SUBSCRIPT>%UpdateFactsList+8^%DeepSee.CubeDefinition.G1 ^DeepSee.Cubes("cubes","")
+  > ERROR #5490: Error running generator for method '%UpdateFactsList:Rush.Cube.SupplierDelivery' 
+ERROR: %DeepSee.CubeDefinition.G1.int(%UpdateFactsList+8) : <SUBSCRIPT>
+ERROR: %DeepSee.CubeDefinition.cls(%UpdateFactsList) of generated code compiling subclass 'Rush.Cube.SupplierDelivery'
+    > ERROR #5030: An error occurred while compiling class 'Rush.Cube.SupplierDelivery'
+Compiling class Rush.Task.IngestHumidity
+Compiling class Rush.Util
+Compiling class Rush.Reading
+Compiling class Rush.Window
+Compiling table Rush.Reading
+Compiling table Rush.Window
+Compiling routine Rush.API.1
+Compiling routine Rush.Install.1
+Compiling routine Rush.Cube.SupplierDelivery.1
+Compiling routine Rush.Task.IngestHumidity.1
+Compiling routine Rush.Util.1
+Compiling routine Rush.Reading.1
+Compiling routine Rush.Window.1
+Detected 2 errors during load.
+
+SC>
+
+ERROR #6301: SAX XML Parser Error: whitespace expected while processing Anonymous Stream at line 9 offset 104
+  > ERROR #5490: Error running generator for method '%GetModel:Rush.Cube.SupplierDelivery' 
+ERROR: %DeepSee.CubeDefinition.cls(%GetModel) of generated code compiling subclass 'Rush.Cube.SupplierDelivery'
+    > ERROR #5030: An error occurred while compiling class 'Rush.Cube.SupplierDelivery'
+SC>
+
+SC>
+
+SC>
+
+SC>
+
+%SYS>
+
+%SYS>
+WEBAPP /rush status 1
+
+%SYS>
+p("AutheEnabled")=64
+p("AutoCompile")=0
+p("CSPZENEnabled")=1
+p("CSRFToken")=1
+p("ChangePasswordPage")=""
+p("CookiePath")="/rush/"
+p("CorsAllowlist")=""
+p("CorsCredentialsAllowed")=1
+p("CorsHeadersList")=""
+p("DeepSeeEnabled")=0
+p("Description")="Holiday Rush Desk"
+p("DispatchClass")="Rush.API"
+p("Enabled")=1
+p("ErrorPage")=""
+p("EventClass")=""
+p("GroupById")=""
+p("HyperEvent")=0
+p("InbndWebServicesEnabled")=1
+p("IsNameSpaceDefault")=0
+p("JWTAccessTokenTimeout")=60
+p("JWTAuthEnabled")=0
+p("JWTRefreshTokenTimeout")=900
+p("LockCSPName")=1
+p("LoginPage")=""
+p("MatchRoles")=":%All"
+p("Name")="/rush"
+p("NameSpace")="SC"
+p("Package")=""
+p("Path")=""
+p("PermittedClasses")=""
+p("Recurse")=1
+p("RedirectEmptyPath")=0
+p("Resource")=""
+p("ServeFiles")=1
+p("ServeFilesTimeout")=3600
+p("SessionScope")=2
+p("SuperClass")=""
+p("Timeout")=900
+p("TraceEnabled")=0
+p("TwoFactorEnabled")=0
+p("Type")=2
+p("UseCookies")=2
+p("UserCookieScope")=2
+p("WSGIAppLocation")=""
+p("WSGIAppName")=""
+p("WSGICallable")="app"
+p("WSGIDebug")=0
+p("WSGIType")=1
+p("iKnowEnabled")=0
+
+%SYS>
+
+SC>
+TASK Rush humidity ingest class Rush.Task.IngestHumidity namespace SC
+TASK DailyFrequency 1 DailyFrequencyTime 0 DailyIncrement 60
+TASK now 2026-12-08 23:25:37 next scheduled SHOWTASK FAILED: <PROPERTY DOES NOT EXIST> 149 ShowTask+7^Rush.Install.1 NextScheduled,%SYS.Task
+
+SC>
+RUSH INSTALL DONE
+
+SC>

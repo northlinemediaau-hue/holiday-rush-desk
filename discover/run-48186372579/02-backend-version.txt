@@ -1,0 +1,11 @@
+HTTP/1.1 200 OK
+Date: Tue, 08 Dec 2026 23:25:58 GMT
+Server: Apache/2.4.58 (Ubuntu)
+CACHE-CONTROL: no-cache
+EXPIRES: Thu, 29 Oct 1998 17:04:19 GMT
+PRAGMA: no-cache
+CONTENT-LENGTH: 5
+Vary: Accept-Encoding
+Content-Type: text/plain; charset=utf-8
+
+1.7.3

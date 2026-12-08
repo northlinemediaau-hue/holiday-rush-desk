@@ -1,0 +1,93 @@
+webgateway  | [INFO] ISC_PACKAGE_INSTALLDIR: /opt/webgateway
+webgateway  | [INFO] ISC_DATA_DIRECTORY: /webgateway-shared/durable
+webgateway  | [INFO] ISC_CSP_INI_FILE: /webgateway-shared/CSP.ini
+webgateway  | [INFO] ISC_CSP_CONF_FILE: /webgateway-shared/CSP.conf
+webgateway  | [INFO] TLS_CERT_FILES: 
+webgateway  | [INFO] SYS_CONTAINER_LOCKEDDOWN:
+webgateway  | [INFO] APACHE_DIR: 
+webgateway  | [INFO] Initializing server 
+webgateway  | [INFO] Configuring filesystem...
+webgateway  | [INFO] Creating files in durable volume...
+webgateway  | [INFO] Adopting /webgateway-shared/CSP.ini...
+webgateway  | [INFO] ...moved to /webgateway-shared/durable/webgateway/CSP.ini
+webgateway  | [INFO] Adopting /webgateway-shared/CSP.conf...
+webgateway  | [INFO] ...moved to /webgateway-shared/durable/webgateway/CSP.conf
+webgateway  | [INFO] ...files created
+webgateway  | [INFO] Creating links to durable volume...
+webgateway  | [INFO] ...links created
+webgateway  | [INFO] ...done configuring filesystem
+webgateway  | [INFO] Configuring httpd...
+webgateway  | [INFO] Using hostname webgateway
+webgateway  | [INFO] ...httpd done
+webgateway  | [INFO] Starting CSP.ini file monitor...
+webgateway  | [INFO] ...started CSP.ini file monitor
+webgateway  | [INFO] Starting CSP.conf file monitor...
+webgateway  | [INFO] ...started CSP.conf file monitor
+webgateway  | [INFO] Tailing logs...
+webgateway  | ==> /opt/webgateway/logs/CSP.log <==
+webgateway  | local-time="Tue Dec  8 23:25:27 2026" wg-build="RT 2601.1859 (linux/apapi)" wg-log-level=0 when="2026-12-08 23:25:27.454" level=INFO event=WebGateway.StartUp pid=33 thread-id=139578722539392 text="Initialization" details="The Web Gateway module '/opt/webgateway/bin/CSPa24.so' is loaded (IPv6 Enabled; MAX_CONNECTIONS=1024; MAX_SERVERS=9; MAX_APPLICATIONS=280; MAX_RESPONSE_BUFFER_SIZE=128000; Connection_Allocation=First Free; Nagle_Algorithm=Disabled; SHM=OS; IPC=DS)"
+webgateway  | local-time="Tue Dec  8 23:25:27 2026" wg-build="RT 2601.1859 (linux/apapi)" wg-log-level=0 when="2026-12-08 23:25:27.467" level=INFO event=WebGateway.StartUp pid=34 thread-id=139578722539392 text="Initialization: Apache Parent Process" details="Global Configuration Block Initialized: PID=34; SHMID=8; SHMType=0;"
+webgateway  | 
+webgateway  | ==> /var/log/apache2/error.log <==
+webgateway  | 
+webgateway  | ==> /var/log/apache2/access.log <==
+webgateway  | 
+webgateway  | ==> /opt/webgateway/logs/CSP.log <==
+webgateway  | local-time="Tue Dec  8 23:25:28 2026" wg-build="RT 2601.1859 (linux/apapi:srv=2.4.58/apr=1.7.2/apu=1.6.3/mpm=worker)" wg-log-level=0 when="2026-12-08 23:25:28.009" level=INFO event=WebGateway.Initialize pid=38 thread-id=139578679318208 text="Initialization" details="The GZIP library (libz.so.1) is loaded - Version: 1.3 (Gateway built with version 1.2.11).  This library is used for the optional GZIP compression facility."
+webgateway  | 
+webgateway  | ==> /var/log/apache2/error.log <==
+webgateway  | [Tue Dec 08 23:25:27.489697 2026] [mpm_worker:notice] [pid 34:tid 139578722539392] AH00292: Apache/2.4.58 (Ubuntu) configured -- resuming normal operations
+webgateway  | [Tue Dec 08 23:25:27.489806 2026] [core:notice] [pid 34:tid 139578722539392] AH00094: Command line: '/usr/sbin/apache2'
+webgateway  | 
+webgateway  | ==> /opt/webgateway/logs/CSP.log <==
+webgateway  | local-time="Tue Dec  8 23:25:32 2026" wg-build="RT 2601.1859 (linux/apapi:srv=2.4.58/apr=1.7.2/apu=1.6.3/mpm=worker)" wg-log-level=0 when="2026-12-08 23:25:32.530" level=INFO event=WebGateway.Initialize pid=39 thread-id=139578696099520 text="Initialization: Load the Systems Management Module" details="The Web Gateway Systems Management module '/opt/webgateway/bin/CSPa24Sys.so' is loaded "
+webgateway  | 
+webgateway  | ==> /var/log/apache2/access.log <==
+webgateway  | 127.0.0.1 - - [08/Dec/2026:23:25:32 +0000] "HEAD /csp/bin/Systems/Module.cxw HTTP/1.1" 200 6969 "-" "curl/8.5.0"
+webgateway  | 172.18.0.4 - - [08/Dec/2026:23:25:28 +0000] "GET /api/SC/scdata/v1/backend-version HTTP/1.1" 401 259 "-" "Python-urllib/3.12"
+webgateway  | 172.18.0.4 - - [08/Dec/2026:23:25:34 +0000] "GET /api/SC/scdata/v1/issues?pageSize=1 HTTP/1.1" 401 259 "-" "Python-urllib/3.12"
+webgateway  | [INFO] Merging /webgateway-shared/CSP.ini into /webgateway-shared/durable/webgateway/CSP.ini...
+webgateway  | [INFO] ...merge successful
+webgateway  | 172.18.0.4 - - [08/Dec/2026:23:25:44 +0000] "GET /api/SC/scdata/v1/backend-version HTTP/1.1" 200 278 "-" "Python-urllib/3.12"
+webgateway  | 172.18.0.4 - - [08/Dec/2026:23:25:44 +0000] "GET /rush/api/meta HTTP/1.1" 200 1484 "-" "Python-urllib/3.12"
+webgateway  | 172.18.0.4 - - [08/Dec/2026:23:25:44 +0000] "POST /rush/api/admin/load?table=Location HTTP/1.1" 200 705 "-" "Python-urllib/3.12"
+webgateway  | 172.18.0.4 - - [08/Dec/2026:23:25:45 +0000] "POST /rush/api/admin/load?table=Supplier HTTP/1.1" 200 608 "-" "Python-urllib/3.12"
+webgateway  | 172.18.0.4 - - [08/Dec/2026:23:25:45 +0000] "POST /rush/api/admin/load?table=Customer HTTP/1.1" 200 610 "-" "Python-urllib/3.12"
+webgateway  | 172.18.0.4 - - [08/Dec/2026:23:25:45 +0000] "POST /rush/api/admin/load?table=Carrier HTTP/1.1" 200 567 "-" "Python-urllib/3.12"
+webgateway  | 172.18.0.4 - - [08/Dec/2026:23:25:45 +0000] "POST /rush/api/admin/load?table=Product HTTP/1.1" 200 642 "-" "Python-urllib/3.12"
+webgateway  | 172.18.0.4 - - [08/Dec/2026:23:25:45 +0000] "POST /rush/api/admin/load?table=BOM HTTP/1.1" 200 721 "-" "Python-urllib/3.12"
+webgateway  | 172.18.0.4 - - [08/Dec/2026:23:25:45 +0000] "POST /rush/api/admin/load?table=InventoryThreshold HTTP/1.1" 200 674 "-" "Python-urllib/3.12"
+webgateway  | 172.18.0.4 - - [08/Dec/2026:23:25:45 +0000] "POST /rush/api/admin/load?table=PurchaseOrder HTTP/1.1" 200 795 "-" "Python-urllib/3.12"
+webgateway  | 172.18.0.4 - - [08/Dec/2026:23:25:46 +0000] "POST /rush/api/admin/load?table=PurchaseOrderLine HTTP/1.1" 200 730 "-" "Python-urllib/3.12"
+webgateway  | 172.18.0.4 - - [08/Dec/2026:23:25:46 +0000] "POST /rush/api/admin/load?table=SupplyShipment HTTP/1.1" 200 1616 "-" "Python-urllib/3.12"
+webgateway  | 172.18.0.4 - - [08/Dec/2026:23:25:47 +0000] "POST /rush/api/admin/load?table=SupplyShipmentLine HTTP/1.1" 200 1811 "-" "Python-urllib/3.12"
+webgateway  | 172.18.0.4 - - [08/Dec/2026:23:25:47 +0000] "POST /rush/api/admin/load?table=SalesOrder HTTP/1.1" 200 890 "-" "Python-urllib/3.12"
+webgateway  | 172.18.0.4 - - [08/Dec/2026:23:25:48 +0000] "POST /rush/api/admin/load?table=SalesOrderLine HTTP/1.1" 200 724 "-" "Python-urllib/3.12"
+webgateway  | 172.18.0.4 - - [08/Dec/2026:23:25:49 +0000] "POST /rush/api/admin/load?table=SalesShipment HTTP/1.1" 200 1610 "-" "Python-urllib/3.12"
+webgateway  | 172.18.0.4 - - [08/Dec/2026:23:25:50 +0000] "POST /rush/api/admin/load?table=SalesShipmentLine HTTP/1.1" 200 1785 "-" "Python-urllib/3.12"
+webgateway  | 172.18.0.4 - - [08/Dec/2026:23:25:51 +0000] "POST /rush/api/admin/load?table=DemandPlan HTTP/1.1" 200 683 "-" "Python-urllib/3.12"
+webgateway  | 172.18.0.4 - - [08/Dec/2026:23:25:51 +0000] "POST /rush/api/admin/load?table=ProductInventory HTTP/1.1" 200 668 "-" "Python-urllib/3.12"
+webgateway  | 172.18.0.4 - - [08/Dec/2026:23:25:51 +0000] "POST /rush/api/admin/load?table=own HTTP/1.1" 200 1005 "-" "Python-urllib/3.12"
+webgateway  | 172.18.0.4 - - [08/Dec/2026:23:25:51 +0000] "POST /rush/api/admin/load?table=history HTTP/1.1" 200 421 "-" "Python-urllib/3.12"
+webgateway  | 172.18.0.1 - - [08/Dec/2026:23:25:58 +0000] "GET /api/SC/scdata/v1/backend-version HTTP/1.1" 200 259 "-" "curl/8.18.0"
+webgateway  | 172.18.0.1 - - [08/Dec/2026:23:25:58 +0000] "GET /api/SC/scdata/v1/backend-version HTTP/1.1" 200 259 "-" "curl/8.18.0"
+webgateway  | 172.18.0.1 - - [08/Dec/2026:23:25:58 +0000] "GET /rush/api/admin/discover HTTP/1.1" 200 16518 "-" "curl/8.18.0"
+webgateway  | 172.18.0.1 - - [08/Dec/2026:23:26:04 +0000] "GET /api/SC/scmodel/v1/objects/PurchaseOrder HTTP/1.1" 200 3156 "-" "curl/8.18.0"
+webgateway  | 172.18.0.1 - - [08/Dec/2026:23:26:04 +0000] "GET /api/SC/scmodel/v1/objects/SupplyShipment HTTP/1.1" 200 9076 "-" "curl/8.18.0"
+webgateway  | 172.18.0.1 - - [08/Dec/2026:23:26:04 +0000] "GET /api/SC/scmodel/v1/objects/SupplyShipmentLine HTTP/1.1" 200 2893 "-" "curl/8.18.0"
+webgateway  | 172.18.0.1 - - [08/Dec/2026:23:26:04 +0000] "GET /api/SC/scmodel/v1/objects/ProductInventory HTTP/1.1" 200 3351 "-" "curl/8.18.0"
+webgateway  | 172.18.0.1 - - [08/Dec/2026:23:26:04 +0000] "GET /api/SC/scmodel/v1/objects/Issue HTTP/1.1" 200 4125 "-" "curl/8.18.0"
+webgateway  | 172.18.0.1 - - [08/Dec/2026:23:26:04 +0000] "GET /api/SC/scmodel/v1/objects/Location HTTP/1.1" 200 4134 "-" "curl/8.18.0"
+webgateway  | 172.18.0.1 - - [08/Dec/2026:23:26:05 +0000] "GET /api/SC/scdata/v1/issues?pageSize=50 HTTP/1.1" 200 316 "-" "curl/8.18.0"
+webgateway  | 172.18.0.2 - - [08/Dec/2026:23:26:05 +0000] "POST /api/SC/scdata/v1/issues HTTP/1.1" 400 394 "-" "Python-urllib/3.12"
+webgateway  | 172.18.0.2 - - [08/Dec/2026:23:26:05 +0000] "POST /api/SC/scdata/v1/issues HTTP/1.1" 400 394 "-" "Python-urllib/3.12"
+webgateway  | 172.18.0.2 - - [08/Dec/2026:23:26:05 +0000] "POST /api/SC/scdata/v1/issues HTTP/1.1" 400 394 "-" "Python-urllib/3.12"
+webgateway  | 172.18.0.2 - - [08/Dec/2026:23:26:05 +0000] "POST /api/SC/scdata/v1/issues HTTP/1.1" 400 394 "-" "Python-urllib/3.12"
+webgateway  | 172.18.0.1 - - [08/Dec/2026:23:26:05 +0000] "POST /rush/api/admin/ingest HTTP/1.1" 200 1836 "-" "curl/8.18.0"
+webgateway  | 172.18.0.1 - - [08/Dec/2026:23:26:05 +0000] "GET /rush/ HTTP/1.1" 200 5281 "-" "curl/8.18.0"
+webgateway  | 172.18.0.1 - - [08/Dec/2026:23:26:06 +0000] "GET /rush/api/meta HTTP/1.1" 200 2865 "-" "curl/8.18.0"
+webgateway  | 172.18.0.1 - - [08/Dec/2026:23:26:06 +0000] "GET /rush/api/lots/next?item=PART004&asOf=2026-12-11 HTTP/1.1" 200 554 "-" "curl/8.18.0"
+webgateway  | 172.18.0.1 - - [08/Dec/2026:23:26:06 +0000] "GET /api/SC/scbi/v1/kpi/definitions HTTP/1.1" 200 279 "-" "curl/8.18.0"
+webgateway  | 172.18.0.1 - - [08/Dec/2026:23:26:06 +0000] "GET /api/SC/scbi/v1/kpi/values/RushSupplierOnTimeCommitted HTTP/1.1" 404 307 "-" "curl/8.18.0"
+webgateway  | 172.18.0.1 - - [08/Dec/2026:23:26:06 +0000] "GET /api/SC/scbi/v1/kpi/values/RushSupplierOnTimeCommitted?expandDimension=supplier HTTP/1.1" 404 307 "-" "curl/8.18.0"
+webgateway  | 172.18.0.1 - - [08/Dec/2026:23:26:06 +0000] "GET /api/SC/scbi/v1/kpi/values/RushSupplierOnTimeRequested HTTP/1.1" 404 307 "-" "curl/8.18.0"

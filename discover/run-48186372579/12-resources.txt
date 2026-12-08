@@ -1,0 +1,21 @@
+CONTAINER ID   NAME                      CPU %     MEM USAGE / LIMIT     MEM %     NET I/O          BLOCK I/O        PIDS
+0047c39cefc9   holiday-rush-desk-sco-1   100.97%   703.6MiB / 7.746GiB   8.87%     90.8kB / 158kB   319MB / 987MB    100
+62366aa33262   webgateway                0.02%     39.43MiB / 7.746GiB   0.50%     181kB / 165kB    147kB / 65.5kB   301
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        72G   65G  7.2G  90% /
+WARNING: This output is designed for human readability. For machine-readable output, please use --format.
+IMAGE                                                                                     ID             DISK USAGE   CONTENT SIZE   EXTRA
+containers.intersystems.com/intersystems/supplychainorchestrator-community:2026.1-1.7.3   b3f81d4a5302       5.74GB         1.62GB        
+containers.intersystems.com/intersystems/webgateway:2026.1                                dfae0e9a61f8        462MB          110MB   U    
+ghcr.io/dependabot/dependabot-updater-core:latest                                         b2d988a0d270       1.27GB          340MB        
+ghcr.io/github/gh-aw-firewall/agent:latest                                                fef2443688fc       1.47GB          372MB        
+ghcr.io/github/gh-aw-firewall/api-proxy:latest                                            3293e5813a4e        532MB          129MB        
+ghcr.io/github/gh-aw-firewall/squid:latest                                                ccc189ace632       85.1MB         24.7MB        
+ghcr.io/github/gh-aw-mcpg:latest                                                          3f6567e6db31        270MB         81.5MB        
+ghcr.io/github/github-mcp-server:latest                                                   f8ee4dedc7d5         73MB         17.9MB        
+holiday-rush-desk:local                                                                   b0f6c9f81b31       5.74GB         1.62GB   U    
+python:3.12-slim                                                                          5b5fe805d367        179MB         45.4MB   U    
+2
+               total        used        free      shared  buff/cache   available
+Mem:            7931        1621         168         372        6827        6310
+Swap:           3071           0        3071

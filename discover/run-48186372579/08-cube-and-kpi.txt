@@ -1,0 +1,40 @@
+HTTP/1.1 200 OK
+Date: Tue, 08 Dec 2026 23:26:06 GMT
+Server: Apache/2.4.58 (Ubuntu)
+CACHE-CONTROL: no-cache
+EXPIRES: Thu, 29 Oct 1998 17:04:19 GMT
+PRAGMA: no-cache
+CONTENT-LENGTH: 56
+Content-Type: application/json
+
+{"Status":"Success","Message":"No KPI definition found"}
+HTTP/1.1 404 Not Found
+Date: Tue, 08 Dec 2026 23:26:06 GMT
+Server: Apache/2.4.58 (Ubuntu)
+CACHE-CONTROL: no-cache
+EXPIRES: Thu, 29 Oct 1998 17:04:19 GMT
+PRAGMA: no-cache
+CONTENT-LENGTH: 77
+Content-Type: application/json
+
+{"Status":"Error","Message":"KPI not defined (RushSupplierOnTimeCommitted)."}
+HTTP/1.1 404 Not Found
+Date: Tue, 08 Dec 2026 23:26:06 GMT
+Server: Apache/2.4.58 (Ubuntu)
+CACHE-CONTROL: no-cache
+EXPIRES: Thu, 29 Oct 1998 17:04:19 GMT
+PRAGMA: no-cache
+CONTENT-LENGTH: 77
+Content-Type: application/json
+
+{"Status":"Error","Message":"KPI not defined (RushSupplierOnTimeCommitted)."}
+HTTP/1.1 404 Not Found
+Date: Tue, 08 Dec 2026 23:26:06 GMT
+Server: Apache/2.4.58 (Ubuntu)
+CACHE-CONTROL: no-cache
+EXPIRES: Thu, 29 Oct 1998 17:04:19 GMT
+PRAGMA: no-cache
+CONTENT-LENGTH: 77
+Content-Type: application/json
+
+{"Status":"Error","Message":"KPI not defined (RushSupplierOnTimeRequested)."}

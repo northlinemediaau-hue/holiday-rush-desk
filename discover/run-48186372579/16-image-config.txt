@@ -1,0 +1,1 @@
+["/tini","--","/iris-main"] null {"Test":["CMD","/irisHealth.sh"],"Interval":60000000000,"Timeout":10000000000,"StartPeriod":60000000000,"Retries":3}

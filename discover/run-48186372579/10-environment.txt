@@ -1,0 +1,44 @@
+HOME=/home/irisowner
+HOSTNAME=sco
+IRISSYS=/home/irisowner/irissys
+ISC_PACKAGE_INSTALLDIR=/usr/irissys
+ISC_PACKAGE_INSTANCENAME=IRIS
+ISC_PACKAGE_IRISGROUP=irisowner
+ISC_PACKAGE_IRISUSER=irisowner
+ISC_PACKAGE_MGRGROUP=irisowner
+ISC_PACKAGE_MGRUSER=irisowner
+LANG=en_US.UTF-8
+LANGUAGE=en_US.UTF-8
+LC_ALL=en_US.UTF-8
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/irisowner/bin
+PWD=/opt/irisbuild
+PYTHONPATH=/usr/irissys/mgr/python:/home/irisowner/app
+RUSH_AS_OF=2026-12-11
+RUSH_AS_OF_TIME=08:00
+RUSH_CUTOFF_DAY_SHIPS=false
+RUSH_HUMIDITY_CLEAR_PCT=70
+RUSH_HUMIDITY_OPEN_PCT=80
+RUSH_ON_TIME_BASIS=committed
+TINI_VERSION=v0.19.0
+uid=51773(irisowner) gid=51773(irisowner) groups=51773(irisowner)
+
+Configuration 'IRIS'   (default)
+	directory:    /usr/irissys
+	versionid:    2026.1.0.234.1com
+	datadir:      /usr/irissys
+	conf file:    iris.cpf  (WebServer port = 52773)
+	status:       running, since Tue Dec  8 23:25:29 2026
+	SuperServers: 1972
+	state:        alert
+	product:      InterSystems IRIS
+Python 3.12.3
+aiohappyeyeballs
+aiohappyeyeballs-2.7.1.dist-info
+aiohttp
+aiohttp-3.14.3.dist-info
+aiosignal
+aiosignal-1.4.0.dist-info
+aiosqlite
+aiosqlite-0.22.1.dist-info
+annotated_doc
+annotated_doc-0.0.5.dist-info

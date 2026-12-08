@@ -1,0 +1,9 @@
+
+Node: sco, Instance: IRIS
+
+SC>
+
+IPM is not installed. No namespace found with IPM enabled.
+SC>
+<ENDOFFILE>
+<ERRTRAP>

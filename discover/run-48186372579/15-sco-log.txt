@@ -1,0 +1,142 @@
+sco-1  | [INFO] Writing status to file: /home/irisowner/irissys/iscagent.status
+sco-1  | Reading configuration from file: /home/irisowner/irissys/iscagent.conf
+sco-1  | ISCAgent[20]: Starting
+sco-1  | ISCAgent[21]: Starting ApplicationServer on *:2188
+sco-1  | [INFO] Starting InterSystems IRIS instance IRIS...
+sco-1  | [INFO] Starting Control Process
+sco-1  | Global buffer setting requires attention.  Auto-selected 25% of total memory.
+sco-1  | Allocated 2721MB shared memory
+sco-1  | 1982MB global buffers, 198MB routine buffers
+sco-1  | This copy of InterSystems IRIS has been licensed for use exclusively by:
+sco-1  | ISC Supply Chain
+sco-1  | Copyright (c) 1986-2026 by InterSystems Corporation
+sco-1  | Any other use is a violation of your license agreement
+sco-1  | 
+sco-1  | 2 alert(s) during startup. See messages.log for details.
+sco-1  | Starting IRIS
+sco-1  | 
+sco-1  | 
+sco-1  | 
+sco-1  | 
+sco-1  | *** Recovery started at Tue Dec  8 23:25:29 2026
+sco-1  |      Current default directory: /usr/irissys/mgr
+sco-1  |      Log file directory: /usr/irissys/mgr/
+sco-1  |      WIJ file spec: /usr/irissys/mgr/IRIS.WIJ
+sco-1  | Recovering local (/usr/irissys/mgr/IRIS.WIJ) image journal file...
+sco-1  | Starting WIJ recovery for '/usr/irissys/mgr/IRIS.WIJ'.
+sco-1  |   0 blocks pending in this WIJ.
+sco-1  | Exiting with status 3 (Success)
+sco-1  | 12/08/26-23:25:29:025 (431) 0 [Generic.Event] Global buffer setting requires attention.  Auto-selected 25% of total memory.
+sco-1  | 12/08/26-23:25:29:119 (431) 0 [Generic.Event] Allocated 2721MB shared memory
+sco-1  | 12/08/26-23:25:29:119 (431) 0 [Generic.Event] 1982MB global buffers, 198MB routine buffers, 64MB journal buffers, 155MB buffer descriptors, 300MB heap, 5MB ECP, 17MB miscellaneous
+sco-1  | 12/08/26-23:25:29:119 (431) 0 [Crypto.IntelSandyBridgeAESNI] Intel Sandy Bridge or AMD x8 AES-NI instructions detected.
+sco-1  | 12/08/26-23:25:29:119 (431) 0 [SIMD] SIMD optimization level: arch=x86-64-v3
+sco-1  | 12/08/26-23:25:29:277 (431) 0 [WriteDaemon.UsingWIJFile] Using WIJ file: /usr/irissys/mgr/IRIS.WIJ
+sco-1  | 12/08/26-23:25:29:277 (431) 0 [Generic.Event] Jrn info from prior WIJ (imflags: 0):
+sco-1  | 	wdpass: 0
+sco-1  | 	jrnwdpass: 14
+sco-1  | 	fspec: /usr/irissys/mgr/journal/20261001.001
+sco-1  | 	filecnt: 1
+sco-1  | 	fileoff: 0
+sco-1  | 	prevfcnt: 1
+sco-1  | 	prevfileoeff: 0
+sco-1  | 	min trans cnt: 1
+sco-1  | 	min trans index: 260958368
+sco-1  | 12/08/26-23:25:29:283 (431) 0 [Generic.Event] 
+sco-1  | Startup of InterSystems IRIS [IRIS for UNIX (Ubuntu Server LTS for x86-64 Containers) 2026.1 (Build 234U) Fri Mar 27 2026 14:07:14 EDT]
+sco-1  | 	in /usr/irissys/bin/
+sco-1  | 	with mgr: /usr/irissys/mgr
+sco-1  | 	with wij: /usr/irissys/mgr/IRIS.WIJ
+sco-1  | 	from: /usr/irissys/mgr/
+sco-1  |   OS=[Linux], version=[#21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026], release=[7.0.0-1020-azure], machine=[x86_64]
+sco-1  |   nodename=[sco].
+sco-1  |   numasyncwijbuf: 8, wdwrite_asyncio_max: 64, wijdirectio: on, synctype: 3
+sco-1  |   System Initialized.
+sco-1  | 12/08/26-23:25:29:289 (472) 0 [WriteDaemon.Started] Write daemon started.
+sco-1  | 12/08/26-23:25:29:498 (483) 0 [Database.MountedRW] Mounted database /usr/irissys/mgr/ (SFN 0) read-write.
+sco-1  | 12/08/26-23:25:31:399 (483) 0 [Database.MountedRO] Mounted database /usr/irissys/mgr/irislib/ (SFN 1) read-only. Database label is marked read-only. 
+sco-1  | 12/08/26-23:25:31:404 (483) 0 [Utility.Event] Instance 'IRIS' starting on node sco by user 'irisowner' on 12/08/2026 23:25:31.404 UTC
+sco-1  | 12/08/26-23:25:31:404 (483) 0 [Utility.Event] Using parameters from file '/usr/irissys/iris.cpf'
+sco-1  | 12/08/26-23:25:31:405 (483) 0 [Utility.Event] Loading DLLs
+sco-1  | 12/08/26-23:25:31:406 (483) 0 [Utility.Event] Switching to temporary %SYS Namespace
+sco-1  | 12/08/26-23:25:31:415 (483) 0 [Database.MountedRW] Mounted database /usr/irissys/mgr/irissecurity/ (SFN 2) read-write.
+sco-1  | 12/08/26-23:25:31:417 (483) 0 [Utility.Event] Loading Locale enuw (English, United States, Unicode) from objects
+sco-1  | 12/08/26-23:25:31:462 (483) 0 [Database.MountedRW] Mounted database /usr/irissys/mgr/irislocaldata/ (SFN 3) read-write.
+sco-1  | 12/08/26-23:25:31:463 (483) 0 [Utility.Event] Using OpenSSL 3.0.13 30 Jan 2024
+sco-1  | 12/08/26-23:25:31:562 (483) 0 [Database.MountedRW] Mounted database /usr/irissys/mgr/iristemp/ (SFN 4) read-write.
+sco-1  | 12/08/26-23:25:31:563 (483) 0 [Utility.Event] /usr/irissys/mgr/iristemp/ initialized as IRISTEMP
+sco-1  | 12/08/26-23:25:31:564 (483) 0 [Utility.Event] Switching to default %SYS Namespace
+sco-1  | 12/08/26-23:25:31:704 (484) 0 [Utility.Event] Log Monitor Started
+sco-1  | 12/08/26-23:25:31:805 (483) 2 [Utility.Event] System appears to have failed over from node buildkitsandbox
+sco-1  | 12/08/26-23:25:31:810 (485) 0 [Utility.Event] Clean Daemon Started
+sco-1  | 12/08/26-23:25:31:812 (483) 0 [Utility.Event] No archives configured
+sco-1  | 12/08/26-23:25:31:816 (483) 0 [Utility.Event] Performing Journal Recovery
+sco-1  | 12/08/26-23:25:31:836 (483) 0 [Utility.Event] WIJ indicates no open transactions
+sco-1  | 12/08/26-23:25:31:843 (483) 0 [Utility.Event] START: /usr/irissys/mgr/journal/20261208.001
+sco-1  | 12/08/26-23:25:31:843 (483) 1 [Generic.Event] Warning: Alternate and primary journal directories are the same
+sco-1  | 12/08/26-23:25:31:846 (483) 0 [Generic.Event] INTERSYSTEMS IRIS JOURNALING SYSTEM MESSAGE
+sco-1  | Journaling started to: /usr/irissys/mgr/journal/20261208.001
+sco-1  | 12/08/26-23:25:31:846 (483) 0 [Utility.Event] Journaling to /usr/irissys/mgr/journal/20261208.001 started.
+sco-1  | 12/08/26-23:25:31:846 (483) 0 [Utility.Event] Processing WorkQueues section
+sco-1  | 12/08/26-23:25:31:847 (483) 0 [Utility.Event] Processing Startup section
+sco-1  | 12/08/26-23:25:31:852 (486) 0 [Utility.Event] Purging old application errors
+sco-1  | 12/08/26-23:25:31:857 (483) 0 [Utility.Event] Processing config section
+sco-1  | 12/08/26-23:25:31:865 (488) 0 [Utility.Event] LMF Info:  Licensed for 8 users.
+sco-1  | 12/08/26-23:25:31:865 (488) 0 [Utility.Event] LMF Info: License Key Order Number is 54702
+sco-1  | 12/08/26-23:25:31:929 (483) 0 [Utility.Event] Initializing Security system
+sco-1  | 12/08/26-23:25:31:997 (483) 0 [Utility.Event] Processing Network section
+sco-1  | 12/08/26-23:25:32:000 (483) 0 [Utility.Event] Activating Network
+sco-1  | 12/08/26-23:25:32:004 (483) 0 [Utility.Event] Processing Databases section
+sco-1  | 12/08/26-23:25:32:016 (483) 0 [Database.MountedRW] Mounted database /usr/irissys/mgr/irisaudit/ (SFN 5) read-write.
+sco-1  | 12/08/26-23:25:32:020 (483) 0 [Database.MountedRW] Mounted database /usr/irissys/mgr/irismetrics/ (SFN 6) read-write.
+sco-1  | 12/08/26-23:25:32:021 (483) 0 [Utility.Event] Processing Namespaces section
+sco-1  | 12/08/26-23:25:32:021 (483) 0 [Utility.Event] Namespaces are up to date
+sco-1  | 12/08/26-23:25:32:021 (483) 0 [Utility.Event] Activating namespaces
+sco-1  | 12/08/26-23:25:32:022 (483) 0 [Utility.Event] Activating new namespace map
+sco-1  | 12/08/26-23:25:32:043 (483) 0 [Utility.Event] Namespace changes have been activated
+sco-1  | 12/08/26-23:25:32:084 (483) 0 [Utility.Event] Network Lock Upload Phase Starting
+sco-1  | 12/08/26-23:25:32:084 (491) 0 [Utility.Event] Starting superserver on port 1972
+sco-1  | 12/08/26-23:25:32:084 (483) 0 [Utility.Event] Lock Upload Phase Complete
+sco-1  | 12/08/26-23:25:32:084 (483) 0 [Utility.Event] Processing Miscellaneous section
+sco-1  | 12/08/26-23:25:32:102 (483) 0 [Utility.Event] Processing Devices section
+sco-1  | 12/08/26-23:25:32:102 (494) 0 [Utility.Event] Starting Servers
+sco-1  | 12/08/26-23:25:32:104 (483) 0 [Utility.Event] Processing DeviceSubTypes section
+sco-1  | 12/08/26-23:25:32:105 (483) 0 [Utility.Event] Processing MagTape section
+sco-1  | 12/08/26-23:25:32:108 (483) 0 [Utility.Event] Processing IO section
+sco-1  | 12/08/26-23:25:32:109 (483) 0 [Utility.Event] Processing SQL section
+sco-1  | 12/08/26-23:25:32:111 (483) 0 [Utility.Event] Processing Macro Pre-Processor (MPP) section
+sco-1  | 12/08/26-23:25:32:112 (483) 0 [Utility.Event] Processing OS Package Requirements section
+sco-1  | 12/08/26-23:25:32:204 (483) 0 [Generic.Event] Auditing to /usr/irissys/mgr/irisaudit/
+sco-1  | 12/08/26-23:25:32:214 (494) 0 [Utility.Event] Private webserver started on 52773
+sco-1  | 12/08/26-23:25:32:214 (494) 0 [Utility.Event] Processing Shadows section (this system as shadow)
+sco-1  | 12/08/26-23:25:32:216 (494) 0 [Utility.Event] Processing Monitor section
+sco-1  | 12/08/26-23:25:32:229 (645) 0 [Utility.Event] WorkQueue: Starting work queue daemon parent=494
+sco-1  | 12/08/26-23:25:32:360 (647) 0 [Utility.Event] [SYSTEM MONITOR] System Monitor started in %SYS
+sco-1  | 12/08/26-23:25:32:360 (494) 0 [Utility.Event] Processing Logging section
+sco-1  | 12/08/26-23:25:32:364 (494) 0 [Utility.Event] Shard license: 0
+sco-1  | 12/08/26-23:25:32:376 (431) 0 [Generic.Event] Starting pidtab expansion (3 chunks, 28 PIDs per chunk)
+sco-1  | 12/08/26-23:25:32:376 (431) 0 [Generic.Event] Ending pidtab expansion (3 chunks, 28 PIDS per chunk)
+sco-1  | 12/08/26-23:25:32:636 (494) 2 [Utility.Event] Preserving journal files /usr/irissys/mgr/journal/20261001.001 and later for journal recovery and transaction rollback
+sco-1  | 12/08/26-23:25:32:639 (474) 0 [Generic.Event] Journal log has been changed from edition 1 to 2
+sco-1  | 12/08/26-23:25:32:662 (494) 0 [Generic.Event] INTERSYSTEMS IRIS JOURNALING SYSTEM MESSAGE
+sco-1  | Journaling switched to: /usr/irissys/mgr/journal/20261208.002
+sco-1  | 12/08/26-23:25:33:256 (483) 0 [Utility.Event] Enabling logons
+sco-1  | 12/08/26-23:25:33:258 (483) 0 [Utility.Event] Interoperability System including auto-start of productions Starting
+sco-1  | 12/08/26-23:25:33:438 (646) 0 [Utility.Event] Starting TASKMGR
+sco-1  | 12/08/26-23:25:33:650 (483) 0 [Database.MountedRW] Mounted database /usr/irissys/mgr/sc/data/ (SFN 7) read-write.
+sco-1  | 12/08/26-23:25:33:665 (490) 0 [Utility.Event] Journal File Compression: Compressed /usr/irissys/mgr/journal/20261001.001 from 260964352 bytes to 41861120 bytes, compression ratio = 6.2
+sco-1  | 12/08/26-23:25:33:713 (483) 0 [Database.MountedRW] Mounted database /usr/irissys/mgr/user/ (SFN 8) read-write.
+sco-1  | 12/08/26-23:25:33:724 (490) 0 [Utility.Event] Journal File Compression: Compressed /usr/irissys/mgr/journal/20261208.001 from 262144 bytes to 86016 bytes, compression ratio = 3.0
+sco-1  | 12/08/26-23:25:34:456 (483) 0 [Database.MountedRO] Mounted database /usr/irissys/mgr/enslib/ (SFN 9) read-only. Database label is marked read-only. 
+sco-1  | 12/08/26-23:25:34:459 (483) 0 [Database.MountedRW] Mounted database /usr/irissys/mgr/sc/data/scenstemp/ (SFN 10) read-write.
+sco-1  | 12/08/26-23:25:34:633 (483) 0 [Utility.Event] Initializing Interoperability during system startup
+sco-1  | 12/08/26-23:25:34:633 (483) 0 [Utility.Event] Interoperability: Starting production 'SC.Core.BP.SCDefaultProduction' in namespace 'SC' initiated at 23:25:33
+sco-1  | 12/08/26-23:25:35:359 (483) 0 [Utility.Event] Interoperability System Startup Complete
+sco-1  | 12/08/26-23:25:35:363 (483) 0 [Utility.Event] System Info: $system=sco:IRIS GUID=93682571-B83A-11F1-94DB-966FCA8EF16C SystemMode=
+sco-1  | [INFO] IRIS^/usr/irissys^2026.1.0.234.1com^running, since Tue Dec  8 23:25:29 2026^iris.cpf^1972^52773^0^warn^IRIS^^^/usr/irissys^1972
+sco-1  | [INFO] ...started InterSystems IRIS instance IRIS
+sco-1  | [INFO] Executing command /home/irisowner/app/install/after-start.sh...
+sco-1  | [INFO] after-start finished, see /data/install.log
+sco-1  | [INFO] ...executed command /home/irisowner/app/install/after-start.sh
+sco-1  | 12/08/26-23:25:48:636 (482) 0 [Database.StartExpansion] Starting Expansion for database /usr/irissys/mgr/sc/data/. 10 MB requested.
+sco-1  | 12/08/26-23:25:48:637 (482) 0 [Database.FullExpansion] Expansion completed for database /usr/irissys/mgr/sc/data/. Expanded by 10 MB. New size is 71 MB.

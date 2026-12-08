@@ -1,0 +1,960 @@
+{
+ "tables": [
+  {
+   "table": "Location",
+   "rows_in_file": 17,
+   "inserted": 17,
+   "skipped_existing": 0,
+   "rejected": [],
+   "rejected_count": 0,
+   "renamed": [
+    [
+     "ID",
+     "uid"
+    ],
+    [
+     "Name",
+     "name"
+    ],
+    [
+     "Type",
+     "type"
+    ],
+    [
+     "Status",
+     "status"
+    ],
+    [
+     "Street",
+     "street"
+    ],
+    [
+     "City",
+     "city"
+    ],
+    [
+     "State",
+     "stateProvince"
+    ],
+    [
+     "Country",
+     "country"
+    ],
+    [
+     "Zip",
+     "postalCode"
+    ],
+    [
+     "Coordinates",
+     "coordinates"
+    ]
+   ],
+   "dropped_on_purpose": [],
+   "unknown_headers": [],
+   "missing_headers": [],
+   "insert_errors": []
+  },
+  {
+   "table": "Supplier",
+   "rows_in_file": 6,
+   "inserted": 6,
+   "skipped_existing": 0,
+   "rejected": [],
+   "rejected_count": 0,
+   "renamed": [
+    [
+     "ID",
+     "uid"
+    ],
+    [
+     "Name",
+     "name"
+    ],
+    [
+     "Type",
+     "type"
+    ],
+    [
+     "Status",
+     "status"
+    ],
+    [
+     "PrimaryLocation",
+     "primaryLocationId"
+    ]
+   ],
+   "dropped_on_purpose": [],
+   "unknown_headers": [],
+   "missing_headers": [],
+   "insert_errors": []
+  },
+  {
+   "table": "Customer",
+   "rows_in_file": 10,
+   "inserted": 10,
+   "skipped_existing": 0,
+   "rejected": [],
+   "rejected_count": 0,
+   "renamed": [
+    [
+     "ID",
+     "uid"
+    ],
+    [
+     "Name",
+     "name"
+    ],
+    [
+     "Type",
+     "type"
+    ],
+    [
+     "Status",
+     "status"
+    ],
+    [
+     "PrimaryLocation",
+     "primaryLocationId"
+    ]
+   ],
+   "dropped_on_purpose": [],
+   "unknown_headers": [],
+   "missing_headers": [],
+   "insert_errors": []
+  },
+  {
+   "table": "Carrier",
+   "rows_in_file": 3,
+   "inserted": 3,
+   "skipped_existing": 0,
+   "rejected": [],
+   "rejected_count": 0,
+   "renamed": [
+    [
+     "ID",
+     "uid"
+    ],
+    [
+     "Name",
+     "name"
+    ],
+    [
+     "Type",
+     "type"
+    ],
+    [
+     "Status",
+     "status"
+    ]
+   ],
+   "dropped_on_purpose": [],
+   "unknown_headers": [],
+   "missing_headers": [],
+   "insert_errors": []
+  },
+  {
+   "table": "Product",
+   "rows_in_file": 24,
+   "inserted": 24,
+   "skipped_existing": 0,
+   "rejected": [],
+   "rejected_count": 0,
+   "renamed": [
+    [
+     "ID",
+     "uid"
+    ],
+    [
+     "Name",
+     "name"
+    ],
+    [
+     "Type",
+     "type"
+    ],
+    [
+     "Brand",
+     "productBrand"
+    ],
+    [
+     "Category",
+     "productCategory"
+    ],
+    [
+     "Family",
+     "productFamily"
+    ]
+   ],
+   "dropped_on_purpose": [
+    "ImageUrl"
+   ],
+   "unknown_headers": [],
+   "missing_headers": [],
+   "insert_errors": []
+  },
+  {
+   "table": "BOM",
+   "rows_in_file": 39,
+   "inserted": 39,
+   "skipped_existing": 0,
+   "rejected": [],
+   "rejected_count": 0,
+   "renamed": [
+    [
+     "bomid",
+     "uid"
+    ],
+    [
+     "ProductId",
+     "productId"
+    ],
+    [
+     "ItemId",
+     "itemId"
+    ],
+    [
+     "Parent Item Id",
+     "parentItemId"
+    ],
+    [
+     "Quantity",
+     "quantity"
+    ],
+    [
+     "Unit of Measure",
+     "unitOfMeasure"
+    ],
+    [
+     "Is Alternate",
+     "isAlternate"
+    ],
+    [
+     "SubstituteFor",
+     "substituteFor"
+    ]
+   ],
+   "dropped_on_purpose": [],
+   "unknown_headers": [],
+   "missing_headers": [],
+   "insert_errors": []
+  },
+  {
+   "table": "InventoryThreshold",
+   "rows_in_file": 24,
+   "inserted": 24,
+   "skipped_existing": 0,
+   "rejected": [],
+   "rejected_count": 0,
+   "renamed": [
+    [
+     "id",
+     "uid"
+    ],
+    [
+     "LocationId",
+     "siteLocationId"
+    ],
+    [
+     "ProductId",
+     "productId"
+    ],
+    [
+     "UpperThreshold",
+     "quantityUpperThreshold"
+    ],
+    [
+     "LowerThreshold",
+     "quantityLowerThreshold"
+    ]
+   ],
+   "dropped_on_purpose": [],
+   "unknown_headers": [],
+   "missing_headers": [],
+   "insert_errors": []
+  },
+  {
+   "table": "PurchaseOrder",
+   "rows_in_file": 1510,
+   "inserted": 1510,
+   "skipped_existing": 0,
+   "rejected": [],
+   "rejected_count": 0,
+   "renamed": [
+    [
+     "ID",
+     "uid"
+    ],
+    [
+     "SupplierId",
+     "supplierId"
+    ],
+    [
+     "Status",
+     "orderStatus"
+    ],
+    [
+     "PlacedDate",
+     "orderPlacedDate"
+    ],
+    [
+     "ShipTo",
+     "shipToLocationId"
+    ],
+    [
+     "OrderValue",
+     "orderValue"
+    ],
+    [
+     "ValueCurrency",
+     "orderCurrency"
+    ],
+    [
+     "RequestShipDate",
+     "requestedShipDate"
+    ],
+    [
+     "RequestedDeliveryDate",
+     "requestedDeliveryDate"
+    ]
+   ],
+   "dropped_on_purpose": [],
+   "unknown_headers": [],
+   "missing_headers": [],
+   "insert_errors": []
+  },
+  {
+   "table": "PurchaseOrderLine",
+   "rows_in_file": 2974,
+   "inserted": 2974,
+   "skipped_existing": 0,
+   "rejected": [],
+   "rejected_count": 0,
+   "renamed": [
+    [
+     "ID",
+     "uid"
+    ],
+    [
+     "OrderId",
+     "purchaseOrderId"
+    ],
+    [
+     "lineNumber",
+     "lineNumber"
+    ],
+    [
+     "ProductId",
+     "productId"
+    ],
+    [
+     "Quantity",
+     "quantity"
+    ],
+    [
+     "UoM",
+     "unitOfMeasure"
+    ],
+    [
+     "Status",
+     "status"
+    ],
+    [
+     "Value",
+     "value"
+    ],
+    [
+     "Currency",
+     "valueCurrency"
+    ]
+   ],
+   "dropped_on_purpose": [],
+   "unknown_headers": [],
+   "missing_headers": [],
+   "insert_errors": []
+  },
+  {
+   "table": "SupplyShipment",
+   "rows_in_file": 1777,
+   "inserted": 1667,
+   "skipped_existing": 0,
+   "rejected": [],
+   "rejected_count": 110,
+   "renamed": [
+    [
+     "ID",
+     "uid"
+    ],
+    [
+     "SupplierId",
+     "supplierId"
+    ],
+    [
+     "Status",
+     "status"
+    ],
+    [
+     "CarrierID",
+     "carrierId"
+    ],
+    [
+     "OriginId",
+     "originLocationId"
+    ],
+    [
+     "DestinationId",
+     "destinationLocationId"
+    ],
+    [
+     "ShipDate",
+     "actualShipDate"
+    ],
+    [
+     "ETA",
+     "estimatedTimeOfArrival"
+    ],
+    [
+     "DeliveryDate",
+     "actualTimeOfArrival"
+    ],
+    [
+     "RequestedDeliveryDate",
+     "requestedTimeOfArrival"
+    ],
+    [
+     "CommittedDeliveryDate",
+     "committedTimeOfArrival"
+    ]
+   ],
+   "dropped_on_purpose": [
+    "TransportMode",
+    "LatestCoordinate"
+   ],
+   "unknown_headers": [],
+   "missing_headers": [],
+   "insert_errors": [
+    {
+     "uid": "f4d42743-8302-4e8e-b8ee-ae50ae402518",
+     "error": "Unexpected error occurred:  <ILLEGAL VALUE>ValidateField3^SC.Data.SupplyShipment.1"
+    },
+    {
+     "uid": "c535e132-c57c-4068-a2c8-3da8da0745e7",
+     "error": "Unexpected error occurred:  <ILLEGAL VALUE>ValidateField3^SC.Data.SupplyShipment.1"
+    },
+    {
+     "uid": "b92202a7-d322-48b0-928c-cf5b73afed17",
+     "error": "Unexpected error occurred:  <ILLEGAL VALUE>ValidateField3^SC.Data.SupplyShipment.1"
+    },
+    {
+     "uid": "e775631c-46da-48c7-9e07-be8c7fed17a1",
+     "error": "Unexpected error occurred:  <ILLEGAL VALUE>ValidateField3^SC.Data.SupplyShipment.1"
+    },
+    {
+     "uid": "134ab82d-db77-45ec-9a0f-82aed5a5c664",
+     "error": "Unexpected error occurred:  <ILLEGAL VALUE>ValidateField3^SC.Data.SupplyShipment.1"
+    }
+   ]
+  },
+  {
+   "table": "SupplyShipmentLine",
+   "rows_in_file": 2786,
+   "inserted": 2602,
+   "skipped_existing": 0,
+   "rejected": [],
+   "rejected_count": 184,
+   "renamed": [
+    [
+     "ID",
+     "uid"
+    ],
+    [
+     "ShipmentId",
+     "supplyShipmentId"
+    ],
+    [
+     "lineNumber",
+     "lineNumber"
+    ],
+    [
+     "OrderLineId",
+     "purchaseOrderLineId"
+    ],
+    [
+     "OrderId",
+     "purchaseOrderId"
+    ],
+    [
+     "OrderLineNumber",
+     "purchaseOrderLineNumber"
+    ],
+    [
+     "ProductId",
+     "productId"
+    ],
+    [
+     "Quantity",
+     "quantityShipped"
+    ],
+    [
+     "UoM",
+     "unitOfMeasure"
+    ]
+   ],
+   "dropped_on_purpose": [],
+   "unknown_headers": [],
+   "missing_headers": [],
+   "insert_errors": [
+    {
+     "uid": "f4d42743-8302-4e8e-b8ee-ae50ae402518-10",
+     "error": "Table 'SC_Data.SupplyShipmentLine', Foreign Key Constraint 'supplyShipmentIdFK', Field(s) SUPPLYSHIPMENTID failed referential integrity check  "
+    },
+    {
+     "uid": "c535e132-c57c-4068-a2c8-3da8da0745e7-10",
+     "error": "Table 'SC_Data.SupplyShipmentLine', Foreign Key Constraint 'supplyShipmentIdFK', Field(s) SUPPLYSHIPMENTID failed referential integrity check  "
+    },
+    {
+     "uid": "b92202a7-d322-48b0-928c-cf5b73afed17-10",
+     "error": "Table 'SC_Data.SupplyShipmentLine', Foreign Key Constraint 'supplyShipmentIdFK', Field(s) SUPPLYSHIPMENTID failed referential integrity check  "
+    },
+    {
+     "uid": "e775631c-46da-48c7-9e07-be8c7fed17a1-10",
+     "error": "Table 'SC_Data.SupplyShipmentLine', Foreign Key Constraint 'supplyShipmentIdFK', Field(s) SUPPLYSHIPMENTID failed referential integrity check  "
+    },
+    {
+     "uid": "134ab82d-db77-45ec-9a0f-82aed5a5c664-10",
+     "error": "Table 'SC_Data.SupplyShipmentLine', Foreign Key Constraint 'supplyShipmentIdFK', Field(s) SUPPLYSHIPMENTID failed referential integrity check  "
+    }
+   ]
+  },
+  {
+   "table": "SalesOrder",
+   "rows_in_file": 3620,
+   "inserted": 3620,
+   "skipped_existing": 0,
+   "rejected": [],
+   "rejected_count": 0,
+   "renamed": [
+    [
+     "ID",
+     "uid"
+    ],
+    [
+     "CustomerId",
+     "customerId"
+    ],
+    [
+     "Status",
+     "orderStatus"
+    ],
+    [
+     "PlacedDate",
+     "orderPlacedDate"
+    ],
+    [
+     "ShipTo",
+     "shipToLocationId"
+    ],
+    [
+     "OrderValue",
+     "orderValue"
+    ],
+    [
+     "ValueCurrency",
+     "orderCurrency"
+    ],
+    [
+     "RequestShipDate",
+     "requestedShipDate"
+    ],
+    [
+     "RequestedDeliveryDate",
+     "requestedDeliveryDate"
+    ],
+    [
+     "CommittedShipDate",
+     "committedShipDate"
+    ],
+    [
+     "CommittedDeliveryDate",
+     "committedDeliveryDate"
+    ]
+   ],
+   "dropped_on_purpose": [
+    "Type"
+   ],
+   "unknown_headers": [],
+   "missing_headers": [],
+   "insert_errors": []
+  },
+  {
+   "table": "SalesOrderLine",
+   "rows_in_file": 7161,
+   "inserted": 7161,
+   "skipped_existing": 0,
+   "rejected": [],
+   "rejected_count": 0,
+   "renamed": [
+    [
+     "ID",
+     "uid"
+    ],
+    [
+     "OrderId",
+     "salesOrderId"
+    ],
+    [
+     "lineNumber",
+     "lineNumber"
+    ],
+    [
+     "ProductId",
+     "productId"
+    ],
+    [
+     "Quantity",
+     "quantity"
+    ],
+    [
+     "UoM",
+     "unitOfMeasure"
+    ],
+    [
+     "Status",
+     "status"
+    ],
+    [
+     "Value",
+     "value"
+    ],
+    [
+     "Currency",
+     "valueCurrency"
+    ]
+   ],
+   "dropped_on_purpose": [],
+   "unknown_headers": [],
+   "missing_headers": [],
+   "insert_errors": []
+  },
+  {
+   "table": "SalesShipment",
+   "rows_in_file": 4204,
+   "inserted": 3934,
+   "skipped_existing": 0,
+   "rejected": [],
+   "rejected_count": 270,
+   "renamed": [
+    [
+     "ID",
+     "uid"
+    ],
+    [
+     "CustomerId",
+     "customerId"
+    ],
+    [
+     "Status",
+     "status"
+    ],
+    [
+     "CarrierID",
+     "carrierId"
+    ],
+    [
+     "OriginId",
+     "originLocationId"
+    ],
+    [
+     "DestinationId",
+     "destinationLocationId"
+    ],
+    [
+     "ShipDate",
+     "actualShipDate"
+    ],
+    [
+     "ETA",
+     "estimatedTimeOfArrival"
+    ],
+    [
+     "DeliveryDate",
+     "actualTimeOfArrival"
+    ],
+    [
+     "RequestedDeliveryDate",
+     "requestedTimeOfArrival"
+    ],
+    [
+     "CommittedDeliveryDate",
+     "committedTimeOfArrival"
+    ]
+   ],
+   "dropped_on_purpose": [
+    "TransportMode",
+    "LatestCoordinate"
+   ],
+   "unknown_headers": [],
+   "missing_headers": [],
+   "insert_errors": [
+    {
+     "uid": "a3251b8f-b63b-41ac-9076-add8ae6b2b61",
+     "error": "Unexpected error occurred:  <ILLEGAL VALUE>ValidateField3^SC.Data.SalesShipment.1"
+    },
+    {
+     "uid": "f2594aa9-1bb1-46ed-9e84-df1b0f547482",
+     "error": "Unexpected error occurred:  <ILLEGAL VALUE>ValidateField3^SC.Data.SalesShipment.1"
+    },
+    {
+     "uid": "a2485ccb-a8b0-4c2a-ac94-84d996770338",
+     "error": "Unexpected error occurred:  <ILLEGAL VALUE>ValidateField3^SC.Data.SalesShipment.1"
+    },
+    {
+     "uid": "f990457d-60db-4b22-9237-e34b4fd823e7",
+     "error": "Unexpected error occurred:  <ILLEGAL VALUE>ValidateField3^SC.Data.SalesShipment.1"
+    },
+    {
+     "uid": "9d4711f3-e470-44c2-a7ac-57d61e67945e",
+     "error": "Unexpected error occurred:  <ILLEGAL VALUE>ValidateField3^SC.Data.SalesShipment.1"
+    }
+   ]
+  },
+  {
+   "table": "SalesShipmentLine",
+   "rows_in_file": 6625,
+   "inserted": 6156,
+   "skipped_existing": 0,
+   "rejected": [],
+   "rejected_count": 469,
+   "renamed": [
+    [
+     "ID",
+     "uid"
+    ],
+    [
+     "ShipmentId",
+     "salesShipmentId"
+    ],
+    [
+     "lineNumber",
+     "lineNumber"
+    ],
+    [
+     "OrderLineId",
+     "salesOrderLineId"
+    ],
+    [
+     "OrderId",
+     "salesOrderId"
+    ],
+    [
+     "OrderLineNumber",
+     "salesOrderLineNumber"
+    ],
+    [
+     "ProductId",
+     "productId"
+    ],
+    [
+     "Quantity",
+     "quantityShipped"
+    ],
+    [
+     "UoM",
+     "unitOfMeasure"
+    ]
+   ],
+   "dropped_on_purpose": [],
+   "unknown_headers": [],
+   "missing_headers": [],
+   "insert_errors": [
+    {
+     "uid": "a3251b8f-b63b-41ac-9076-add8ae6b2b61-10",
+     "error": "Table 'SC_Data.SalesShipmentLine', Foreign Key Constraint 'salesShipmentIdFK', Field(s) SALESSHIPMENTID failed referential integrity check  "
+    },
+    {
+     "uid": "f2594aa9-1bb1-46ed-9e84-df1b0f547482-10",
+     "error": "Table 'SC_Data.SalesShipmentLine', Foreign Key Constraint 'salesShipmentIdFK', Field(s) SALESSHIPMENTID failed referential integrity check  "
+    },
+    {
+     "uid": "f2594aa9-1bb1-46ed-9e84-df1b0f547482-20",
+     "error": "Table 'SC_Data.SalesShipmentLine', Foreign Key Constraint 'salesShipmentIdFK', Field(s) SALESSHIPMENTID failed referential integrity check  "
+    },
+    {
+     "uid": "a2485ccb-a8b0-4c2a-ac94-84d996770338-10",
+     "error": "Table 'SC_Data.SalesShipmentLine', Foreign Key Constraint 'salesShipmentIdFK', Field(s) SALESSHIPMENTID failed referential integrity check  "
+    },
+    {
+     "uid": "f990457d-60db-4b22-9237-e34b4fd823e7-10",
+     "error": "Table 'SC_Data.SalesShipmentLine', Foreign Key Constraint 'salesShipmentIdFK', Field(s) SALESSHIPMENTID failed referential integrity check  "
+    }
+   ]
+  },
+  {
+   "table": "DemandPlan",
+   "rows_in_file": 38,
+   "inserted": 38,
+   "skipped_existing": 0,
+   "rejected": [],
+   "rejected_count": 0,
+   "renamed": [
+    [
+     "ID",
+     "uid"
+    ],
+    [
+     "Product",
+     "productId"
+    ],
+    [
+     "Location",
+     "locationId"
+    ],
+    [
+     "StartDate",
+     "startDate"
+    ],
+    [
+     "PeriodLength",
+     "timeFrameDays"
+    ],
+    [
+     "Quantity",
+     "quantity"
+    ],
+    [
+     "QuantityUOM",
+     "quantityUom"
+    ]
+   ],
+   "dropped_on_purpose": [],
+   "unknown_headers": [],
+   "missing_headers": [],
+   "insert_errors": []
+  },
+  {
+   "table": "ProductInventory",
+   "rows_in_file": 120,
+   "inserted": 120,
+   "skipped_existing": 0,
+   "rejected": [],
+   "rejected_count": 0,
+   "renamed": [
+    [
+     "id",
+     "uid"
+    ],
+    [
+     "LocationId",
+     "siteLocationId"
+    ],
+    [
+     "ProductId",
+     "productId"
+    ],
+    [
+     "Quantity",
+     "quantity"
+    ],
+    [
+     "UoM",
+     "quantityUom"
+    ],
+    [
+     "ExpirationDate",
+     "expirationDate"
+    ]
+   ],
+   "dropped_on_purpose": [],
+   "unknown_headers": [],
+   "missing_headers": [],
+   "insert_errors": []
+  }
+ ],
+ "own": [
+  {
+   "table": "Product",
+   "rows_in_file": 2,
+   "inserted": 2,
+   "skipped_existing": 0,
+   "rejected": [],
+   "rejected_count": 0,
+   "renamed": [
+    [
+     "ID",
+     "uid"
+    ],
+    [
+     "Name",
+     "name"
+    ],
+    [
+     "Type",
+     "type"
+    ],
+    [
+     "Brand",
+     "productBrand"
+    ],
+    [
+     "Category",
+     "productCategory"
+    ],
+    [
+     "Family",
+     "productFamily"
+    ]
+   ],
+   "dropped_on_purpose": [
+    "ImageUrl"
+   ],
+   "unknown_headers": [],
+   "missing_headers": [],
+   "insert_errors": []
+  },
+  {
+   "table": "ProductInventory",
+   "rows_in_file": 10,
+   "inserted": 10,
+   "skipped_existing": 0,
+   "rejected": [],
+   "rejected_count": 0,
+   "renamed": [
+    [
+     "id",
+     "uid"
+    ],
+    [
+     "LocationId",
+     "siteLocationId"
+    ],
+    [
+     "ProductId",
+     "productId"
+    ],
+    [
+     "Quantity",
+     "quantity"
+    ],
+    [
+     "UoM",
+     "quantityUom"
+    ],
+    [
+     "ExpirationDate",
+     "expirationDate"
+    ]
+   ],
+   "dropped_on_purpose": [],
+   "unknown_headers": [],
+   "missing_headers": [],
+   "insert_errors": []
+  }
+ ],
+ "failed": [
+  {
+   "table": "Rush.Reading (own history)",
+   "error": "Field 'Rush.Reading.TempC' (value '32@%SYS.Python') failed validation"
+  }
+ ],
+ "history": null,
+ "ok": false
+}
