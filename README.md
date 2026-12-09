@@ -75,7 +75,7 @@ Not claimed: BI visualization, IPM, online demo, Community idea, bug, survey, ar
 | ObjectScript classes, web application, cube, KPI registration | **Run on a runner** | Compiled and used on a GitHub-hosted runner with the organiser's image: the web application answers, the cube builds, both KPIs answer, issues are created. Not run on other machines. |
 | Hourly scheduled task | **Created, firing not seen** | The task is registered at install. A run on its own schedule has not been watched; the ingest was started by the setup container. |
 | Docker image, Compose, setup container | **Run on a runner** | The stack starts, the setup container loads 30,950 rows (none refused) and exits. |
-| IPM package ([module.xml](module.xml)) | **Not exercised** | The organiser's image has no IPM, so the module was never loaded. |
+| IPM package ([module.xml](module.xml)) | **Prepared, not yet exercised** | The organiser's image has no IPM. The opt-in workflow [ipm.yml](.github/workflows/ipm.yml) installs a pinned IPM release (v0.10.11, SHA-256 checked) into the product, loads our module.xml with it and runs the self check. The module covers the classes and the web application; the Python, the data load, the cube and the KPIs still come from the image and the setup container. |
 | Workflows [ci.yml](.github/workflows/ci.yml), [discover.yml](.github/workflows/discover.yml) | **Run** | They start the stack on a runner, run the self check and write plain-text logs to the branch `ci-logs`. |
 | Open-Meteo live call | Seen from the build machine and from the runner | The recorded file in [data/recorded](data/recorded) is a real answer from that call. |
 

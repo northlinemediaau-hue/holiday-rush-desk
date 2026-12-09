@@ -1,0 +1,8 @@
+// Run by scripts/ci/ipm/run.sh:  iris session IRIS -U SC < scripts/ci/ipm/ipm-install.script
+// Installs the InterSystems Package Manager into the SC namespace from the zpm installer file the runner copied to /tmp.
+// This is the documented offline route of the IPM README: $System.OBJ.Load of zpm.xml with "ck".
+write "namespace ",$namespace,!
+set sc = $system.OBJ.Load("/tmp/zpm.xml","ck")
+write "load status: ",sc,!
+write "IPM version: ",$get(^%IPM.Common("version")),!
+halt

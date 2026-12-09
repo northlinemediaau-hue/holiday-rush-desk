@@ -1,0 +1,45 @@
+# Opt-in proof of the IPM (ZPM) module. Not part of the normal stack path (ci.yml is not touched).
+# The organiser's image has no IPM, so this workflow installs a pinned IPM release into the SC namespace (documented offline
+# route: load zpm.xml), runs zpm "load" on our module.xml, then runs the same self check. Logs go to branch ci-logs, folder ipm/.
+name: ipm
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "module.xml"
+      - "scripts/ci/ipm/**"
+      - ".github/workflows/ipm.yml"
+permissions:
+  contents: write
+jobs:
+  ipm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start the stack
+        run: |
+          chmod -R a+rwX webgateway
+          docker compose up -d --build
+      - name: Wait for setup to finish
+        shell: bash
+        run: |
+          for i in $(seq 1 180); do
+            state=$(docker compose ps -a --format '{{.Service}} {{.State}}' | grep '^setup ' | cut -d' ' -f2)
+            [ "$state" = "exited" ] && break
+            sleep 10
+          done
+          mkdir -p ipm
+          docker compose logs setup | tee ipm/setup.txt
+      - name: Install IPM and load module.xml (never fails the job)
+        shell: bash
+        run: sh scripts/ci/ipm/run.sh ipm
+        continue-on-error: true
+      - name: Self check after the IPM load
+        shell: bash
+        run: python3 scripts/selfcheck.py 2>&1 | tee ipm/selfcheck.txt
+      - name: Push logs
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: sh scripts/ci/push_logs.sh ipm ipm

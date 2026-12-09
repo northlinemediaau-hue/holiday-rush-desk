@@ -319,5 +319,39 @@ class Licence(unittest.TestCase):
         self.assertTrue(os.path.isdir(os.path.join(ROOT, "licenses")))
 
 
+class IpmWorkflow(unittest.TestCase):
+    def test_module_xml_is_well_formed_and_says_what_it_cannot_do(self):
+        import xml.etree.ElementTree as ET
+        root = ET.parse(os.path.join(ROOT, "module.xml")).getroot()
+        self.assertEqual(root.find("./Document/Module/Name").text, "holiday-rush-desk")
+        text = read("module.xml")
+        self.assertIn("v0.10.11", text)
+        self.assertIn("What it cannot do", text)
+        self.assertIn("NOT EXERCISED", text)
+
+    def test_workflow_is_opt_in_and_does_not_touch_ci(self):
+        wf = read(".github/workflows/ipm.yml")
+        self.assertIn("workflow_dispatch", wf)
+        self.assertIn('"module.xml"', wf)
+        self.assertIn('"scripts/ci/ipm/**"', wf)
+        self.assertIn("scripts/selfcheck.py", wf)
+        self.assertIn("push_logs.sh ipm ipm", wf)
+        self.assertNotIn("ipm", read(".github/workflows/ci.yml").lower().replace("shipment", ""))
+
+    def test_ipm_release_is_pinned_with_a_sha256(self):
+        import re
+        run = read("scripts/ci/ipm/run.sh")
+        self.assertIn("IPM_VERSION=0.10.11", run)
+        self.assertRegex(run, r"IPM_SHA256=[0-9a-f]{64}")
+        self.assertIn('"$got" != "$IPM_SHA256"', run)
+        self.assertNotIn("latest", run.replace("latest version", ""))
+        self.assertIn('OBJ.Load("/tmp/zpm.xml","ck")', read("scripts/ci/ipm/ipm-install.script"))
+        self.assertIn('zpm "load /home/irisowner/app -v"', read("scripts/ci/ipm/ipm-load.script"))
+
+    def test_readme_row_says_prepared_not_run(self):
+        row = [l for l in read("README.md").splitlines() if l.startswith("| IPM package")][0]
+        self.assertIn("Prepared, not yet exercised", row)
+
+
 if __name__ == "__main__":
     unittest.main()
