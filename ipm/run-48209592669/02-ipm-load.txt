@@ -1,0 +1,21 @@
+
+Node: sco, Instance: IRIS
+
+SC>
+
+SC>
+
+Load started on 12/09/2026 02:02:32
+Loading file /home/irisowner/app/module.xml as xml
+[31mWARNING: The <CSPApplication></CSPApplication> resource tag is deprecated and may be removed in a future release of IPM.[0m
+[31m         Please contact the package developer of holiday-rush-desk to use <WebApplication></WebApplication> instead[0m
+ERROR #5770: Object open failed because 'Name' key value of 'holiday-rush-desk' was not found
+  > ERROR #6315: Errors reporting importing XML subelement in file '/home/irisowner/app/module.xml' at line '8' offset '42', skipping this item.
+Detected 2 errors during load.
+
+[31mERROR![0m Object open failed because 'Name' key value of 'holiday-rush-desk' was not found
+  > Errors reporting importing XML subelement in file '/home/irisowner/app/module.xml' at line '8' offset '42', skipping this item.
+SC>
+[32misc-supply-chain[0m              [39m1.7.3-202610011325[0m
+[32misc-supply-chain-ai-assistant[0m [39m1.0.1-202609212145[0m
+SC>
