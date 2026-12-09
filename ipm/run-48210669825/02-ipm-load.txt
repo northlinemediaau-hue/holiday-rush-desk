@@ -1,0 +1,16 @@
+
+Node: sco, Instance: IRIS
+
+SC>
+
+SC>
+
+Load started on 12/09/2026 02:10:22
+Loading file /home/irisowner/app/module.xml as xml
+ERROR #5770: Object open failed because 'Name' key value of 'holiday-rush-desk' was not found
+  > ERROR #6315: Errors reporting importing XML subelement in file '/home/irisowner/app/module.xml' at line '3' offset '42', skipping this item.
+Detected 2 errors during load.
+
+[31mERROR![0m Object open failed because 'Name' key value of 'holiday-rush-desk' was not found
+  > Errors reporting importing XML subelement in file '/home/irisowner/app/module.xml' at line '3' offset '42', skipping this item.
+SC>
