@@ -56,7 +56,7 @@
 
   "weather": {
     "url": "https://api.open-meteo.com/v1/forecast",
-    "params": {"hourly": "relative_humidity_2m,temperature_2m,dew_point_2m", "timezone": "GMT", "past_days": 3, "forecast_days": 5},
+    "params": {"hourly": "relative_humidity_2m,temperature_2m,dew_point_2m", "timezone": "GMT", "past_days": 14, "forecast_days": 5},
     "timeout_seconds": 6,
     "recorded_file": "data/recorded/open-meteo-harrisburg.json",
     "warehouse_location_uid": "LOC-WARE-001",

@@ -15,3 +15,4 @@ Credentials for the product's own issue API: env `SCO_USER` / `SCO_PASSWORD`, de
 Re-run on 9 Dec 2026 after the display fixes (one rounding rule, product KPI line).
 
 Re-run after the supplier coverage sentence change.
+Re-run after the humidity gap change.

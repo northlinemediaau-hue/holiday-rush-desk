@@ -76,19 +76,24 @@ class WindowEdges(unittest.TestCase):
 
 
 class Gaps(unittest.TestCase):
-    def test_a_gap_does_not_close_a_window(self):
+    def test_a_gap_over_the_stale_limit_ends_the_spell_before_the_gap(self):
         r = series([90]) + series([88], start=T0 + timedelta(hours=9)) + series([50], start=T0 + timedelta(hours=10))
         w = find_windows(r, 80, 70)
-        self.assertEqual(len(w), 1)
-        self.assertEqual(w[0].readings, 2)
-        self.assertEqual(w[0].cleared_at, T0 + timedelta(hours=10))
+        self.assertEqual(len(w), 2)
+        self.assertEqual((w[0].readings, w[0].cleared_at), (1, T0))
+        self.assertEqual(w[1].cleared_at, T0 + timedelta(hours=10))
+
+    def test_a_short_gap_does_not_close_a_window(self):
+        r = series([90]) + series([88], start=T0 + timedelta(hours=3)) + series([50], start=T0 + timedelta(hours=4))
+        w = find_windows(r, 80, 70)
+        self.assertEqual((len(w), w[0].readings), (1, 2))
 
     def test_missing_hours_never_create_a_window(self):
         self.assertEqual(find_windows(series([50]) + series([55], start=T0 + timedelta(hours=30)), 80, 70), [])
 
-    def test_a_gap_then_a_low_reading_closes_it(self):
+    def test_a_gap_then_a_low_reading_leaves_the_spell_ended_at_the_last_reading_before_the_gap(self):
         r = series([90]) + series([60], start=T0 + timedelta(hours=20))
-        self.assertEqual(find_windows(r, 80, 70)[0].cleared_at, T0 + timedelta(hours=20))
+        self.assertEqual(find_windows(r, 80, 70)[0].cleared_at, T0)
 
 
 class Forecast(unittest.TestCase):

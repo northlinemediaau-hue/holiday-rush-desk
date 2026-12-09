@@ -118,7 +118,14 @@ def find_windows(readings, open_pct: float, clear_pct: float, as_of: date | None
         raise ValueError("clear_pct must be lower than open_pct")
     out = []
     cur = None   # dict while a window is open
+    prev = None  # time of the reading before this one
     for r in sorted(readings, key=lambda x: x.at):
+        # A gap longer than the stale limit ends the spell at the last reading before the gap: with no readings we do not
+        # know the air stayed damp. The spell is closed (not open) and a later high reading opens a new one.
+        if cur is not None and prev is not None and (r.at - prev) > timedelta(hours=STALE_HOURS):
+            out.append(_close(cur, prev, as_of))
+            cur = None
+        prev = r.at
         if cur is None:
             if r.pct >= open_pct:
                 cur = {"start": r.at, "last": r.at, "peak": r.pct, "peak_at": r.at, "n": 1}

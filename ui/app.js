@@ -216,6 +216,20 @@ function coverageText(d, days, bs) {
   if (d.window_deliveries === d.all_deliveries) return " Every delivery in the data falls in these " + days + " days, so this is all of it.";
   return " " + fmtInt(d.window_deliveries) + " of " + fmtInt(d.all_deliveries) + " delivered shipments have their " + bs + " inside these " + days + " days.";
 }
+/* Hours with no reading between the first and last reading (a gap of more than one hour), and the line split into runs. */
+function missingHours(times) {
+  let n = 0;
+  for (let i = 1; i < times.length; i++) n += Math.max(0, Math.round((times[i] - times[i - 1]) / 3600000) - 1);
+  return n;
+}
+function lineRuns(pts) {
+  const runs = [];
+  pts.forEach((q, i) => {
+    if (i === 0 || q.t - pts[i - 1].t > 3600000 + 1000) runs.push([]);
+    runs[runs.length - 1].push(q);
+  });
+  return runs;
+}
 function fmtPct(p) { return p == null ? "none" : (Math.round(p) === p ? String(p) : p.toFixed(1)) + "%"; }
 
 /* 'ok' at or above target, 'watch' within 15 points below it, otherwise 'bad'. */
@@ -292,7 +306,7 @@ if (typeof module !== "undefined" && module.exports) {
   module.exports = {
     CONFIG, DEFAULTS, RANK_RULE, compareActions, rankActions, topActions,
     fmtInt, plural, shortId, fmtMoney, expiryShares, parseTs, nextLotOtherReading, dayNum, dayStr, daysBetween, fmtDate, fmtDateTime, classifyLot, compareLots, fefoSort, nextLot, nextAnswer,
-    pct, isSmall, fmtPct, fmtPct1, fmtNumber, coverageText, rateBand, trendOf, summarizeSuppliers, sortSuppliers, shiftDates, parseStockTarget, ApiError,
+    pct, isSmall, fmtPct, fmtPct1, fmtNumber, coverageText, missingHours, lineRuns, rateBand, trendOf, summarizeSuppliers, sortSuppliers, shiftDates, parseStockTarget, ApiError,
   };
 }
 
@@ -1004,7 +1018,7 @@ function lineChart(readings, threshold, width) {
   svg.appendChild(s("line", { class: "limit", x1: L, x2: W - R, y1: Y(threshold), y2: Y(threshold) }));
   svg.appendChild(s("text", { class: "limit-label", x: L + 6, y: Y(threshold) - 5 }, "Limit " + threshold + "%"));
   // the line
-  svg.appendChild(s("path", { class: "line", d: pts.map((q, i) => (i ? "L" : "M") + X(q.t).toFixed(1) + " " + Y(q.v).toFixed(1)).join(" ") }));
+  svg.appendChild(s("path", { class: "line", d: lineRuns(pts).map((run) => run.map((q, i) => (i ? "L" : "M") + X(q.t).toFixed(1) + " " + Y(q.v).toFixed(1)).join(" ")).join(" ") }));
   // diamonds for readings above the limit (shape, not colour, tells them apart)
   above.forEach((q) => {
     const x = X(q.t), y = Y(q.v);
@@ -1065,7 +1079,8 @@ function renderHumidity() {
     chart ? h("div", { class: "chart-wrap" }, chart) : h("p", { class: "muted" }, "Not enough readings to draw a line."),
     h("p", { class: "legend muted" },
       "The chart and the table show the last 14 days up to now. Earlier spells are in the open issues list. Dashed line and hatched area: the " + v.threshold_pct + "% limit and the zone above it. Diamonds mark readings above the limit. " +
-      over + " of " + sorted.length + " readings are above it. Highest " + fmtPct(peak.pct) + ", " + fmtDateTime(peak.at) + "."),
+      over + " of " + sorted.length + " readings are above it. Highest " + fmtPct(peak.pct) + ", " + fmtDateTime(peak.at) + "." +
+      (missingHours(sorted.map((r) => parseTs(r.at))) ? " " + plural(missingHours(sorted.map((r) => parseTs(r.at))), "hour") + " in this period have no reading, so the line is broken there." : "")),
     h("details", { class: "raw" }, h("summary", null, "Show the latest readings as a table"),
       h("div", { class: "table-wrap", role: "region", "aria-label": "Latest humidity readings", tabindex: "0" },
         h("table", { class: "tbl small" },

@@ -149,7 +149,7 @@ Example answer, `GET /rush/api/lots/next?item=PART004`:
 | all |  | 1667 | 994 | 673 | 59.6% | 110 | 22 |
 <!-- END GENERATED:suppliers -->
 
-**Humidity.** A spell opens at or above 80% and closes at or below 70% (both shown in `/api/meta` as `humidity_threshold_pct` and `humidity_clear_pct`), so a reading that hovers near 80 does not make five issues. One issue per spell, with a stable key from the start hour, so running the job again never makes a second issue. A failed post is retried on the next run. Times are UTC (the request asks for `timezone=GMT`). The levels are settings, not standards.
+**Humidity.** A spell opens at or above 80% and closes at or below 70% (both shown in `/api/meta` as `humidity_threshold_pct` and `humidity_clear_pct`), so a reading that hovers near 80 does not make five issues. One issue per spell, with a stable key from the start hour, so running the job again never makes a second issue. A failed post is retried on the next run. Gaps: if there is no reading for more than 3 hours, the spell ends at the last reading before the gap, and the chart breaks the line there and counts the missing hours. The live call asks for the last 14 days, so the generated history and the live answer meet without a hole. Times are UTC (the request asks for `timezone=GMT`). The levels are settings, not standards.
 
 "Now" is an instant, not a day. If `as_of` is today's date in New York, now is the real clock. If `as_of` is a fixed date (the demo default, 11 Dec 2026), now is that date at 08:00 New York time (setting `RUSH_AS_OF_TIME`). The current reading is the last one at or before now, and the answer gives its age in hours. After 3 hours with no newer reading it is stale and the page says "no reading for N hours" instead of a number.
 

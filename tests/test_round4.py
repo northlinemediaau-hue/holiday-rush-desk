@@ -203,6 +203,43 @@ class WindowCoverage(unittest.TestCase):
         self.assertIn("1,645 of 1,667 delivered shipments have their requested date inside these 30 days", q)
 
 
+class HumidityGaps(unittest.TestCase):
+    def rd(self, hours_pcts):
+        from datetime import timedelta
+        from core.humidity import Reading
+        base = datetime(2026, 12, 5, 0, 0, tzinfo=timezone.utc)
+        return [Reading(base + timedelta(hours=h), p, "live") for h, p in hours_pcts]
+
+    def test_a_gap_longer_than_the_stale_limit_ends_the_spell_before_the_gap(self):
+        from core.humidity import find_windows
+        r = self.rd([(0, 85), (1, 90), (2, 88), (30, 86), (31, 92), (32, 60)])
+        w = find_windows(r, 80, 70)
+        self.assertEqual(len(w), 2)
+        self.assertEqual(w[0].readings, 3)
+        self.assertFalse(w[0].is_open)
+        self.assertEqual(w[0].cleared_at, r[2].at)
+        self.assertEqual(w[1].start, r[3].at)
+
+    def test_a_short_gap_does_not_split_a_spell(self):
+        from core.humidity import find_windows
+        self.assertEqual(len(find_windows(self.rd([(0, 85), (1, 90), (3, 88), (4, 60)]), 80, 70)), 1)
+
+    def test_live_call_asks_for_enough_past_days_to_cover_the_own_history(self):
+        import json as _j
+        cfg = _j.loads(read("config/product_assumptions.json"))
+        self.assertGreaterEqual(cfg["weather"]["params"]["past_days"], 14)
+
+    @unittest.skipUnless(shutil.which("node"), "node not installed")
+    def test_chart_breaks_the_line_and_counts_missing_hours(self):
+        code = ("const a=require('./ui/app.js');const H=3600000;"
+                "const t=[0,1,2,26,27].map(h=>h*H);"
+                "console.log(JSON.stringify([a.missingHours(t),a.lineRuns(t.map(x=>({t:x,v:1}))).map(r=>r.length)]))")
+        r = subprocess.run(["node", "-e", code], capture_output=True, text=True, cwd=ROOT)
+        self.assertEqual(json.loads(r.stdout), [23, [3, 2]])
+        js = read("ui/app.js")
+        self.assertIn("have no reading, so the line is broken there", js)
+
+
 class IssueAge(unittest.TestCase):
     def test_humidity_issue_is_aged_from_the_spell_not_from_the_wall_clock(self):
         be = MemoryBackend({}, [])
