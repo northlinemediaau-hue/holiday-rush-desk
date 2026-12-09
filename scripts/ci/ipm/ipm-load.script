@@ -1,3 +1,3 @@
-// Run by scripts/ci/ipm/run.sh. Loads our module.xml with IPM. Documented form: load <folder>.
+// Run by scripts/ci/ipm/run.sh. Attempt 1: load our module.xml from the folder in the image. Documented form: load <folder>.
 zpm "load /home/irisowner/app -v"
 halt

@@ -1,0 +1,3 @@
+// Run by scripts/ci/ipm/run.sh. Attempt 2: the same load from a writable copy of the folder (run.sh makes /tmp/hrd).
+zpm "load /tmp/hrd -v"
+halt

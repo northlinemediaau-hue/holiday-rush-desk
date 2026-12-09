@@ -353,6 +353,10 @@ class IpmWorkflow(unittest.TestCase):
         self.assertIn("04-ipm-list.txt", run)
         self.assertIn("00-module-xml.txt", run)
         self.assertIn("head -40", run)
+        self.assertIn("ipm-load-copy.script", run)
+        self.assertIn("00b-before-install.txt", run)
+        self.assertIn("SKIPPED", run)
+        self.assertIn("/tmp/hrd", read("scripts/ci/ipm/ipm-load-copy.script"))
 
     def test_readme_row_says_prepared_not_run(self):
         row = [l for l in read("README.md").splitlines() if l.startswith("| IPM package")][0]

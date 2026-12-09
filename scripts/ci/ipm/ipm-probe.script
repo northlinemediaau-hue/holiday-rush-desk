@@ -1,0 +1,9 @@
+// Run by scripts/ci/ipm/run.sh before and after the install: what package manager is already in the SC namespace?
+write "namespace: ",$namespace,!
+write "version: ",$zversion,!
+write "ZPM class present: ",##class(%Dictionary.ClassDefinition).%ExistsId("%ZPM.PackageManager"),!
+write "IPM class present: ",##class(%Dictionary.ClassDefinition).%ExistsId("%IPM.Main"),!
+set k="" for { set k=$order(^oddStudioDocument(k)) quit:k=""  write "studio document class registered: ",k,! }
+zpm "version"
+zpm "list"
+halt

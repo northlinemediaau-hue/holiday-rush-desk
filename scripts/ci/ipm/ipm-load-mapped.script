@@ -1,0 +1,11 @@
+// Run by scripts/ci/ipm/run.sh. Attempt 3: the workaround that InterSystems staff gave for the same error text in
+// https://github.com/intersystems/ipm/issues/433 (the .ZPM document type in a namespace whose studio documents come from
+// another database): map the ^oddStudioDocument ranges, then load again. Only runs if %ZPM.PackageManager.Developer.Utils exists.
+if ##class(%Dictionary.ClassDefinition).%ExistsId("%ZPM.PackageManager.Developer.Utils") {
+  do ##class(%ZPM.PackageManager.Developer.Utils).AddGlobalMapping($namespace,"oddStudioDocument:(BEGIN):(""%ZP"")","IRISLIB")
+  do ##class(%ZPM.PackageManager.Developer.Utils).AddGlobalMapping($namespace,"oddStudioDocument:(""%ZP""):(""A"")","IRISSYS")
+  do ##class(%ZPM.PackageManager.Developer.Utils).AddGlobalMapping($namespace,"oddStudioDocument:(""Ens""):(""Ent"")","ENSLIB")
+  write "mappings added",!
+} else { write "skipped: no %ZPM.PackageManager.Developer.Utils here",! }
+zpm "load /home/irisowner/app -v"
+halt
