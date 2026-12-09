@@ -1,6 +1,6 @@
 """The core logic against the organiser's real files, checked two ways:
  - tools/oracle.py (written separately from core, same author), and
- - tests/fixtures/expected.json (made by a different script by a different worker).
+ - tests/fixtures/expected.json (made by a different, independent script).
 Skipped, with a message, when the files are not present (see tests/datadir.py). The workflows fetch them.
 """
 import hashlib
