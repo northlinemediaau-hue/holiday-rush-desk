@@ -27,7 +27,7 @@ The files named `discovery/NN-*.txt` are written by [scripts/ci/collect_discover
 
 ## Status after the real runs (9 Dec 2026)
 
-Seen on the product (logs in ci-logs, stack runs 48187956811 and 48189859785, discover run 48186372579): U1, U2, U3 (30,950 rows, 0 rejected), U4, U5, U6 (the page is served at /rush/), U8 (shape above), U9 and U10 (6 issues created, visible in the product's own issue API), U11 and U12 (the Python behind /rush/api/meta runs inside IRIS), U13 (the humidity source was live), U14 (plain INSERT works), U16.
+Seen on the product (logs in ci-logs, stack runs 48187956811 and 48189859785, discover run 48186372579): U1, U2, U3 (30,950 rows, 0 rejected), U4, U5, U6 (the page is served at /rush/), U8 (shape above), U9 and U10 (12 issues created in the run of 9 Dec 2026 (6 in the first runs; live weather changes the count), visible in the product's own issue API), U11 and U12 (the Python behind /rush/api/meta runs inside IRIS), U13 (the humidity source was live), U14 (plain INSERT works), U16.
 
 Still open: U7 (access rights were seen working for the self check only, not for an anonymous visitor), U15 (the stack ran on the runner, a laptop was not measured), U17 (the task is created, but a scheduled firing was not seen), U18 (IPM is not installed in the image, and the organiser's template gives no way to add it, so module.xml has not been loaded).
 
