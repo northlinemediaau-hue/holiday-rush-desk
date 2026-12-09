@@ -103,6 +103,14 @@ def run(api, http, rep: Report):
         rep.check(t, "all-time on-time % (all suppliers)", want_total, tot["on_time_pct"])
         for sid in ("SUP-0001",):
             rep.check(t, "contract fields on the plain answer", True, "deliveries" in ans["suppliers"][0] and "detail" in ans)
+    for basis in ("committed", "requested"):
+        bst, ba = api.api("/suppliers/on-time", basis=basis, detail="1")
+        if bst == 200:
+            rows = ba["detail"]["suppliers"]
+            win, allt = sum(r["orders"] for r in rows), sum(r["all_delivered"] for r in rows)
+            flag = ba.get("covers_all")
+            rep.check(t, "%s: 'all of it' flag matches the counts (%d in the window, %d delivered)" % (basis, win, allt),
+                      win == allt, flag, ok=(flag is (win == allt) and ba.get("window_deliveries") == win and ba.get("all_deliveries") == allt))
     if http is None:
         rep.skip(t, "KPI RushSupplierOnTimeCommitted in the product", "needs the running product")
     else:

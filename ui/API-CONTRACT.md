@@ -143,6 +143,9 @@ How the back end counts:
 | `min_deliveries` | int | Under this many deliveries the page shows the count, not a percentage. |
 | `target_pct` | number | Target for the bar tick and the status words. |
 | `has_earlier_period` | bool | `false` when the data holds nothing before the current period. The page then prints "no earlier period to compare". |
+| `window_deliveries` | int | Delivered shipments counted in the table (inside the period), on the chosen basis. |
+| `all_deliveries` | int | All delivered shipments on that basis. |
+| `covers_all` | bool | `true` only when `window_deliveries` equals `all_deliveries`. The page says "this is all of it" only then. Not the same as `has_earlier_period`. |
 | `product_kpi` | object or null | New in 2.3. The product's own KPI (see above). `null` when the product does not answer. |
 | `suppliers` | list | One entry per supplier. |
 | `id` | string | Supplier id, for example `SUP-0001`. |

@@ -13,3 +13,5 @@ Not shot: an as-of date control. The page has none; the date comes from the serv
 Credentials for the product's own issue API: env `SCO_USER` / `SCO_PASSWORD`, default `SuperUser` / `SYS` (as in `scripts/selfcheck.py`).
 
 Re-run on 9 Dec 2026 after the display fixes (one rounding rule, product KPI line).
+
+Re-run after the supplier coverage sentence change.

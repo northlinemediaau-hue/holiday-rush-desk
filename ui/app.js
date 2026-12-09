@@ -210,6 +210,12 @@ function fmtNumber(n, unit, kind) {
   const t = unit === "%" ? String(Math.round(n)) : (Math.round(n) === n ? fmtInt(n) : String(n));
   return unit === "%" ? t + "%" : t + (unit ? " " + unit : "");
 }
+/* The sentence under the supplier table: all of it only when the window holds every delivered shipment (counted, per basis). */
+function coverageText(d, days, bs) {
+  if (!isNum(d.window_deliveries) || !isNum(d.all_deliveries)) return "";
+  if (d.window_deliveries === d.all_deliveries) return " Every delivery in the data falls in these " + days + " days, so this is all of it.";
+  return " " + fmtInt(d.window_deliveries) + " of " + fmtInt(d.all_deliveries) + " delivered shipments have their " + bs + " inside these " + days + " days.";
+}
 function fmtPct(p) { return p == null ? "none" : (Math.round(p) === p ? String(p) : p.toFixed(1)) + "%"; }
 
 /* 'ok' at or above target, 'watch' within 15 points below it, otherwise 'bad'. */
@@ -286,7 +292,7 @@ if (typeof module !== "undefined" && module.exports) {
   module.exports = {
     CONFIG, DEFAULTS, RANK_RULE, compareActions, rankActions, topActions,
     fmtInt, plural, shortId, fmtMoney, expiryShares, parseTs, nextLotOtherReading, dayNum, dayStr, daysBetween, fmtDate, fmtDateTime, classifyLot, compareLots, fefoSort, nextLot, nextAnswer,
-    pct, isSmall, fmtPct, fmtPct1, fmtNumber, rateBand, trendOf, summarizeSuppliers, sortSuppliers, shiftDates, parseStockTarget, ApiError,
+    pct, isSmall, fmtPct, fmtPct1, fmtNumber, coverageText, rateBand, trendOf, summarizeSuppliers, sortSuppliers, shiftDates, parseStockTarget, ApiError,
   };
 }
 
@@ -789,8 +795,8 @@ function renderSuppliers() {
   });
   p.ready(
     h("p", { class: "basis-line" }, h("strong", null, "Basis: "), "promised date is " + label + ". A delivery is on time if it arrived on or before that date. Last " + days + " days." +
-      (d.has_earlier_period === false ? " Every delivery in the data falls in these " + days + " days, so this is all of it." : "")),
-    productKpiLine(d.product_kpi),
+      coverageText(d, days, bs)),
+    productKpiLine(d.product_kpi, d, days),
     h("div", { class: "table-wrap", role: "region", "aria-label": "Supplier on-time table", tabindex: "0" },
       h("table", { class: "tbl suppliers" },
         h("caption", { class: "sr-only" }, "On-time delivery by supplier against " + label + ", last " + days + " days, with trend against the " + days + " days before"),
@@ -803,11 +809,15 @@ function renderSuppliers() {
 }
 
 /* One quiet line of proof: what the product's own KPI reports. Not shown when the product did not answer (product_kpi is null). */
-function productKpiLine(k) {
+function productKpiLine(k, d, days) {
   if (!k || !isNum(k.value) || !isNum(k.raw) || !isNum(k.base)) return null;
-  return h("p", { id: "product-kpi-line", class: "legend muted" },
-    "The product's own KPI " + k.name + " reports " + k.value + " (" + fmtInt(k.raw) + " of " + fmtInt(k.base) + "). The product rounds up to a whole number; this page shows one decimal.");
+  const same = !d || !isNum(d.window_deliveries) || d.window_deliveries === k.base;
+  const text = same
+    ? "The product's own KPI " + k.name + " reports " + k.value + " (" + fmtInt(k.raw) + " of " + fmtInt(k.base) + ")."
+    : "The product's own KPI " + k.name + " covers all " + fmtInt(k.base) + " delivered shipments: " + k.value + " (" + fmtInt(k.raw) + " of " + fmtInt(k.base) + "). This table covers the " + fmtInt(d.window_deliveries) + " inside the " + days + " days.";
+  return h("p", { id: "product-kpi-line", class: "legend muted" }, text + " The product rounds up to a whole number; this page shows one decimal.");
 }
+
 
 /* ---------- stock by expiry ---------- */
 function statusOf(cls, cutoff, d) {
@@ -970,7 +980,7 @@ function lineChart(readings, threshold, width) {
   const above = pts.filter((q) => q.v > threshold);
   const hi = pts.reduce((m, q) => (q.v > m.v ? q : m), pts[0]);
   const svg = s("svg", { class: "chart", viewBox: "0 0 " + W + " " + H, width: W, height: H, role: "img", "aria-labelledby": "chart-t chart-d" },
-    s("title", { id: "chart-t" }, "Humidity over the last " + Math.round((t1 - t0) / 86400000) + " days"),
+    s("title", { id: "chart-t" }, "Humidity over the last 14 days"),
     s("desc", { id: "chart-d" }, "Line chart of humidity readings with the " + threshold + " percent limit. " +
       above.length + " of " + pts.length + " readings are above the limit. Highest " + hi.v + " percent on " + fmtDateTime(hi.at) + ". Latest " + pts[pts.length - 1].v + " percent."),
     s("defs", null, s("pattern", { id: "hatch", width: 6, height: 6, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" },
@@ -1054,7 +1064,7 @@ function renderHumidity() {
     staleNote,
     chart ? h("div", { class: "chart-wrap" }, chart) : h("p", { class: "muted" }, "Not enough readings to draw a line."),
     h("p", { class: "legend muted" },
-      "Dashed line and hatched area: the " + v.threshold_pct + "% limit and the zone above it. Diamonds mark readings above the limit. " +
+      "The chart and the table show the last 14 days up to now. Earlier spells are in the open issues list. Dashed line and hatched area: the " + v.threshold_pct + "% limit and the zone above it. Diamonds mark readings above the limit. " +
       over + " of " + sorted.length + " readings are above it. Highest " + fmtPct(peak.pct) + ", " + fmtDateTime(peak.at) + "."),
     h("details", { class: "raw" }, h("summary", null, "Show the latest readings as a table"),
       h("div", { class: "table-wrap", role: "region", "aria-label": "Latest humidity readings", tabindex: "0" },

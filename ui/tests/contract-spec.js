@@ -56,6 +56,9 @@ const endpoints = {
     min_deliveries: 'int',
     target_pct: 'number',
     has_earlier_period: 'bool',
+    window_deliveries: 'int',
+    all_deliveries: 'int',
+    covers_all: 'bool',
     product_kpi: { nullable: { name: 'string', value: 'int', raw: 'int', base: 'int', by_supplier: { array: { name: 'string', value: 'int', raw: 'int', base: 'int' } } } },
     suppliers: {
       array: {

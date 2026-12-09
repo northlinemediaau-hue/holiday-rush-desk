@@ -157,9 +157,50 @@ class ProductKpiProof(unittest.TestCase):
         self.assertIn('id: "product-kpi-line"', js)
         self.assertIn("The product rounds up to a whole number; this page shows one decimal.", js)
         self.assertIn("if (!k || ", js)
-        self.assertIn("productKpiLine(d.product_kpi)", js)
+        self.assertIn("productKpiLine(d.product_kpi, d, days)", js)
         self.assertIn("product_kpi", read("ui/API-CONTRACT.md"))
         self.assertEqual(read("ui/API-CONTRACT.md"), read("docs/API-CONTRACT.md"))
+
+
+@unittest.skipUnless(datadir.data_dir(), "real dataset not found")
+class WindowCoverage(unittest.TestCase):
+    def answer(self, basis):
+        be = MemoryBackend.from_csv_dir(datadir.data_dir(), os.path.join(ROOT, "data", "own"),
+                                        os.path.join(ROOT, "data", "recorded", "open-meteo-harrisburg.json"))
+        svc = Service(be, Settings(as_of=date(2026, 12, 11)).validate(), clock=lambda: datetime(2026, 12, 11, 8, 0, tzinfo=timezone.utc))
+        return svc.suppliers_on_time({"asOf": "2026-12-11", "basis": basis})
+
+    def test_committed_window_holds_every_delivery(self):
+        a = self.answer("committed")
+        self.assertEqual((a["window_deliveries"], a["all_deliveries"], a["covers_all"]), (1667, 1667, True))
+
+    def test_requested_window_holds_1645_of_1667_and_must_not_say_all_of_it(self):
+        a = self.answer("requested")
+        self.assertEqual((a["window_deliveries"], a["all_deliveries"], a["covers_all"]), (1645, 1667, False))
+        self.assertEqual(sum(r["deliveries"] for r in a["suppliers"]), 1645)
+
+    def test_page_decides_the_sentences_from_the_counts(self):
+        js = read("ui/app.js")
+        self.assertNotIn("has_earlier_period === false ? \" Every", js)
+        self.assertIn("d.window_deliveries === d.all_deliveries", js)
+        self.assertIn("delivered shipments have their", js)
+        self.assertIn("This table covers the", js)
+        self.assertIn('id: "product-kpi-line"', js)
+        self.assertIn("last 14 days", js)
+
+    @unittest.skipUnless(shutil.which("node"), "node not installed")
+    def test_page_functions_on_the_two_real_answers(self):
+        out = {}
+        for b in ("committed", "requested"):
+            a = self.answer(b)
+            out[b] = {k: a[k] for k in ("window_deliveries", "all_deliveries", "covers_all", "basis")}
+        code = ("const a=require('./ui/app.js');const d=" + json.dumps(out) + ";"
+                "console.log(JSON.stringify([a.coverageText(d.committed,30,'committed date'),a.coverageText(d.requested,30,'requested date')]))")
+        r = subprocess.run(["node", "-e", code], capture_output=True, text=True, cwd=ROOT)
+        c, q = json.loads(r.stdout)
+        self.assertIn("so this is all of it", c)
+        self.assertNotIn("all of it", q)
+        self.assertIn("1,645 of 1,667 delivered shipments have their requested date inside these 30 days", q)
 
 
 class IssueAge(unittest.TestCase):

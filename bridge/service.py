@@ -225,7 +225,10 @@ class Service:
         body = {"as_of": r["as_of"], "basis": r["basis"], "basis_label": _basis_label(r["basis"]),
                 "period_days": r["period_days"], "min_deliveries": r["min_orders"], "target_pct": r["target_pct"],
                 "has_earlier_period": r["has_earlier_period"], "suppliers": rows,
+                "window_deliveries": sum(x["orders"] for x in r["suppliers"]),
+                "all_deliveries": sum(x["all_delivered"] for x in r["suppliers"]),
                 "product_kpi": self._product_kpi(r["basis"])}
+        body["covers_all"] = body["window_deliveries"] == body["all_deliveries"]
         return self._out(q, body, r)
 
     def _product_kpi(self, basis):

@@ -174,7 +174,8 @@ def make_suppliers(ships, basis):
     return {
         "as_of": iso(BASE), "basis": basis, "basis_label": BASIS_LABEL[basis],
         "period_days": RULES["period_days"], "min_deliveries": RULES["min_deliveries"],
-        "target_pct": RULES["on_time_target_pct"], "has_earlier_period": True, "suppliers": rows, "product_kpi": kpi,
+        "target_pct": RULES["on_time_target_pct"], "has_earlier_period": True, "suppliers": rows, "window_deliveries": base,
+        "all_deliveries": base, "covers_all": True, "product_kpi": kpi,
     }
 
 
