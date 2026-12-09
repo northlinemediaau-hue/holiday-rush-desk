@@ -305,7 +305,7 @@ class ReadmeMatchesTheEvidence(unittest.TestCase):
                 text = f.read()
             for bad in ("NOT RUN YET", "NOT COMPILED YET", "NOT YET RUN"):
                 self.assertNotIn(bad, text, "%s in %s" % (bad, rel))
-        self.assertIn("NOT EXERCISED", read("FIRST-RUN-UNKNOWNS.md"))
+        self.assertIn("TRIED, DID NOT LOAD", read("FIRST-RUN-UNKNOWNS.md"))
 
 
 class Licence(unittest.TestCase):
@@ -360,7 +360,7 @@ class IpmWorkflow(unittest.TestCase):
 
     def test_readme_row_says_prepared_not_run(self):
         row = [l for l in read("README.md").splitlines() if l.startswith("| IPM package")][0]
-        self.assertIn("Prepared, not yet exercised", row)
+        self.assertIn("Not claimed: tried, did not load", row)
 
 
 if __name__ == "__main__":
