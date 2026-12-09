@@ -16,8 +16,11 @@ if [ "$got" != "$IPM_SHA256" ]; then
   echo "HASH MISMATCH: IPM is not installed" >> "$out/01-ipm-install.txt"
   exit 0
 fi
+# The first 40 lines of the file IPM is about to load, with line numbers (the error messages name a line and an offset).
+{ echo "module.xml in the image, first 40 lines:"; docker compose exec -T sco cat /home/irisowner/app/module.xml | head -40 | cat -n; } > "$out/00-module-xml.txt" 2>&1
 docker compose cp /tmp/zpm.xml sco:/tmp/zpm.xml >> "$out/01-ipm-install.txt" 2>&1
 docker compose exec -T sco iris session IRIS -U SC < scripts/ci/ipm/ipm-install.script >> "$out/01-ipm-install.txt" 2>&1 || true
 docker compose exec -T sco iris session IRIS -U SC < scripts/ci/ipm/ipm-load.script > "$out/02-ipm-load.txt" 2>&1 || true
+docker compose exec -T sco iris session IRIS -U SC < scripts/ci/ipm/ipm-list.script > "$out/04-ipm-list.txt" 2>&1 || true
 curl -s -i -u SuperUser:SYS http://localhost:52773/rush/api/meta > "$out/03-page-after-load.txt" 2>&1 || true
 exit 0

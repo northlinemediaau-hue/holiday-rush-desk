@@ -305,7 +305,7 @@ class ReadmeMatchesTheEvidence(unittest.TestCase):
                 text = f.read()
             for bad in ("NOT RUN YET", "NOT COMPILED YET", "NOT YET RUN"):
                 self.assertNotIn(bad, text, "%s in %s" % (bad, rel))
-        self.assertIn("NOT EXERCISED", read("module.xml"))
+        self.assertIn("NOT EXERCISED", read("FIRST-RUN-UNKNOWNS.md"))
 
 
 class Licence(unittest.TestCase):
@@ -325,9 +325,11 @@ class IpmWorkflow(unittest.TestCase):
         root = ET.parse(os.path.join(ROOT, "module.xml")).getroot()
         self.assertEqual(root.find("./Document/Module/Name").text, "holiday-rush-desk")
         text = read("module.xml")
-        self.assertIn("v0.10.11", text)
-        self.assertIn("What it cannot do", text)
-        self.assertIn("NOT EXERCISED", text)
+        self.assertNotIn("<CSPApplication", text)          # deprecated in IPM 0.10; the WebApplication form is used
+        wa = root.find("./Document/Module/WebApplication")
+        self.assertEqual((wa.get("Name"), wa.get("DispatchClass")), ("/rush", "Rush.API"))
+        self.assertNotIn("<!--", text)                      # the file IPM loads carries no comments
+        self.assertIn("what it cannot do", read("FIRST-RUN-UNKNOWNS.md"))
 
     def test_workflow_is_opt_in_and_does_not_touch_ci(self):
         wf = read(".github/workflows/ipm.yml")
@@ -347,6 +349,10 @@ class IpmWorkflow(unittest.TestCase):
         self.assertNotIn("latest", run.replace("latest version", ""))
         self.assertIn('OBJ.Load("/tmp/zpm.xml","ck")', read("scripts/ci/ipm/ipm-install.script"))
         self.assertIn('zpm "load /home/irisowner/app -v"', read("scripts/ci/ipm/ipm-load.script"))
+        self.assertIn('zpm "list"', read("scripts/ci/ipm/ipm-list.script"))
+        self.assertIn("04-ipm-list.txt", run)
+        self.assertIn("00-module-xml.txt", run)
+        self.assertIn("head -40", run)
 
     def test_readme_row_says_prepared_not_run(self):
         row = [l for l in read("README.md").splitlines() if l.startswith("| IPM package")][0]

@@ -1,0 +1,3 @@
+// Run by scripts/ci/ipm/run.sh after the load: what IPM knows now. A successful load lists holiday-rush-desk with its version.
+zpm "list"
+halt

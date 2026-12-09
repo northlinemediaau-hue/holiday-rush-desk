@@ -1,21 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- LAYER 2, NOT EXERCISED YET (FIRST-RUN-UNKNOWNS.md U18). The organiser's image has no IPM. The opt-in workflow
-     .github/workflows/ipm.yml installs a pinned IPM (v0.10.11) and runs zpm "load" on this file. Shaped after the organiser's REST template module.xml.
-     What this module does: compiles the Rush classes and creates the /rush web application. What it cannot do: the Python
-     (core, bridge, config, data, ui) comes with the Docker image (PYTHONPATH), and the data load, cube build, KPI registration and
-     weather ingest are run by the setup container, not by IPM. So the IPM load alone gives the classes and the web application, not a filled page. -->
 <Export generator="Cache" version="25">
   <Document name="holiday-rush-desk.ZPM">
     <Module>
       <Name>holiday-rush-desk</Name>
-      <Version>0.1.0</Version>
+      <Version>1.0.0</Version>
       <Description>Holiday Rush Desk: a Monday morning dashboard and REST service for the CrunchCo warehouse, on InterSystems Supply Chain Orchestrator.</Description>
       <Packaging>module</Packaging>
       <SourcesRoot>src</SourcesRoot>
       <Resource Name="Rush.PKG"/>
-      <CSPApplication Url="/rush" DispatchClass="Rush.API"
-        MatchRoles=":%All" PasswordAuthEnabled="0" UnauthenticatedEnabled="1"
-        Recurse="1" UseCookies="2" CookiePath="/rush/"/>
+      <WebApplication
+        Name="/rush"
+        NameSpace="{$namespace}"
+        Recurse="1"
+        MatchRoles=":%All"
+        AutheEnabled="#{$$$AutheUnauthenticated}"
+        DispatchClass="Rush.API"
+        CookiePath="/rush/"
+        UseCookies="2"
+      />
     </Module>
   </Document>
 </Export>

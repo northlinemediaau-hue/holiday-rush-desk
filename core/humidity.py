@@ -2,7 +2,7 @@
 
 A WINDOW opens at the first reading at or above `open_pct` and closes at the first reading at or
 below `clear_pct`. Readings between the two levels keep a window open if it is open and never open
-one. A gap in the readings does not close a window; only a low reading does. So a value that hovers
+one. A short gap in the readings does not close a window; a low reading does, and so does a gap longer than the stale limit (the spell then ends at the last reading before the gap). So a value that hovers
 around the alert level opens one window, not many, and one window means one issue.
 
 All times are UTC. Open-Meteo local times are converted with the response's utc_offset_seconds.

@@ -168,9 +168,9 @@ class IpmModule(unittest.TestCase):
     def test_module_xml_is_well_formed_and_named(self):
         import xml.etree.ElementTree as ET
         m = ET.parse(os.path.join(ROOT, "module.xml")).getroot().find("./Document/Module")
-        self.assertEqual((m.findtext("Name"), m.findtext("Version")), ("holiday-rush-desk", "0.1.0"))
+        self.assertEqual((m.findtext("Name"), m.findtext("Version")), ("holiday-rush-desk", "1.0.0"))
         self.assertEqual(m.find("Resource").get("Name"), "Rush.PKG")
-        self.assertEqual(m.find("CSPApplication").get("DispatchClass"), "Rush.API")
+        self.assertEqual(m.find("WebApplication").get("DispatchClass"), "Rush.API")
 
     def test_image_carries_module_xml_and_discovery_tries_to_load_it(self):
         self.assertIn("module.xml /home/irisowner/app/module.xml", read("Dockerfile"))
