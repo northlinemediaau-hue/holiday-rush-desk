@@ -1,0 +1,52 @@
+
+Node: sco, Instance: IRIS
+
+SC>
+
+SC>
+
+SC>
+
+SC>
+
+IF ##CLASS(%Dictionary.ClassDefinition).%ExistsId("%ZPM.PackageManager.Developer
+.Utils") {
+           ^
+<SYNTAX>
+SC>
+
+  DO ##CLASS(%ZPM.PackageManager.Developer.Utils).AddGlobalMapping($NAMESPACE,"o
+  ^
+ddStudioDocument:(BEGIN):(""%ZP"")","IRISLIB")
+<CLASS DOES NOT EXIST> *%ZPM.PackageManager.Developer.Utils
+SC>
+
+  DO ##CLASS(%ZPM.PackageManager.Developer.Utils).AddGlobalMapping($NAMESPACE,"o
+  ^
+ddStudioDocument:(""%ZP""):(""A"")","IRISSYS")
+<CLASS DOES NOT EXIST> *%ZPM.PackageManager.Developer.Utils
+SC>
+
+  DO ##CLASS(%ZPM.PackageManager.Developer.Utils).AddGlobalMapping($NAMESPACE,"o
+  ^
+ddStudioDocument:(""Ens""):(""Ent"")","ENSLIB")
+<CLASS DOES NOT EXIST> *%ZPM.PackageManager.Developer.Utils
+SC>
+mappings added
+
+SC>
+
+} else { write "skipped: no %ZPM.PackageManager.Developer.Utils here",! }
+^
+<SYNTAX>
+SC>
+
+Load started on 12/09/2026 02:13:59
+Loading file /home/irisowner/app/module.xml as xml
+ERROR #5770: Object open failed because 'Name' key value of 'holiday-rush-desk' was not found
+  > ERROR #6315: Errors reporting importing XML subelement in file '/home/irisowner/app/module.xml' at line '3' offset '42', skipping this item.
+Detected 2 errors during load.
+
+[31mERROR![0m Object open failed because 'Name' key value of 'holiday-rush-desk' was not found
+  > Errors reporting importing XML subelement in file '/home/irisowner/app/module.xml' at line '3' offset '42', skipping this item.
+SC>

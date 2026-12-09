@@ -1,0 +1,39 @@
+
+Node: sco, Instance: IRIS
+
+SC>
+
+SC>
+namespace: SC
+
+SC>
+version: IRIS for UNIX (Ubuntu Server LTS for x86-64 Containers) 2026.1 (Build 234U) Fri Mar 27 2026 14:07:14 EDT
+
+SC>
+ZPM class present: 0
+
+SC>
+IPM class present: 1
+
+SC>
+studio document class registered: %DeepSee.UI.FolderItemDocument
+studio document class registered: %IPM.StudioDocument.LocalizedMessages
+studio document class registered: %IPM.StudioDocument.Module
+studio document class registered: %MV.StudioRoutines
+studio document class registered: %ZEN.StudioDocument.ZENAppEditorDocument
+studio document class registered: %ZEN.StudioDocument.ZENPageEditorDocument
+studio document class registered: Ens.BPL.UI.BPLDocument
+studio document class registered: Ens.DTL.UI.DTLDocument
+studio document class registered: Ens.Rule.UI.RuleDocument
+studio document class registered: Ens.SourceControl.DataDocument
+studio document class registered: Ens.Util.LookupTableDocument
+studio document class registered: Ens.Util.ProjectTextDocument
+studio document class registered: Ens.Util.SettingsDocument
+studio document class registered: EnsLib.EDI.X12.SchemaDocument
+
+SC>
+
+SC>
+[32misc-supply-chain[0m              [39m1.7.3-202610011325[0m
+[32misc-supply-chain-ai-assistant[0m [39m1.0.1-202609212145[0m
+SC>

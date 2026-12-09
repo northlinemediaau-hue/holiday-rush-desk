@@ -1,0 +1,27 @@
+total 40
+drwxrwxrwx 9 irisowner irisowner 4096 Dec  9 02:13 .
+drwxrwxrwt 1 root      root      4096 Dec  9 02:13 ..
+drwxrwxrwx 3 irisowner irisowner 4096 Dec  9 02:13 bridge
+drwxrwxrwx 2 irisowner irisowner 4096 Dec  9 02:13 config
+drwxrwxrwx 3 irisowner irisowner 4096 Dec  9 02:13 core
+drwxrwxrwx 5 irisowner irisowner 4096 Dec  9 02:13 data
+drwxrwxrwx 2 irisowner irisowner 4096 Dec  9 02:13 install
+-rw-rw-rw- 1 irisowner irisowner  780 Dec  9 02:13 module.xml
+drwxrwxrwx 3 irisowner irisowner 4096 Dec  9 02:13 src
+drwxrwxrwx 4 irisowner irisowner 4096 Dec  9 02:13 ui
+
+Node: sco, Instance: IRIS
+
+SC>
+
+SC>
+
+Load started on 12/09/2026 02:13:59
+Loading file /tmp/hrd/module.xml as xml
+ERROR #5770: Object open failed because 'Name' key value of 'holiday-rush-desk' was not found
+  > ERROR #6315: Errors reporting importing XML subelement in file '/tmp/hrd/module.xml' at line '3' offset '42', skipping this item.
+Detected 2 errors during load.
+
+[31mERROR![0m Object open failed because 'Name' key value of 'holiday-rush-desk' was not found
+  > Errors reporting importing XML subelement in file '/tmp/hrd/module.xml' at line '3' offset '42', skipping this item.
+SC>

@@ -1,0 +1,43 @@
+module.xml in the image, first 40 lines:
+     1	<?xml version="1.0" encoding="UTF-8"?>
+     2	<Export generator="Cache" version="25">
+     3	  <Document name="holiday-rush-desk.ZPM">
+     4	    <Module>
+     5	      <Name>holiday-rush-desk</Name>
+     6	      <Version>1.0.0</Version>
+     7	      <Description>Holiday Rush Desk: a Monday morning dashboard and REST service for the CrunchCo warehouse, on InterSystems Supply Chain Orchestrator.</Description>
+     8	      <Packaging>module</Packaging>
+     9	      <SourcesRoot>src</SourcesRoot>
+    10	      <Resource Name="Rush.PKG"/>
+    11	      <WebApplication
+    12	        Name="/rush"
+    13	        NameSpace="{$namespace}"
+    14	        Recurse="1"
+    15	        MatchRoles=":%All"
+    16	        AutheEnabled="#{$$$AutheUnauthenticated}"
+    17	        DispatchClass="Rush.API"
+    18	        CookiePath="/rush/"
+    19	        UseCookies="2"
+    20	      />
+    21	    </Module>
+    22	  </Document>
+    23	</Export>
+
+ls -la of the app folder:
+total 60
+drwxr-xr-x 1 irisowner irisowner 4096 Dec  9 02:13 .
+drwxr-x--- 1 irisowner irisowner 4096 Dec  9 02:13 ..
+drwxr-xr-x 1 irisowner irisowner 4096 Dec  9 02:13 bridge
+drwxr-xr-x 1 irisowner irisowner 4096 Dec  9 02:12 config
+drwxr-xr-x 1 irisowner irisowner 4096 Dec  9 02:13 core
+drwxr-xr-x 5 irisowner irisowner 4096 Dec  9 02:12 data
+drwxr-xr-x 2 irisowner irisowner 4096 Dec  9 02:12 install
+-rw-r--r-- 1 irisowner irisowner  780 Dec  9 02:12 module.xml
+drwxr-xr-x 1 irisowner irisowner 4096 Dec  9 02:12 src
+drwxr-xr-x 1 irisowner irisowner 4096 Dec  9 02:12 ui
+
+who am I:
+uid=51773(irisowner) gid=51773(irisowner) groups=51773(irisowner)
+
+mount lines for /home/irisowner:
+none

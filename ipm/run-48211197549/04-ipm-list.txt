@@ -1,0 +1,9 @@
+
+Node: sco, Instance: IRIS
+
+SC>
+
+SC>
+[32misc-supply-chain[0m              [39m1.7.3-202610011325[0m
+[32misc-supply-chain-ai-assistant[0m [39m1.0.1-202609212145[0m
+SC>
