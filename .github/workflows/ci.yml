@@ -52,6 +52,13 @@ jobs:
       - name: Self check
         shell: bash
         run: python3 scripts/selfcheck.py 2>&1 | tee logs/selfcheck.txt
+      - name: Humidity job a second time, then the data health answer
+        shell: bash
+        run: |
+          # The hourly job runs again: its record must replace the first one, and the answer must still show both runs.
+          sh scripts/ingest-humidity | tee logs/ingest-second.txt
+          curl -s -u SuperUser:SYS "http://localhost:52773/rush/api/health/errors" | tee logs/health-errors.json
+          python3 -c "import json; a = json.load(open('logs/ingest-second.txt')); b = json.load(open('logs/health-errors.json')); assert 'error_log' not in a, a['error_log']; assert b['last_load'] and b['last_humidity_run'], b"
       - name: Push logs
         if: always()
         env:
