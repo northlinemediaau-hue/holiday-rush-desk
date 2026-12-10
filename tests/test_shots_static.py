@@ -62,7 +62,7 @@ class ShotsStatic(unittest.TestCase):
 
     def test_selectors_exist_in_the_page(self):
         html = read("ui", "index.html")
-        app = read("ui", "app.js")
+        app = read("ui", "app.js") + read("ui", "data-health.js")      # both scripts build the page
         ids = set(re.findall(r"#([A-Za-z][\w-]*)", self.js))
         for i in ids:
             self.assertTrue('id="%s"' % i in html or '"%s"' % i in app, "id #%s is not in index.html or app.js" % i)
