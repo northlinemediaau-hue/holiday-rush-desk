@@ -1,0 +1,64 @@
+setup-1  | product is answering (/api/SC/scdata/v1/backend-version -> 200), waiting for the web application
+setup-1  | OK    product and web application are answering  /rush/api/meta -> 200
+setup-1  | OK    organiser dataset present and verified (pinned commit)  /data/raw
+setup-1  |   load Location: ok, inserted 17
+setup-1  |   load Supplier: ok, inserted 6
+setup-1  |   load Customer: ok, inserted 10
+setup-1  |   load Carrier: ok, inserted 3
+setup-1  |   load Product: ok, inserted 24
+setup-1  |   load BOM: ok, inserted 39
+setup-1  |   load InventoryThreshold: ok, inserted 24
+setup-1  |   load PurchaseOrder: ok, inserted 1510
+setup-1  |   load PurchaseOrderLine: ok, inserted 2974
+setup-1  |   load SupplyShipment: ok, inserted 1777
+setup-1  |   load SupplyShipmentLine: ok, inserted 2786
+setup-1  |   load SalesOrder: ok, inserted 3620
+setup-1  |   load SalesOrderLine: ok, inserted 7161
+setup-1  |   load SalesShipment: ok, inserted 4204
+setup-1  |   load SalesShipmentLine: ok, inserted 6625
+setup-1  |   load DemandPlan: ok, inserted 38
+setup-1  |   load ProductInventory: ok, inserted 120
+setup-1  |   load own: ok, inserted 12
+setup-1  |   load history: ok, inserted 0
+setup-1  | OK    load dataset into the product  inserted 30950 rows, skipped 0 already there, rejected 0, failures 0 (report: /data/load-report.json)
+setup-1  | OK    build BI cube  HTTP 200 {"status":"1","ok":true}
+setup-1  | OK    register KPI RushSupplierOnTimeCommitted  HTTP 200 
+setup-1  | OK    register KPI RushSupplierOnTimeRequested  HTTP 200 
+setup-1  | OK    humidity ingest  source live, 240 readings added, 12 windows, 12 issues created, 0 errors
+setup-1  | PASS  1 on-time KPI | endpoint answers | expected 200 | actual 200
+setup-1  | PASS  1 on-time KPI | SUP-0001 delivered/on_time/late | expected [304, 169, 135] | actual [304, 169, 135]
+setup-1  | PASS  1 on-time KPI | SUP-0002 delivered/on_time/late | expected [292, 165, 127] | actual [292, 165, 127]
+setup-1  | PASS  1 on-time KPI | SUP-0003 delivered/on_time/late | expected [276, 185, 91] | actual [276, 185, 91]
+setup-1  | PASS  1 on-time KPI | SUP-0004 delivered/on_time/late | expected [259, 160, 99] | actual [259, 160, 99]
+setup-1  | PASS  1 on-time KPI | SUP-0005 delivered/on_time/late | expected [267, 153, 114] | actual [267, 153, 114]
+setup-1  | PASS  1 on-time KPI | SUP-0006 delivered/on_time/late | expected [269, 162, 107] | actual [269, 162, 107]
+setup-1  | PASS  1 on-time KPI | all-time on-time % (all suppliers) | expected 59.6 | actual 59.6
+setup-1  | PASS  1 on-time KPI | contract fields on the plain answer | expected true | actual true
+setup-1  | PASS  1 on-time KPI | committed: 'all of it' flag matches the counts (1667 in the window, 1667 delivered) | expected true | actual true
+setup-1  | PASS  1 on-time KPI | requested: 'all of it' flag matches the counts (1645 in the window, 1667 delivered) | expected false | actual false
+setup-1  | PASS  1 on-time KPI | product KPI counts (on time, delivered) | expected [994, 1667] | actual [994, 1667]
+setup-1  | PASS  1 on-time KPI | product KPI value (whole number, rounded up or normally) | expected 60 or 60 | actual 60
+setup-1  | PASS  1 on-time KPI | product KPI Cocoa Ridge Chocolatiers (on time, delivered) | expected [185, 276] | actual [185, 276]
+setup-1  | PASS  1 on-time KPI | product KPI Golden Oven Bakery (on time, delivered) | expected [165, 292] | actual [165, 292]
+setup-1  | PASS  1 on-time KPI | product KPI Harvest Hollow Nut Co. (on time, delivered) | expected [160, 259] | actual [160, 259]
+setup-1  | PASS  1 on-time KPI | product KPI North Pole Confections (on time, delivered) | expected [169, 304] | actual [169, 304]
+setup-1  | PASS  1 on-time KPI | product KPI Prairie Crunch Snacks (on time, delivered) | expected [153, 267] | actual [153, 267]
+setup-1  | PASS  1 on-time KPI | product KPI Ribbon & Box Packaging (on time, delivered) | expected [162, 269] | actual [162, 269]
+setup-1  | PASS  2 next lot | 16 items match the independent answer | expected 0 | actual 0
+setup-1  | PASS  2 next lot | demo item around the 21 day line | expected demo-edge-06 | actual demo-edge-06
+setup-1  | PASS  2 next lot | unknown item gives 404 | expected 404 | actual 404
+setup-1  | PASS  3 humidity issues | humidity endpoint answers with readings | expected true | actual true
+setup-1  | PASS  3 humidity issues | one open issue per window | expected 12 | actual 12
+setup-1  | PASS  3 humidity issues | issues visible in the product's own issue API | expected true | actual true
+setup-1  | PASS  4 dashboard | meta endpoint answers | expected 200 | actual 200
+setup-1  | PASS  4 dashboard | /inventory/expiry-summary answers | expected 200 | actual 200
+setup-1  | PASS  4 dashboard | /sales/late answers | expected 200 | actual 200
+setup-1  | PASS  4 dashboard | /revenue/by-product answers | expected 200 | actual 200
+setup-1  | PASS  4 dashboard | /actions answers | expected 200 | actual 200
+setup-1  | PASS  4 dashboard | page is served at /rush/ | expected true | actual true
+setup-1  | PASS  5 data health | /health/errors answers, and its totals agree with its groups | expected [200, []] | actual [200, []]
+setup-1  | PASS  5 data health | the load and the humidity run were recorded (rows read 30950, refused 0, failures shown 0) | expected [true, true, true] | actual [true, true, true]
+setup-1  | RESULT: PASS (0 failed)
+setup-1  | OK    self check
+setup-1  | SETUP COMPLETE
+setup-1  | Open http://localhost:52773/rush/
