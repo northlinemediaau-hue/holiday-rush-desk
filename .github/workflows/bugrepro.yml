@@ -1,0 +1,40 @@
+# Opt-in controlled experiment on the organiser's image: four copies of our KPI definition that differ ONLY in kpiMeasure.
+# Not part of the normal stack path (ci.yml is not touched). Logs go to branch ci-logs, folder bugrepro/.
+name: bugrepro
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/ci/bugrepro/**"
+      - ".github/workflows/bugrepro.yml"
+permissions:
+  contents: write
+jobs:
+  bugrepro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start the stack
+        run: |
+          chmod -R a+rwX webgateway    # the gateway container runs as another user and must write here
+          docker compose up -d --build
+      - name: Wait for setup to finish
+        shell: bash
+        run: |
+          for i in $(seq 1 180); do
+            state=$(docker compose ps -a --format '{{.Service}} {{.State}}' | grep '^setup ' | cut -d' ' -f2)
+            [ "$state" = "exited" ] && break
+            sleep 10
+          done
+          mkdir -p bugrepro
+          docker compose logs setup | tee bugrepro/setup.txt
+      - name: Run the four variants (red only if the stack is down or control A is not 200)
+        shell: bash
+        run: bash scripts/ci/bugrepro/run.sh bugrepro
+      - name: Push logs
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: sh scripts/ci/push_logs.sh bugrepro bugrepro

@@ -1,0 +1,3 @@
+// Run by scripts/ci/bugrepro/run.sh: prints the product version line of the organiser's image.
+write $ZVERSION,!
+halt
