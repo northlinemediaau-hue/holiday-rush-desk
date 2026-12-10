@@ -162,6 +162,10 @@ async function main() {
   await shot("08a expiry summary (the four tiles)", async () => { await el(page, ".strip", "08a-expiry-and-tiles.png"); });
   await shot("08b late sales and revenue", async () => { await el(page, ".pair", "08b-late-sales-and-revenue.png"); });
   await shot("08c open issues panel of the page", async () => { await el(page, "#issues", "08c-open-issues-panel.png"); });
+  await shot("08d data health (failures grouped by cause)", async () => {
+    await page.waitForSelector("#health-body .health-line, #health-body .state-error", { timeout: 30000 });
+    await el(page, "#health", "08d-data-health.png");
+  });
   await ctx.close();
 
   // ---------- 09 phone width ----------
