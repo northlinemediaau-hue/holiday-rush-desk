@@ -16,3 +16,5 @@ Re-run on 9 Dec 2026 after the display fixes (one rounding rule, product KPI lin
 
 Re-run after the supplier coverage sentence change.
 Re-run after the humidity gap change.
+
+`08d-data-health.png` is the "Data health" section (failures of the load and of the humidity job, grouped by cause).
