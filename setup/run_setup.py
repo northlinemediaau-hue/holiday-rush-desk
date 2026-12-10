@@ -144,6 +144,8 @@ def run_part(part, total, problems) -> bool:
         total["history"] = rep["history"]
     n = sum(x["inserted"] for x in rep.get("tables", []) + rep.get("own", []))
     print("  load %s: %s, inserted %d%s" % (part, "ok" if rep.get("ok") else "FAILED", n, "" if not rep.get("failed") else ", " + rep["failed"][0]["error"][:120]), flush=True)
+    if rep.get("error_log"):                # the load itself went on; the Data health record was not kept
+        print("  load %s: error log %s" % (part, str(rep["error_log"])[:300]), flush=True)
     if not rep.get("ok"):
         problems.append("%s: %s" % (part, (rep.get("failed") or [{"error": "not ok"}])[0].get("error", "not ok")[:160]))
     return bool(rep.get("ok"))
@@ -182,6 +184,8 @@ def ingest():
         detail = "source %s, %d readings added, %d windows, %d issues created, %d errors" % (
             rep["source"], rep["readings_added"], rep["windows_found"], len(rep["issues_created"]), len(rep["errors"]))
         ok = not rep["errors"]
+        if rep.get("error_log"):
+            detail += "; error log " + str(rep["error_log"])[:300]
     return step("humidity ingest", ok, detail)
 
 
