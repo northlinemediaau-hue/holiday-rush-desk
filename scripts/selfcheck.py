@@ -170,6 +170,15 @@ def run(api, http, rep: Report):
     t = "5 data health"
     st, a = api.api("/health/errors")
     rep.check(t, "/health/errors answers, and its totals agree with its groups", [200, []], [st, health_problems(a) if st == 200 else ["no answer"]])
+    if http is None:
+        rep.skip(t, "the load and the humidity run were recorded", "needs the running product")
+    else:
+        # On the running product the load and the humidity job have run, so both must have left their record.
+        a = a if st == 200 and isinstance(a, dict) else {}
+        ll, lh = a.get("last_load") or {}, a.get("last_humidity_run") or {}
+        seen = [bool(ll), ll.get("rows_read", 0) > 0, bool(lh)]
+        rep.check(t, "the load and the humidity run were recorded (rows read %s, refused %s, failures shown %s)" % (
+            ll.get("rows_read"), ll.get("rows_refused"), a.get("total_errors")), [True, True, True], seen)
 
 
 HEALTH_FIELDS = {"as_of", "source", "total_errors", "cause_count", "top3_share_pct", "capped", "summary", "tell_admin",
