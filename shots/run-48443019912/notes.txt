@@ -1,0 +1,38 @@
+OK      00 page loads and every panel answers
+OK      01 whole dashboard, full page
+OK      02 top action list
+OK      03 Why this order? open
+OK      04 supplier on-time table
+OK      05 next lot for PART004
+OK      06 next lot for DEMO-EDGE
+OK      07 humidity section with the open spell
+OK      08a expiry summary (the four tiles)
+OK      08b late sales and revenue
+OK      08c open issues panel of the page
+OK      08d data health (failures grouped by cause)
+OK      09 phone width 390, full page
+        the issues answer holds 11 entries with an id starting rush-hum-
+OK      10 the product's own issues as JSON and as a table
+OK      seq page load
+OK      seq s01-top-of-dashboard.png
+OK      seq s02-do-first-today.png
+OK      seq s03-why-this-order-open.png
+OK      seq s04-why-this-order-closed.png
+OK      seq s05-suppliers-committed.png
+OK      seq s06-suppliers-requested.png
+OK      seq s07-suppliers-most-late-days.png
+OK      seq s08-suppliers-back-to-committed.png
+OK      seq s09-stock-PART004.png
+OK      seq s10-stock-PART004-json.png
+OK      seq s11-stock-PART001.png
+OK      seq s12-stock-PROD001.png
+OK      seq s13-stock-DEMO-EDGE.png
+OK      seq s14-expiry-tiles.png
+OK      seq s15-humidity.png
+OK      seq s16-humidity-readings-table.png
+OK      seq s17-open-issues.png
+OK      seq s18-late-sales-and-revenue.png
+OK      seq s19-back-to-actions.png
+
+DONE, every shot worked.
+Not on the page, so not shot: the page has no date picker (the date comes from the server, RUSH_AS_OF).
