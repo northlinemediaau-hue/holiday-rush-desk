@@ -17,7 +17,7 @@ from core import humidity as hum
 from core.dates import ts_text
 from core.settings import now_instant
 
-from . import assumptions, sco_http, weather
+from . import assumptions, errorlog, sco_http, weather
 
 
 def run(backend, settings, lat, lon, location_uid, cfg=None, weather_get=None, poster=None, now=None) -> dict:
@@ -71,7 +71,8 @@ def run(backend, settings, lat, lon, location_uid, cfg=None, weather_get=None, p
         backend.save_window(rec)
         updated.append(known_key)
 
-    return {
+    note = _remember(backend, now, new, added, errors, len(created), len(windows))
+    report = {
         "source": source, "fallback_reason": payload.get("_fallback_reason"),
         "readings_added": added, "readings_rejected": getattr(new, "rejected", 0), "readings_total": len(backend.readings()),
         "windows_found": len(windows), "issues_created": created, "issues_already_existed": skipped,
@@ -80,6 +81,20 @@ def run(backend, settings, lat, lon, location_uid, cfg=None, weather_get=None, p
                      "peak_pct": w.peak_pct, "forecast": w.forecast} for w in windows],
         "attribution": cfg["weather"]["attribution"],
     }
+    if note:
+        report["error_log"] = "not recorded: " + note
+    return report
+
+
+def _remember(backend, now, new, added, errors, created, windows_found):
+    """Keep this run's failures for the Data health panel: unusable readings and issues that could not be created.
+    This run replaces the failures of the one before. Returns None, or a text saying why it was not kept."""
+    events = [{"source": "humidity", "step": "readings", "message": why, "ref": when, "at": now}
+              for when, why in getattr(new, "rejected_detail", ())]
+    events += [{"source": "humidity", "step": "create issue", "message": e["error"], "ref": e["window"], "at": now} for e in errors]
+    summary = {"readings_added": added, "readings_unusable": len(getattr(new, "rejected_detail", ())),
+               "issues_created": created, "issues_failed": len(errors), "windows_found": windows_found}
+    return errorlog.record(backend, "humidity", "job", events, summary, now)
 
 
 def _rec(w, issue_uid):

@@ -15,6 +15,8 @@ from core import mapping
 from core.dates import UTC
 from core.humidity import Reading, SOURCE_PRIORITY, merge_readings, parse_open_meteo
 
+from . import errorlog
+
 TABLES_FOR_SERVICE = ("Location", "Supplier", "Product", "PurchaseOrder", "PurchaseOrderLine", "SupplyShipment",
                       "SupplyShipmentLine", "ProductInventory", "SalesOrder", "SalesOrderLine", "SalesShipment",
                       "SalesShipmentLine")
@@ -27,6 +29,8 @@ class MemoryBackend:
         self._windows = {w["key"]: dict(w) for w in (windows or [])}
         self._issues = list(issues or [])
         self._fetched_at = None
+        self._errors = []                                   # error events kept for the Data health panel (Rush.ErrorEvent)
+        self._error_runs = {}
 
     # ---- product tables
     def rows(self, table: str) -> list:
@@ -52,6 +56,24 @@ class MemoryBackend:
 
     def save_window(self, rec: dict) -> None:
         self._windows[rec["key"]] = dict(rec)
+
+    # ---- failures of the load and of the humidity job (Rush.ErrorEvent, see bridge/errorlog.py)
+    def record_run(self, source, scope, events, summary, at) -> None:
+        """Replace what an earlier run of the same part (source + scope) left, then keep the newest ERROR_CAP errors."""
+        self._errors = [e for e in self._errors if not (e["source"] == source and e["scope"] == scope)]
+        for n, e in enumerate(events):
+            row = dict(e, source=source, scope=scope, at=errorlog.stamp(e.get("at") or at))
+            row["key"] = errorlog.error_key(at, source, scope, n)
+            self._errors.append(row)
+        self._errors.sort(key=lambda r: r["key"])
+        del self._errors[:max(0, len(self._errors) - errorlog.ERROR_CAP)]
+        self._error_runs[(source, scope)] = {"source": source, "scope": scope, "at": errorlog.stamp(at), "summary": dict(summary or {})}
+
+    def error_events(self) -> list:
+        return [{k: r[k] for k in ("source", "step", "message", "ref", "at")} for r in self._errors]
+
+    def error_runs(self) -> list:
+        return [dict(self._error_runs[k]) for k in sorted(self._error_runs)]
 
     # ---- open issues as the product holds them (SC_Data.Issue)
     def issue_rows(self) -> list:

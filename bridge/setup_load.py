@@ -12,7 +12,7 @@ import os
 
 from core import mapping
 
-from . import assumptions
+from . import assumptions, errorlog
 from .iris_backend import sql
 
 
@@ -25,8 +25,11 @@ def _read(folder, csv_name):
     return None
 
 
-def load_table(table: mapping.Table, text: str, schema: str, batch_report: dict) -> dict:
+def load_table(table: mapping.Table, text: str, schema: str, batch_report: dict, events: list | None = None) -> dict:
+    """events: when a list is given, one entry is added to it for every refused row (source, step, message, ref)."""
     cols, rows, rejected, report = mapping.transform_rows(table, text)
+    if events is not None:
+        events += [{"source": "load", "step": table.sco_table, "message": why, "ref": "line %s" % line} for line, why in rejected]
     rep = {"table": table.sco_table, "rows_in_file": len(rows) + len(rejected), "inserted": 0, "skipped_existing": 0,
            "rejected": rejected[:20], "rejected_count": len(rejected), "renamed": report.renamed,
            "dropped_on_purpose": report.dropped, "unknown_headers": report.unknown, "missing_headers": report.missing}
@@ -42,11 +45,38 @@ def load_table(table: mapping.Table, text: str, schema: str, batch_report: dict)
             rep["inserted"] += 1
             have.add(str(r["uid"]))
         except Exception as exc:                       # keep going; report the first few
+            if events is not None:
+                events.append({"source": "load", "step": table.sco_table, "message": str(exc), "ref": str(r["uid"])})
             if len(errors) < 5:
                 errors.append({"uid": r["uid"], "error": str(exc)[:300]})
             rep["rejected_count"] += 1
     rep["insert_errors"] = errors
     return rep
+
+
+def _error_store(cfg: dict):
+    """The backend that keeps the failures of this load (Rush.ErrorEvent), or None when it cannot be made."""
+    try:
+        from .iris_backend import IrisBackend
+        return IrisBackend(cfg)
+    except Exception:
+        return None
+
+
+def _remember(store, out: dict, scope: str, events: list, rep: dict | None, step: str | None = None) -> None:
+    """Keep the failures and the counts of one part of the load for the Data health panel. Never stops the load.
+    rep is the part's report (None when the part failed as a whole). A part loaded again replaces its earlier record."""
+    if store is None:
+        return
+    if step:
+        for e in events:
+            e["step"] = step
+    summary = {"failed": 1} if rep is None else (
+        {"rows_in_file": rep["rows_in_file"], "inserted": rep["inserted"], "skipped_existing": rep["skipped_existing"],
+         "refused": rep["rejected_count"]} if "rows_in_file" in rep else dict(rep))
+    note = errorlog.record(store, "load", scope, events, summary)
+    if note:
+        out["error_log"] = "not recorded: " + note
 
 
 def parts() -> list:
@@ -62,6 +92,7 @@ def run(cfg: dict | None = None, raw_dir: str | None = None, own_dir: str | None
     raw_dir = raw_dir or os.path.join(cfg["paths"]["data_dir"], "raw")
     own_dir = own_dir or os.path.join(assumptions.ROOT, "data", "own")
     out = {"tables": [], "own": [], "failed": []}
+    store = _error_store(cfg)
     if only and only not in parts():
         out["failed"].append({"table": only, "error": "unknown part; use one of: " + ", ".join(parts())})
         out["ok"] = False
@@ -72,25 +103,38 @@ def run(cfg: dict | None = None, raw_dir: str | None = None, own_dir: str | None
         text = _read(raw_dir, t.csv_name)
         if text is None:
             out["failed"].append({"table": t.sco_table, "error": "file %s not found in %s" % (t.csv_name, raw_dir)})
+            _remember(store, out, t.sco_table, [{"source": "load", "step": t.sco_table, "ref": "",
+                                                 "message": "file %s not found in %s" % (t.csv_name, raw_dir)}], None)
             continue
+        evs = []
         try:
-            out["tables"].append(load_table(t, text, schema, out))
+            out["tables"].append(load_table(t, text, schema, out, evs))
+            _remember(store, out, t.sco_table, evs, out["tables"][-1])
         except Exception as exc:
             out["failed"].append({"table": t.sco_table, "required": t.required, "error": str(exc)[:400]})
+            evs.append({"source": "load", "step": t.sco_table, "message": str(exc)[:400], "ref": ""})
+            _remember(store, out, t.sco_table, evs, None)
             if t.required and not only:
                 break
     if not only or only == "own":
         for fname, tbl in (("demo_products.csv", "Product"), ("demo_lots.csv", "ProductInventory")):
+            label = tbl + " (own " + fname + ")"
+            evs = []
             try:
                 with open(os.path.join(own_dir, fname), encoding="utf-8", newline="") as f:
-                    out["own"].append(load_table(mapping.BY_SCO[tbl], f.read(), schema, out))
+                    out["own"].append(load_table(mapping.BY_SCO[tbl], f.read(), schema, out, evs))
+                _remember(store, out, label, evs, out["own"][-1], step=tbl)
             except Exception as exc:
-                out["failed"].append({"table": tbl + " (own " + fname + ")", "error": str(exc)[:400]})
+                out["failed"].append({"table": label, "error": str(exc)[:400]})
+                evs.append({"source": "load", "step": tbl, "message": str(exc)[:400], "ref": ""})
+                _remember(store, out, label, evs, None, step=tbl)
     if not only or only == "history":
         try:
             out["history"] = load_history(own_dir)
+            _remember(store, out, "Rush.Reading (own history)", [], {"readings_added": out["history"].get("readings_added", 0)})
         except Exception as exc:
             out["failed"].append({"table": "Rush.Reading (own history)", "error": str(exc)[:400]})
+            _remember(store, out, "Rush.Reading (own history)", [{"source": "load", "step": "Rush.Reading", "message": str(exc)[:400], "ref": ""}], None)
     out["ok"] = not [f for f in out["failed"] if f.get("required", True)]
     if not only:
         try:

@@ -1,6 +1,10 @@
 <!-- MIT License. Copyright (c) 2026 mruniverse -->
 # API contract (version 2.3)
 
+## Added after 2.3: data health
+
+Additive, and `contract_version` stays `"2.3"`. One new endpoint, `GET /api/health/errors` (last section of this file): the failures of the data load and of the humidity job, grouped by cause, with counts. It answers the question "do this morning's numbers rest on complete data?". No other answer changes.
+
 ## What changed in 2.3
 
 Additive. `/api/suppliers/on-time` has a new field `product_kpi`: the product's own KPI for the chosen basis, read live from the product's KPI API, or `null` when the product does not answer. The page then shows no proof line. Shape: `{name, value, raw, base, by_supplier:[{name, value, raw, base}]}`. `value` is a whole number: the product rounds up (67.03 becomes 68). `raw` is the on-time count and `base` the delivered count (all time, not the period). In mock mode the field holds a fixed sample.
@@ -20,7 +24,7 @@ Additive. `/api/actions` has two new fields: `top` (the ids of the actions the p
 - `/api/humidity`: new `age_hours` and `stale`. "Now" is an instant, not a day. Readings after it are never shown as observed.
 - Wording: "at or above" for the alert level, to match the `>=` test.
 
-The page reads ten GET endpoints and nothing else. Every answer is one JSON object. All field names are lower case with underscores. Lists hold flat objects.
+The page reads ten GET endpoints for its panels, and one more (`/api/health/errors`) for its "Data health" section, and nothing else. Every answer is one JSON object. All field names are lower case with underscores. Lists hold flat objects.
 
 The base path is set in `app.js` (`CONFIG.API_BASE`, default `/api`). The switch `CONFIG.USE_MOCK` picks mock files or these endpoints.
 
@@ -349,4 +353,55 @@ Open issues. Closed issues are not sent. The back end raises a `humidity` issue 
 { "as_of": "2026-12-09", "issues": [ { "id": "ISS-31", "kind": "humidity",
   "title": "Humidity above the 70% limit at the warehouse",
   "opened_at": "2026-12-08 06:00:00", "target": "#humidity" } ] }
+```
+
+## GET /api/health/errors
+
+Failures of the data load and of the humidity job, grouped by cause (idea DPI-I-772, "error stats"). A cause is the failure's message with the parts that belong to one record taken out: ids, numbers, line numbers, quoted values, uuids, times. So 1,033 refused rows that say the same thing are one group with a count of 1,033. Optional query: `source=load` or `source=humidity` (anything else is `400 bad_request`); it narrows the totals and the groups, not the two "last run" objects.
+
+What it holds: the refused rows of the last load of each table (table, line, reason), and the unusable readings and failed issue creations of the last humidity run. A new run of the same part replaces the earlier one, so a load that is run twice reports its refused rows once, and a failure that is gone on the next run is gone from here. At most 5,000 failures are kept (the newest); `capped` is `true` when that limit was reached, and then the counts cover only the kept ones. Failures are recorded from the first load or run after this endpoint was added; before that it says nothing was recorded. If the log cannot be read the answer is `503 unavailable`.
+
+| Field | Type | Meaning |
+|---|---|---|
+| `as_of` | date | Today, by the back end. |
+| `source` | string? | `load`, `humidity`, or `null` when no filter was given. |
+| `total_errors` | int | Failures in all (after the filter). |
+| `cause_count` | int | Number of groups. |
+| `top3_share_pct` | number? | Share of all failures that the three biggest causes cover. `null` when there are none. |
+| `capped` | bool | `true` when failures were left out because of the limit of 5,000. |
+| `summary` | string | One plain sentence for Sam. With no failures it says so, with the real numbers of the last runs. |
+| `tell_admin` | string? | What Sam can tell the admin, for example `Tell the admin: one cause, 1,033 rows.` `null` when there are no failures. |
+| `last_load` | object? | The last data load, all tables together. `null` when none is recorded. |
+| `at` | datetime | When the last table was loaded. |
+| `tables` | int | Number of load parts (tables) recorded. |
+| `rows_read` | int | Rows read from the files. |
+| `rows_added` | int | Rows added to the product. |
+| `rows_already_there` | int | Rows skipped because the product already had them. |
+| `rows_refused` | int | Rows refused (they are the failures with source `load`). |
+| `last_humidity_run` | object? | The last humidity run. `null` when none is recorded. |
+| `at` | datetime | When it ran. |
+| `readings_added` | int | New hourly readings stored. |
+| `readings_unusable` | int | Hourly values that could not be used. |
+| `issues_created` | int | Issues created in the product. |
+| `issues_failed` | int | Issues the product refused. |
+| `groups` | list | One per cause, biggest first (ties by cause text). Empty when there are no failures. |
+| `cause` | string | The message with the record-specific parts replaced by `<id>`, `<n>`, `<time>`, `<value>`, `<table>`. |
+| `count` | int | Failures with this cause. |
+| `share_pct` | number | Share of all failures, one decimal. |
+| `sources` | list | `name` (`load` or `humidity`) and `count`, biggest first. |
+| `tables` | list | `name` (the table or step, for example `SalesShipment` or `create issue`) and `count`, biggest first. |
+| `example` | string | One real message of this cause, unchanged. |
+| `first_at` | datetime? | Time of the first failure of this cause, if known. |
+| `last_at` | datetime? | Time of the last one, if known. |
+
+```json
+{ "as_of": "2026-12-11", "source": null, "total_errors": 43, "cause_count": 2, "top3_share_pct": 100.0, "capped": false,
+  "summary": "43 records had a problem, from only 2 causes: the biggest one covers 40 of them.",
+  "tell_admin": "Tell the admin: 2 causes, 43 records. The biggest: Unexpected error occurred: <ILLEGAL VALUE>ValidateField3^SC.Data.<table>.<n> (40).",
+  "last_load": { "at": "2026-12-09 10:00:00", "tables": 1, "rows_read": 100, "rows_added": 60, "rows_already_there": 0, "rows_refused": 40 },
+  "last_humidity_run": { "at": "2026-12-09 10:00:00", "readings_added": 1, "readings_unusable": 0, "issues_created": 0, "issues_failed": 3 },
+  "groups": [ { "cause": "Unexpected error occurred: <ILLEGAL VALUE>ValidateField3^SC.Data.<table>.<n>", "count": 40, "share_pct": 93.0,
+    "sources": [ { "name": "load", "count": 40 } ], "tables": [ { "name": "SalesShipment", "count": 40 } ],
+    "example": "Unexpected error occurred: <ILLEGAL VALUE>ValidateField3^SC.Data.SalesShipment.1",
+    "first_at": "2026-12-09 10:00:00", "last_at": "2026-12-09 10:00:00" } ] }
 ```

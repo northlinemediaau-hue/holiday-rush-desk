@@ -41,6 +41,22 @@ def main(data, out, as_of="2026-12-11"):
     put("revenue_by_product", "/api/revenue/by-product")
     put("humidity", "/api/humidity")
     put("issues", "/api/issues")
+    put("health_errors", "/api/health/errors")
+    # The same answer with failures in it (made here for the check only; nothing is written to a real backend).
+    from bridge import errorlog
+    sample = MemoryBackend()
+    now = datetime(2026, 12, 9, 10, 0, tzinfo=timezone.utc)
+    errorlog.record(sample, "load", "SalesShipment", [{"source": "load", "step": "SalesShipment", "ref": "line %d" % i,
+                    "message": "Unexpected error occurred:  <ILLEGAL VALUE>ValidateField3^SC.Data.SalesShipment.1"} for i in range(40)],
+                    {"rows_in_file": 100, "inserted": 60, "skipped_existing": 0, "refused": 40}, now)
+    errorlog.record(sample, "humidity", "job", [{"source": "humidity", "step": "create issue", "ref": "hum-2026120%dT230000Z" % i, "at": now,
+                    "message": "HTTP 400: description too long"} for i in range(1, 4)],
+                    {"readings_added": 1, "readings_unusable": 0, "issues_created": 0, "issues_failed": 3}, now)
+    sample_svc = Service(sample, svc.settings, clock=svc.clock)
+    st, body = sample_svc.dispatch("GET", "/api/health/errors", {})
+    n += 1
+    with open(os.path.join(out, "%03d__health_errors__with_causes.json" % n), "w", encoding="utf-8") as f:
+        json.dump(body, f, indent=1)
     for it in svc.meta({})["items"]:
         put("lots__" + it["id"], "/api/lots", item=it["id"])
         put("lots_next__" + it["id"], "/api/lots/next", item=it["id"])

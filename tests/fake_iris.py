@@ -23,6 +23,8 @@ def install():
                 "impactedObjectType, impactedObjectId, recordCreatedTime)")
     con.execute("CREATE TABLE Rush.Reading (HourUtc PRIMARY KEY, Pct, TempC, Source)")
     con.execute("CREATE TABLE Rush.Window (WKey PRIMARY KEY, StartUtc, EndUtc, PeakPct, IssueUid)")
+    con.execute("CREATE TABLE Rush.ErrorEvent (EKey PRIMARY KEY, RowKind, Source, RunScope, StepName, MessageText, RecordRef, "
+                "AtUtc, DetailJson)")
     store = {}
 
     class SQL:

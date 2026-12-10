@@ -28,7 +28,7 @@ def read(rel):
 class ReservedWords(unittest.TestCase):
     def our_names(self):
         names = []
-        for cls in ("src/Rush/Reading.cls", "src/Rush/Window.cls"):
+        for cls in ("src/Rush/Reading.cls", "src/Rush/Window.cls", "src/Rush/ErrorEvent.cls"):
             text = read(cls)
             names += re.findall(r"^Property (\w+) As", text, re.M)
             names.append(re.search(r"^Class Rush\.(\w+)", text, re.M).group(1))

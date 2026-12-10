@@ -166,6 +166,46 @@ def run(api, http, rep: Report):
         pst, text = http.get(http.prefix + "/", raw=True)
         rep.check(t, "page is served at %s/" % http.prefix, True, pst == 200 and "<html" in str(text).lower())
 
+    # ---- Bonus idea DPI-I-772: failures grouped by cause. Passes with or without failures.
+    t = "5 data health"
+    st, a = api.api("/health/errors")
+    rep.check(t, "/health/errors answers, and its totals agree with its groups", [200, []], [st, health_problems(a) if st == 200 else ["no answer"]])
+
+
+HEALTH_FIELDS = {"as_of", "source", "total_errors", "cause_count", "top3_share_pct", "capped", "summary", "tell_admin",
+                 "last_load", "last_humidity_run", "groups"}
+GROUP_FIELDS = {"cause", "count", "share_pct", "sources", "tables", "example", "first_at", "last_at"}
+
+
+def health_problems(a):
+    """What is wrong with an /api/health/errors answer: the shape, and the totals agreeing with the groups.
+    An empty list is a pass. It does not need any failure to exist."""
+    if not isinstance(a, dict):
+        return ["answer is not an object"]
+    bad = ["fields: " + ",".join(sorted(HEALTH_FIELDS ^ set(a)))] if set(a) != HEALTH_FIELDS else []
+    groups = a.get("groups")
+    if bad or not isinstance(groups, list):
+        return bad or ["groups is not a list"]
+    for g in groups:
+        if not isinstance(g, dict) or set(g) != GROUP_FIELDS:
+            return ["group fields"]
+    counts = [g["count"] for g in groups]
+    if a["total_errors"] != sum(counts):
+        bad.append("total_errors %s is not the sum of the groups %s" % (a["total_errors"], sum(counts)))
+    if a["cause_count"] != len(groups):
+        bad.append("cause_count %s is not the number of groups %s" % (a["cause_count"], len(groups)))
+    if counts != sorted(counts, reverse=True):
+        bad.append("groups are not biggest first")
+    if any(sum(x["count"] for x in g["sources"]) != g["count"] or sum(x["count"] for x in g["tables"]) != g["count"] for g in groups):
+        bad.append("sources or tables do not add up to the group count")
+    if groups and abs(sum(g["share_pct"] for g in groups) - 100.0) > 0.5 + 0.05 * len(groups):
+        bad.append("shares do not add up to 100")
+    if groups and a["top3_share_pct"] is None or (not groups and a["top3_share_pct"] is not None):
+        bad.append("top3_share_pct does not match the groups")
+    if not isinstance(a["summary"], str) or not a["summary"]:
+        bad.append("summary is empty")
+    return bad
+
 
 def _json(text):
     try:

@@ -151,6 +151,30 @@ const endpoints = {
       },
     },
   },
+  health_errors: {
+    as_of: 'date',
+    source: { enum: ['load', 'humidity', null] },
+    total_errors: 'int',
+    cause_count: 'int',
+    top3_share_pct: 'number?',
+    capped: 'bool',
+    summary: 'string',
+    tell_admin: 'string?',
+    last_load: { nullable: { at: 'datetime', tables: 'int', rows_read: 'int', rows_added: 'int', rows_already_there: 'int', rows_refused: 'int' } },
+    last_humidity_run: { nullable: { at: 'datetime', readings_added: 'int', readings_unusable: 'int', issues_created: 'int', issues_failed: 'int' } },
+    groups: {
+      array: {
+        cause: 'string',
+        count: 'int',
+        share_pct: 'number',
+        sources: { array: { name: 'string', count: 'int' } },
+        tables: { array: { name: 'string', count: 'int' } },
+        example: 'string',
+        first_at: 'datetime?',
+        last_at: 'datetime?',
+      },
+    },
+  },
   error: { error: { code: 'string', message: 'string' } },
 };
 
@@ -166,6 +190,7 @@ const paths = {
   lots_next: '/api/lots/next?item=',
   humidity: '/api/humidity',
   issues: '/api/issues',
+  health_errors: '/api/health/errors?source=',
 };
 
 function check(value, spec, path, errs) {

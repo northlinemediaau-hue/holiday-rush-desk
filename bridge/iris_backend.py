@@ -8,6 +8,7 @@ The `iris` module exists only inside IRIS, so it is imported inside functions, n
 """
 from __future__ import annotations
 
+import json
 import time
 from datetime import datetime
 from decimal import Decimal
@@ -16,7 +17,7 @@ from core import mapping
 from core.dates import UTC, parse_ts, ts_text
 from core.humidity import Reading, SOURCE_PRIORITY
 
-from . import assumptions
+from . import assumptions, errorlog
 
 TTL_SECONDS = 20.0
 
@@ -106,6 +107,39 @@ class IrisBackend:
         else:
             sql("INSERT INTO Rush.Window (WKey, StartUtc, EndUtc, PeakPct, IssueUid) VALUES (?,?,?,?,?)",
                 rec["key"], rec["start"], rec.get("end"), rec.get("peak_pct"), rec.get("issue_uid"))
+
+    # ---- failures of the load and of the humidity job (Rush.ErrorEvent, see bridge/errorlog.py)
+    def record_run(self, source, scope, events, summary, at) -> None:
+        """Replace what an earlier run of the same part (source + scope) left, then keep the newest ERROR_CAP errors."""
+        cols = "EKey, RowKind, Source, RunScope, StepName, MessageText, RecordRef, AtUtc, DetailJson"
+        ins = "INSERT INTO Rush.ErrorEvent (%s) VALUES (?,?,?,?,?,?,?,?,?)" % cols
+        sql("DELETE FROM Rush.ErrorEvent WHERE Source=? AND RunScope=?", source, scope)
+        for n, e in enumerate(events):
+            sql(ins, errorlog.error_key(at, source, scope, n), "error", source, scope, e["step"], e["message"], e["ref"],
+                errorlog.stamp(e.get("at") or at), "")
+        sql(ins, errorlog.run_key(source, scope), "run", source, scope, "", "", "", errorlog.stamp(at), errorlog.run_detail(summary))
+        if events:
+            keys = [str(k) for (k,) in sql("SELECT EKey FROM Rush.ErrorEvent WHERE RowKind='error' ORDER BY EKey DESC")]
+            if len(keys) > errorlog.ERROR_CAP:
+                sql("DELETE FROM Rush.ErrorEvent WHERE RowKind='error' AND EKey < ?", keys[errorlog.ERROR_CAP - 1])
+
+    def _error_rows(self, kind: str) -> list:
+        return sql("SELECT Source, RunScope, StepName, MessageText, RecordRef, AtUtc, DetailJson FROM Rush.ErrorEvent "
+                   "WHERE RowKind=? ORDER BY EKey", kind)
+
+    def error_events(self) -> list:
+        return [{"source": str(s or ""), "step": str(st or ""), "message": str(m or ""), "ref": str(r or ""), "at": str(a or "") or None}
+                for s, _scope, st, m, r, a, _d in self._error_rows("error")]
+
+    def error_runs(self) -> list:
+        out = []
+        for s, scope, _st, _m, _r, a, d in self._error_rows("run"):
+            try:
+                detail = json.loads(d) if d else {}
+            except ValueError:
+                detail = {}
+            out.append({"source": str(s or ""), "scope": str(scope or ""), "at": str(a or "") or None, "summary": detail})
+        return sorted(out, key=lambda r: (r["source"], r["scope"]))
 
     # ---- issues as the product holds them
     def issue_rows(self) -> list:

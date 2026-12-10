@@ -47,6 +47,7 @@ class Window:
 class ReadingList(list):
     """A list of Reading with .rejected: how many hourly values were unusable (missing, not a number, outside 0 to 100)."""
     rejected: int = 0
+    rejected_detail: list = ()      # [(time text, reason)] for each unusable hour, in the order met
 
 
 def valid_pct(x):
@@ -72,15 +73,18 @@ def parse_open_meteo(payload: dict, source: str = "live") -> list:
         offset = 0
     out = ReadingList()
     out.rejected = 0
+    out.rejected_detail = []
     for i, tm in enumerate(times):
         pct = valid_pct(hum[i]) if i < len(hum) else None
         if pct is None:
             out.rejected += 1
+            out.rejected_detail.append((str(tm), "humidity value missing, not a number, or outside 0 to 100"))
             continue
         try:
             at = parse_ts(tm, offset_seconds=offset)
         except (ValueError, OverflowError, TypeError):
             out.rejected += 1
+            out.rejected_detail.append((str(tm), "reading time not understood"))
             continue
         tv = temp[i] if i < len(temp) else None
         try:

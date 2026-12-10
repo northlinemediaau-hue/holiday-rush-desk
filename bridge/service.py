@@ -10,6 +10,7 @@ import json
 import re
 from datetime import datetime, timedelta, timezone
 
+from core import errorstats
 from core import humidity as hum
 from core import lots as L
 from core import ontime as O
@@ -18,6 +19,8 @@ from core.dates import UTC, parse_date, ts_text
 from core.fmt import pct_of
 from core.geo import parse_coordinates
 from core.settings import Settings, now_instant
+
+from . import errorlog
 
 APP_NAME = "holiday-rush-desk"
 CONTRACT_VERSION = "2.3"
@@ -78,6 +81,7 @@ class Service:
             ("GET", "/inventory/expiry-summary"): self.expiry_summary,
             ("GET", "/sales/late"): self.sales_late,
             ("GET", "/revenue/by-product"): self.revenue_by_product,
+            ("GET", "/health/errors"): self.health_errors,
             ("POST", "/admin/ingest"): lambda q: self._hook("ingest", q),
             ("GET", "/admin/ingest"): lambda q: self._hook("ingest", q),
             ("POST", "/admin/load"): lambda q: self._hook("load", q),
@@ -335,6 +339,20 @@ class Service:
                                           self._names("Product"), s.as_of)
         return self._out(q, body, summaries.revenue_by_product(self.be.rows("SalesOrder"), self.be.rows("SalesOrderLine"),
                                                                self._names("Product"), s.as_of))
+
+    def health_errors(self, q):
+        """Failures of the data load and of the humidity job, grouped by cause (idea DPI-I-772). ?source=load or humidity."""
+        s = self._s(q)
+        source = (q.get("source") or "").strip().lower() or None
+        if source is not None and source not in errorlog.SOURCES:
+            raise ApiError(400, "bad_request", "source must be load or humidity.")
+        try:
+            events, runs = errorlog.read(self.be)
+        except Exception as e:
+            raise ApiError(503, "unavailable", "The error log could not be read (%s)." % type(e).__name__)
+        body = {"as_of": s.as_of.isoformat()}
+        body.update(errorstats.health_answer(events, runs, source, errorlog.ERROR_CAP))
+        return body
 
     # ---------------------------------------------------------------- helpers for the humidity job
     def warehouse_point(self):
