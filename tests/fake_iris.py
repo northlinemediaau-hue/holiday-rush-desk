@@ -13,6 +13,10 @@ class _Gref(dict):
         return self.get(k)
 
 
+class SQLError(Exception):
+    """Stands in for the error iris.sql.exec raises."""
+
+
 def install():
     con = sqlite3.connect(":memory:", check_same_thread=False)
     con.execute("ATTACH ':memory:' AS SC_Data")
@@ -31,6 +35,11 @@ def install():
         @staticmethod
         def exec(statement, *args):
             cur = con.execute(statement, args)
+            # Stack run 48441689565: every first record of the error log failed on the product with an SQLError that had
+            # no text. The first statement was a DELETE that matched no row, so the stand-in treats a DELETE or UPDATE
+            # that touches nothing as that error. (Taken to be the cause; the code now never sends such a statement.)
+            if statement.lstrip()[:6].upper() in ("DELETE", "UPDATE") and cur.rowcount == 0:
+                raise SQLError("")
             return cur.fetchall()
 
     mod = types.ModuleType("iris")

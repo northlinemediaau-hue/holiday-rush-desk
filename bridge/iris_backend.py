@@ -113,7 +113,10 @@ class IrisBackend:
         """Replace what an earlier run of the same part (source + scope) left, then keep the newest ERROR_CAP errors."""
         cols = "EKey, RowKind, Source, RunScope, StepName, MessageText, RecordRef, AtUtc, DetailJson"
         ins = "INSERT INTO Rush.ErrorEvent (%s) VALUES (?,?,?,?,?,?,?,?,?)" % cols
-        sql("DELETE FROM Rush.ErrorEvent WHERE Source=? AND RunScope=?", source, scope)
+        # A DELETE that matches no row came back from the product as an SQLError without text (stack run 48441689565),
+        # so the earlier rows are looked for first and deleted only when there are some.
+        if list(sql("SELECT EKey FROM Rush.ErrorEvent WHERE Source=? AND RunScope=?", source, scope)):
+            sql("DELETE FROM Rush.ErrorEvent WHERE Source=? AND RunScope=?", source, scope)
         for n, e in enumerate(events):
             sql(ins, errorlog.error_key(at, source, scope, n), "error", source, scope, e["step"], e["message"], e["ref"],
                 errorlog.stamp(e.get("at") or at), "")
