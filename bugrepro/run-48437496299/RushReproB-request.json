@@ -1,0 +1,30 @@
+{
+  "name": "RushReproB",
+  "label": "bugrepro RushReproB",
+  "description": "Share of delivered supply shipments that arrived on or before the committed delivery day",
+  "type": "DeepSee",
+  "baseObject": "SupplyShipment",
+  "status": "Active",
+  "watchingThreshold": 90,
+  "warningThreshold": 75,
+  "issueKpi": false,
+  "deepseeKpiSpec": {
+    "namespace": "SC",
+    "cube": "RushSupplierDelivery",
+    "kpiMeasure": "[MEASURES].[%COUNT]",
+    "valueType": "percentage",
+    "kpiConditions": [
+      "[committedOnTime].[H1].[status].&[OnTime]"
+    ],
+    "baseConditions": [
+      "[delivery].[H1].[status].&[Delivered]"
+    ],
+    "kpiDimensions": [
+      {
+        "name": "supplier",
+        "label": "Supplier",
+        "cubeDimension": "[supplier].[H1].[name]"
+      }
+    ]
+  }
+}

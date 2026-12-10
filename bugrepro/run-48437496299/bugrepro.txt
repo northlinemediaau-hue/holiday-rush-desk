@@ -1,0 +1,204 @@
+bugrepro: one variable changed (deepseeKpiSpec.kpiMeasure), everything else copied from product/kpi/RushSupplierOnTimeCommitted.json
+date (UTC):    2026-12-10T00:13:00Z
+image (Dockerfile FROM): containers.intersystems.com/intersystems/supplychainorchestrator-community:2026.1-1.7.3
+product version ($ZVERSION): IRIS for UNIX (Ubuntu Server LTS for x86-64 Containers) 2026.1 (Build 234U) Fri Mar 27 2026 14:07:14 EDT
+real KPI RushSupplierOnTimeCommitted values: HTTP 200
+
+=== RushReproA   kpiMeasure: %COUNT ===
+--- request JSON (POST /api/SC/scbi/v1/kpi/definitions) ---
+{
+  "name": "RushReproA",
+  "label": "bugrepro RushReproA",
+  "description": "Share of delivered supply shipments that arrived on or before the committed delivery day",
+  "type": "DeepSee",
+  "baseObject": "SupplyShipment",
+  "status": "Active",
+  "watchingThreshold": 90,
+  "warningThreshold": 75,
+  "issueKpi": false,
+  "deepseeKpiSpec": {
+    "namespace": "SC",
+    "cube": "RushSupplierDelivery",
+    "kpiMeasure": "%COUNT",
+    "valueType": "percentage",
+    "kpiConditions": [
+      "[committedOnTime].[H1].[status].&[OnTime]"
+    ],
+    "baseConditions": [
+      "[delivery].[H1].[status].&[Delivered]"
+    ],
+    "kpiDimensions": [
+      {
+        "name": "supplier",
+        "label": "Supplier",
+        "cubeDimension": "[supplier].[H1].[name]"
+      }
+    ]
+  }
+}
+--- registration: HTTP 200 ---
+{"name":"RushReproA","label":"bugrepro RushReproA","description":"Share of delivered supply shipments that arrived on or before the committed delivery day","type":"DeepSee","baseObject":"SupplyShipment","status":"Active","watchingThreshold":90,"warningThreshold":75,"issueKpi":false,"deepseeKpiSpec":{"namespace":"SC","cube":"RushSupplierDelivery","kpiMeasure":"%COUNT","valueType":"percentage","kpiConditions":["[committedOnTime].[H1].[status].&[OnTime]"],"baseConditions":["[delivery].[H1].[status].&[Delivered]"],"kpiDimensions":[{"name":"supplier","label":"Supplier","cubeDimension":"[supplier].[H1].[name]"}]}}
+--- values (GET /api/SC/scbi/v1/kpi/values/RushReproA): HTTP 200 ---
+{"kpiName":"RushReproA","values":[{"label":"kpi","value":60,"details":{"rawValue":994,"baseValue":1667}}]}
+
+=== RushReproB   kpiMeasure: [MEASURES].[%COUNT] ===
+--- request JSON (POST /api/SC/scbi/v1/kpi/definitions) ---
+{
+  "name": "RushReproB",
+  "label": "bugrepro RushReproB",
+  "description": "Share of delivered supply shipments that arrived on or before the committed delivery day",
+  "type": "DeepSee",
+  "baseObject": "SupplyShipment",
+  "status": "Active",
+  "watchingThreshold": 90,
+  "warningThreshold": 75,
+  "issueKpi": false,
+  "deepseeKpiSpec": {
+    "namespace": "SC",
+    "cube": "RushSupplierDelivery",
+    "kpiMeasure": "[MEASURES].[%COUNT]",
+    "valueType": "percentage",
+    "kpiConditions": [
+      "[committedOnTime].[H1].[status].&[OnTime]"
+    ],
+    "baseConditions": [
+      "[delivery].[H1].[status].&[Delivered]"
+    ],
+    "kpiDimensions": [
+      {
+        "name": "supplier",
+        "label": "Supplier",
+        "cubeDimension": "[supplier].[H1].[name]"
+      }
+    ]
+  }
+}
+--- registration: HTTP 200 ---
+{"name":"RushReproB","label":"bugrepro RushReproB","description":"Share of delivered supply shipments that arrived on or before the committed delivery day","type":"DeepSee","baseObject":"SupplyShipment","status":"Active","watchingThreshold":90,"warningThreshold":75,"issueKpi":false,"deepseeKpiSpec":{"namespace":"SC","cube":"RushSupplierDelivery","kpiMeasure":"[MEASURES].[%COUNT]","valueType":"percentage","kpiConditions":["[committedOnTime].[H1].[status].&[OnTime]"],"baseConditions":["[delivery].[H1].[status].&[Delivered]"],"kpiDimensions":[{"name":"supplier","label":"Supplier","cubeDimension":"[supplier].[H1].[name]"}]}}
+--- values (GET /api/SC/scbi/v1/kpi/values/RushReproB): HTTP 500 ---
+{
+	"errors":[ {
+			"code":5002,
+			"domain":"%ObjectErrors",
+			"error":"ERROR #5002: ObjectScript error: <INVALID OREF>ExtractKpiValueToArray+3^SC.Core.API.KPI.KpiApiImpl.1",
+			"id":"ObjectScriptError",
+			"params":["&lt;INVALID OREF&gt;ExtractKpiValueToArray+3^SC.Core.API.KPI.KpiApiImpl.1"
+			]
+		}
+	],
+	"summary":"ERROR #5002: ObjectScript error: &lt;INVALID OREF&gt;ExtractKpiValueToArray+3^SC.Core.API.KPI.KpiApiImpl.1"
+}
+
+=== RushReproC   kpiMeasure: [Measures].[%COUNT] ===
+--- request JSON (POST /api/SC/scbi/v1/kpi/definitions) ---
+{
+  "name": "RushReproC",
+  "label": "bugrepro RushReproC",
+  "description": "Share of delivered supply shipments that arrived on or before the committed delivery day",
+  "type": "DeepSee",
+  "baseObject": "SupplyShipment",
+  "status": "Active",
+  "watchingThreshold": 90,
+  "warningThreshold": 75,
+  "issueKpi": false,
+  "deepseeKpiSpec": {
+    "namespace": "SC",
+    "cube": "RushSupplierDelivery",
+    "kpiMeasure": "[Measures].[%COUNT]",
+    "valueType": "percentage",
+    "kpiConditions": [
+      "[committedOnTime].[H1].[status].&[OnTime]"
+    ],
+    "baseConditions": [
+      "[delivery].[H1].[status].&[Delivered]"
+    ],
+    "kpiDimensions": [
+      {
+        "name": "supplier",
+        "label": "Supplier",
+        "cubeDimension": "[supplier].[H1].[name]"
+      }
+    ]
+  }
+}
+--- registration: HTTP 200 ---
+{"name":"RushReproC","label":"bugrepro RushReproC","description":"Share of delivered supply shipments that arrived on or before the committed delivery day","type":"DeepSee","baseObject":"SupplyShipment","status":"Active","watchingThreshold":90,"warningThreshold":75,"issueKpi":false,"deepseeKpiSpec":{"namespace":"SC","cube":"RushSupplierDelivery","kpiMeasure":"[Measures].[%COUNT]","valueType":"percentage","kpiConditions":["[committedOnTime].[H1].[status].&[OnTime]"],"baseConditions":["[delivery].[H1].[status].&[Delivered]"],"kpiDimensions":[{"name":"supplier","label":"Supplier","cubeDimension":"[supplier].[H1].[name]"}]}}
+--- values (GET /api/SC/scbi/v1/kpi/values/RushReproC): HTTP 500 ---
+{
+	"errors":[ {
+			"code":5002,
+			"domain":"%ObjectErrors",
+			"error":"ERROR #5002: ObjectScript error: <INVALID OREF>ExtractKpiValueToArray+3^SC.Core.API.KPI.KpiApiImpl.1",
+			"id":"ObjectScriptError",
+			"params":["&lt;INVALID OREF&gt;ExtractKpiValueToArray+3^SC.Core.API.KPI.KpiApiImpl.1"
+			]
+		}
+	],
+	"summary":"ERROR #5002: ObjectScript error: &lt;INVALID OREF&gt;ExtractKpiValueToArray+3^SC.Core.API.KPI.KpiApiImpl.1"
+}
+
+=== RushReproD   kpiMeasure: NoSuchMeasure ===
+--- request JSON (POST /api/SC/scbi/v1/kpi/definitions) ---
+{
+  "name": "RushReproD",
+  "label": "bugrepro RushReproD",
+  "description": "Share of delivered supply shipments that arrived on or before the committed delivery day",
+  "type": "DeepSee",
+  "baseObject": "SupplyShipment",
+  "status": "Active",
+  "watchingThreshold": 90,
+  "warningThreshold": 75,
+  "issueKpi": false,
+  "deepseeKpiSpec": {
+    "namespace": "SC",
+    "cube": "RushSupplierDelivery",
+    "kpiMeasure": "NoSuchMeasure",
+    "valueType": "percentage",
+    "kpiConditions": [
+      "[committedOnTime].[H1].[status].&[OnTime]"
+    ],
+    "baseConditions": [
+      "[delivery].[H1].[status].&[Delivered]"
+    ],
+    "kpiDimensions": [
+      {
+        "name": "supplier",
+        "label": "Supplier",
+        "cubeDimension": "[supplier].[H1].[name]"
+      }
+    ]
+  }
+}
+--- registration: HTTP 200 ---
+{"name":"RushReproD","label":"bugrepro RushReproD","description":"Share of delivered supply shipments that arrived on or before the committed delivery day","type":"DeepSee","baseObject":"SupplyShipment","status":"Active","watchingThreshold":90,"warningThreshold":75,"issueKpi":false,"deepseeKpiSpec":{"namespace":"SC","cube":"RushSupplierDelivery","kpiMeasure":"NoSuchMeasure","valueType":"percentage","kpiConditions":["[committedOnTime].[H1].[status].&[OnTime]"],"baseConditions":["[delivery].[H1].[status].&[Delivered]"],"kpiDimensions":[{"name":"supplier","label":"Supplier","cubeDimension":"[supplier].[H1].[name]"}]}}
+--- values (GET /api/SC/scbi/v1/kpi/values/RushReproD): HTTP 500 ---
+{
+	"errors":[ {
+			"code":5002,
+			"domain":"%ObjectErrors",
+			"error":"ERROR #5002: ObjectScript error: <INVALID OREF>ExtractKpiValueToArray+3^SC.Core.API.KPI.KpiApiImpl.1",
+			"id":"ObjectScriptError",
+			"params":["&lt;INVALID OREF&gt;ExtractKpiValueToArray+3^SC.Core.API.KPI.KpiApiImpl.1"
+			]
+		}
+	],
+	"summary":"ERROR #5002: ObjectScript error: &lt;INVALID OREF&gt;ExtractKpiValueToArray+3^SC.Core.API.KPI.KpiApiImpl.1"
+}
+
+=== curl commands used (run from the repository root, stack on http://localhost:52773) ===
+# build the four request files: copy product/kpi/RushSupplierOnTimeCommitted.json and change only name, label and deepseeKpiSpec.kpiMeasure
+curl -s -S -u SuperUser:SYS -X POST -H 'Content-Type: application/json' --data-binary @RushReproA-request.json -o RushReproA-register-response.txt -w '%{http_code}' http://localhost:52773/api/SC/scbi/v1/kpi/definitions
+curl -s -S -u SuperUser:SYS -o RushReproA-values-response.txt -w '%{http_code}' http://localhost:52773/api/SC/scbi/v1/kpi/values/RushReproA
+curl -s -S -u SuperUser:SYS -X POST -H 'Content-Type: application/json' --data-binary @RushReproB-request.json -o RushReproB-register-response.txt -w '%{http_code}' http://localhost:52773/api/SC/scbi/v1/kpi/definitions
+curl -s -S -u SuperUser:SYS -o RushReproB-values-response.txt -w '%{http_code}' http://localhost:52773/api/SC/scbi/v1/kpi/values/RushReproB
+curl -s -S -u SuperUser:SYS -X POST -H 'Content-Type: application/json' --data-binary @RushReproC-request.json -o RushReproC-register-response.txt -w '%{http_code}' http://localhost:52773/api/SC/scbi/v1/kpi/definitions
+curl -s -S -u SuperUser:SYS -o RushReproC-values-response.txt -w '%{http_code}' http://localhost:52773/api/SC/scbi/v1/kpi/values/RushReproC
+curl -s -S -u SuperUser:SYS -X POST -H 'Content-Type: application/json' --data-binary @RushReproD-request.json -o RushReproD-register-response.txt -w '%{http_code}' http://localhost:52773/api/SC/scbi/v1/kpi/definitions
+curl -s -S -u SuperUser:SYS -o RushReproD-values-response.txt -w '%{http_code}' http://localhost:52773/api/SC/scbi/v1/kpi/values/RushReproD
+
+=== summary ===
+variant      kpiMeasure               registration   values
+RushReproA   %COUNT                   200            200
+RushReproB   [MEASURES].[%COUNT]      200            500
+RushReproC   [Measures].[%COUNT]      200            500
+RushReproD   NoSuchMeasure            200            500

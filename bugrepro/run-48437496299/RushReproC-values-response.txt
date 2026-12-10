@@ -1,0 +1,12 @@
+{
+	"errors":[ {
+			"code":5002,
+			"domain":"%ObjectErrors",
+			"error":"ERROR #5002: ObjectScript error: <INVALID OREF>ExtractKpiValueToArray+3^SC.Core.API.KPI.KpiApiImpl.1",
+			"id":"ObjectScriptError",
+			"params":["&lt;INVALID OREF&gt;ExtractKpiValueToArray+3^SC.Core.API.KPI.KpiApiImpl.1"
+			]
+		}
+	],
+	"summary":"ERROR #5002: ObjectScript error: &lt;INVALID OREF&gt;ExtractKpiValueToArray+3^SC.Core.API.KPI.KpiApiImpl.1"
+}
